@@ -113,7 +113,10 @@ button:focus-visible { outline: 4px solid var(--berry); outline-offset: 2px; }
 .r-text .by { text-align: center; font-size: .85em; }
 .r-text ol { margin: .2em 0 0; padding-left: 1.3em; font-size: .92em; }
 .r-ic { position: absolute; top: 3cqh; width: 10cqh; height: 10cqh; border-radius: 50%; border: .5cqh solid var(--line); background: var(--paper); color: var(--ink); font-family: var(--display); font-size: 4.2cqh; cursor: pointer; display: grid; place-items: center; padding: 0; }
-#rClose { left: 2cqw; } #rSize { right: 2cqw; }
+#rClose { left: 2cqw; } #rSize { right: 2cqw; } #rSfx { right: calc(2cqw + 12cqh); }
+#rSfx[aria-pressed="false"] { opacity: .5; }
+.r-text .r-tone { font-size: .55em; color: #6b5a3e; margin-bottom: .15em; }
+.r-text .r-act { margin-top: .3em; font-size: .74em; font-weight: 700; background: #ffe9a8; border: .35cqh solid rgba(35, 57, 91, .5); border-radius: 999px; padding: .15em .8em; display: table; }
 #rSize[aria-pressed="true"] { background: var(--sun); }
 .r-nav { position: absolute; bottom: 4cqh; width: 15cqh; height: 15cqh; border-radius: 50%; border: .6cqh solid var(--line); background: var(--sun); color: var(--ink); font-family: var(--display); font-size: 8cqh; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0 0 1cqh; box-shadow: 0 .8cqh 0 var(--line); }
 .r-nav.prev { left: 2cqw; } .r-nav.next { right: 2cqw; }
@@ -235,6 +238,7 @@ button:focus-visible { outline: 4px solid var(--berry); outline-offset: 2px; }
     <div class="r-text" id="rText" aria-live="polite"></div>
     <button class="r-ic" type="button" id="rClose" aria-label="닫기">✕</button>
     <button class="r-ic" type="button" id="rSize" aria-pressed="false" aria-label="글자 크게">가+</button>
+    <button class="r-ic" type="button" id="rSfx" aria-pressed="true" aria-label="효과음">🔔</button>
     <button class="r-nav prev" type="button" id="rPrev" aria-label="이전 쪽">‹</button>
     <span class="r-num" id="rNum"></span>
     <button class="r-nav next" type="button" id="rNext" aria-label="다음 쪽">›</button>
@@ -1921,28 +1925,63 @@ const ART = (() => {
   const balloons = (x, y, h = 90) => [[-14, '#ff6b6b'], [0, '#4dabf7'], [14, '#ffd43b']].map(([dx, c], i) => `<path d="M${x},${y} L${x + dx},${y - h + i * 6}" stroke="#7a7f8a" stroke-width="1.5"/><ellipse cx="${x + dx}" cy="${y - h - 14 + i * 6}" rx="12" ry="15" fill="${c}"/>`).join('');
   const cake = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})"><rect x="-34" y="-24" width="68" height="24" rx="5" fill="#ffd1dc"/><rect x="-28" y="-44" width="56" height="20" rx="5" fill="#fff4f6"/><path d="M-34,-18 q8,6 17,0 t17,0 t17,0 t17,0" stroke="#ff8fab" stroke-width="3" fill="none"/>${[-14, 0, 14].map(cx => `<rect x="${cx - 2}" y="-58" width="4" height="14" fill="#9775fa"/><ellipse class="flame" cx="${cx}" cy="-63" rx="3.5" ry="6" fill="#ffb02e"/>`).join('')}</g>`;
   const pebbles = (x, y) => `<circle cx="${x}" cy="${y}" r="4" fill="#cfd8e6"/><circle cx="${x + 12}" cy="${y + 2}" r="3" fill="#e9eef6"/><path class="twinkle" d="M${x + 4},${y - 12} l2,5 l5,2 l-5,2 l-2,5 l-2,-5 l-5,-2 l5,-2 z" fill="#fff"/>`;
-  return { faces, squirrel, bunny, bear, tree, oak, acorn, pile, leaves, snowfall, autumn, winter, sky, wrap, lion, lioness, duck, raccoon, turtle, meadow, bush, rainy, cloud, rain, river, log, rock, den, rainbow, night, stars, fireflies, thought, cottage, fence, flower, pot, broken, butterflies, room , mouse, fox, crane, kid, zzz, hill, bigTree, flag, dust, sunset, net, netTorn, table, plate, jar, steam, pond, foxDen, indoor, crowd , snail, sparrow, kitten, chick, giraffe, sunflower, bed, can, leafUmbrella, fog, darkWood, fruitTree, bunting, balloons, cake, pebbles };
+  /* 다람이의 도토리 새 장면용 소품 */
+  const paws = (x0, y, n = 10, step = 13, c = '#8a5a33') => { let o = ''; for (let i = 0; i < n; i++) { const x = x0 + i * step, yy = y + (i % 2 ? 4 : -4); o += `<g transform="translate(${x},${yy})" fill="${c}" opacity=".75"><ellipse cx="0" cy="0" rx="3.2" ry="2.4"/><circle cx="-2.6" cy="-3.4" r="1.1"/><circle cx="0" cy="-4.2" r="1.1"/><circle cx="2.6" cy="-3.4" r="1.1"/></g>`; } return o; };
+  const hollow = (x, y) => `<path d="M${x - 70},${y + 6} C${x - 58},${y - 90} ${x - 64},${y - 200} ${x - 80},${y - 320} L${x + 80},${y - 320} C${x + 64},${y - 200} ${x + 58},${y - 90} ${x + 70},${y + 6} Z" fill="#6b4226"/><path d="M${x - 40},${y - 120} q-10,-40 4,-80 M${x + 44},${y - 60} q8,-40 -2,-90" stroke="#5a3520" stroke-width="4" fill="none"/><ellipse cx="${x}" cy="${y - 44}" rx="46" ry="52" fill="#2b1b10"/><ellipse cx="${x}" cy="${y - 4}" rx="40" ry="8" fill="#e6c08a" opacity=".55"/><path d="M${x - 90},${y - 300} q90,-30 180,0" stroke="#f4f8ff" stroke-width="18" stroke-linecap="round" fill="none"/>`;
+  const snowHole = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="34" ry="9" fill="#b8c6d9"/><ellipse cx="${x}" cy="${y - 2}" rx="26" ry="5" fill="#8fa2bb"/><path d="M${x - 40},${y - 2} q8,-10 16,-4 M${x + 24},${y - 6} q8,-6 16,4" stroke="#ffffff" stroke-width="6" stroke-linecap="round" fill="none"/>`;
+  const pinecone = (x, y) => { let o = `<g transform="translate(${x},${y})">`; for (let r = 0; r < 4; r++) for (let c = 0; c <= r; c++) o += `<ellipse cx="${(c - r / 2) * 7}" cy="${r * 6 - 12}" rx="4.5" ry="3.5" fill="${r % 2 ? '#8a5a33' : '#a8703f'}"/>`; return o + '</g>'; };
+  const snowDen = x => `<path d="M${x - 130},240 Q${x - 110},100 ${x + 30},96 Q${x + 190},100 ${x + 220},240 Z" fill="#eef4ff"/><path d="M${x - 120},236 Q${x - 100},120 ${x + 30},116" stroke="#ffffff" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M${x - 36},240 V196 a42,42 0 0 1 84,0 V240 Z" fill="#8a5a33" stroke="#5a3520" stroke-width="5"/><path d="M${x + 6},240 V158" stroke="#5a3520" stroke-width="3"/><path d="M${x + 8},240 V160 a40,40 0 0 1 38,36 V240 Z" fill="#ffd27a" opacity=".85"/><circle cx="${x - 6}" cy="204" r="4" fill="#ffd27a"/>`;
+  const grandma = (x, y, s = 1) => bunny(x, y, s, { k: 'H', mood: 'happy' }) + `<g transform="translate(${x},${y}) scale(${s})"><circle cx="9" cy="-71" r="5.5" fill="none" stroke="#5a3520" stroke-width="1.8"/><circle cx="21" cy="-71" r="5.5" fill="none" stroke="#5a3520" stroke-width="1.8"/><path d="M14.5,-71 h1" stroke="#5a3520" stroke-width="1.8"/><path d="M-22,-46 Q4,-34 26,-46 L22,-30 Q2,-20 -18,-30 Z" fill="#b9a2e0"/><path d="M14,-34 l6,16 l-8,-2 z" fill="#a58bd6"/></g>`;
+  return { faces, squirrel, bunny, bear, tree, oak, acorn, pile, leaves, snowfall, autumn, winter, sky, wrap, lion, lioness, duck, raccoon, turtle, meadow, bush, rainy, cloud, rain, river, log, rock, den, rainbow, night, stars, fireflies, thought, cottage, fence, flower, pot, broken, butterflies, room , mouse, fox, crane, kid, zzz, hill, bigTree, flag, dust, sunset, net, netTorn, table, plate, jar, steam, pond, foxDen, indoor, crowd , snail, sparrow, kitten, chick, giraffe, sunflower, bed, can, leafUmbrella, fog, darkWood, fruitTree, bunting, balloons, cake, pebbles , paws, hollow, snowHole, pinecone, snowDen, grandma };
 })();
 
 const TALES = [
   {
-    id: 'acorn', title: '다람이의 도토리', theme: '나눔', minutes: '5분',
-    cast: [{ k: 'D', base: '다람', kind: '다람쥐', icon: '🐿️', who: '아빠나 엄마를 추천해요' }, { k: 'T', base: '토순', kind: '토끼', icon: '🐰', who: '아이를 추천해요' }, { k: 'G', base: '곰곰', kind: '아기곰', icon: '🐻', who: '가족 누구나' }],
-    cover: A => A.wrap(A.autumn() + A.tree(70, 232, 1.1) + A.tree(335, 232, .9) + A.leaves() + A.pile(150, 238, 10, 1.3) + A.squirrel(220, 240, 1.25, { hold: true }), '도토리 더미 옆에 선 다람쥐 다람이'),
+    id: 'acorn', title: '다람이의 도토리', theme: '나눔', minutes: '6분',
+    cast: [{ k: 'D', base: '다람', kind: '다람쥐', icon: '🐿️', who: '아이를 추천해요' }, { k: 'T', base: '토순', kind: '토끼', icon: '🐰', who: '가족 누구나' }, { k: 'G', base: '곰곰', kind: '아기곰', icon: '🐻', who: '아빠를 추천해요' }],
+    cover: A => A.wrap(A.autumn() + A.oak() + A.leaves() + A.pile(110, 250, 10, 1.3) + A.squirrel(290, 250, 1.25, { hold: true, mood: 'joy' }) + A.bunny(390, 252, .8, { flip: true, mood: 'happy' }) + A.bear(20, 254, .8, { mood: 'happy' }), '도토리를 안은 다람이와 친구들'),
     pages: [
-      { text: ['<h2>[D의] 도토리</h2>', '<p class="by">나누면 더 커지는 이야기</p>'], art: A => A.wrap(A.autumn() + A.tree(70, 232, 1.1) + A.tree(335, 232, .9) + A.leaves() + A.pile(150, 238, 10, 1.3) + A.squirrel(220, 240, 1.25, { hold: true }), '도토리 더미 옆에 선 다람쥐 다람이') },
-      { text: ['가을이 오자 숲속 나무마다 도토리가 주렁주렁 열렸어요.', '[D*는] 아침부터 저녁까지 쉬지 않고 도토리를 모았어요.', '<q data-s="D">겨울이 오기 전에 잔뜩 모아야지!</q>'], art: A => A.wrap(A.autumn() + A.tree(80, 232, 1.2) + A.tree(250, 232, 1.4) + A.tree(370, 232, 1) + A.leaves() + A.acorn(240, 150, 1.4) + A.acorn(285, 170, 1.4) + A.squirrel(170, 240, 1.2, { hold: true }), '도토리가 열린 가을 숲에서 도토리를 줍는 다람이') },
-      { text: ['[D는] 볼이 빵빵해지도록 도토리를 물고 와서, 커다란 참나무 아래 땅속에 꼭꼭 묻었어요.', '하나, 둘, 셋… 묻은 도토리가 백 개도 넘었어요.'], art: A => A.wrap(A.autumn() + A.oak() + A.pile(110, 262, 6, 1.1) + `<path d="M250,250 q15,-12 30,0" fill="#a9763a"/>` + A.squirrel(300, 262, 1.15, { cheeks: true, mood: 'joy' }), '참나무 아래에 도토리를 묻는 볼이 빵빵한 다람이') },
-      { text: ['그때 [T*가] 깡충깡충 다가왔어요.', '<q data-s="T">[D야], 우리 할머니가 아프셔. 도토리 몇 개만 나눠 줄 수 있니?</q>', '[D는] 고개를 휙 돌렸어요. <q data-s="D">안 돼. 이건 다 내 거야.</q>'], art: A => A.wrap(A.autumn() + A.tree(60, 232, .9) + A.pile(190, 246, 8, 1.1) + A.squirrel(250, 250, 1.2, { flip: true, mood: 'pout' }) + A.bunny(110, 250, 1.15, { mood: 'sad' }), '부탁하는 토끼 토순이와 고개를 돌린 다람이') },
-      { text: ['이번에는 [G*가] 배를 문지르며 왔어요.', '<q data-s="G">[D야], 나 배가 너무 고파. 하나만 줄래?</q>', '[D는] 도토리를 등 뒤로 숨겼어요. <q data-s="D">싫어! 너희가 직접 모아.</q>', '[T와] [G는] 시무룩하게 돌아갔어요.'], art: A => A.wrap(A.autumn() + A.tree(350, 232, 1) + A.squirrel(270, 250, 1.15, { flip: true, mood: 'pout', hold: true }) + A.bear(130, 252, 1.15, { mood: 'sad', rub: true }) + A.bunny(55, 252, .8, { mood: 'sad' }), '배고픈 아기곰 곰곰이와 도토리를 숨기는 다람이') },
-      { text: ['그날 밤, 하늘에서 하얀 눈이 펑펑 쏟아졌어요.', '눈은 밤새도록 내려서 숲을 온통 하얗게 덮어 버렸어요.'], art: A => A.wrap(A.sky('#24345f', '#44589a', '#eef4ff', 236) + `<circle cx="330" cy="60" r="22" fill="#fff6c8"/><circle cx="321" cy="54" r="22" fill="#2c3d6c"/>` + A.tree(80, 240, 1.1, true) + A.tree(220, 240, 1.3, true) + A.tree(350, 240, .9, true) + A.snowfall(40), '눈이 펑펑 내리는 밤의 숲') },
-      { text: ['아침에 일어난 [D는] 깜짝 놀랐어요. 도토리를 어디에 묻었는지 하나도 기억나지 않았거든요.', '<q data-s="D">어떡해, 내 도토리가 다 사라졌어!</q>', '[D는] 혼자 눈을 파고 또 팠지만, 작은 앞발은 금세 꽁꽁 얼어 버렸어요.'], art: A => A.wrap(A.winter() + A.oak(true) + `<ellipse cx="290" cy="262" rx="30" ry="8" fill="#dfe8f5"/><ellipse cx="110" cy="258" rx="22" ry="6" fill="#dfe8f5"/>` + A.squirrel(300, 262, 1.15, { mood: 'sad' }), '눈 덮인 참나무 아래에서 도토리를 찾지 못한 다람이') },
-      { text: ['[D는] 눈 위에 털썩 주저앉아 훌쩍훌쩍 울었어요.', '그때 뒤에서 목소리가 들렸어요. <q data-s="T">[D야], 왜 울고 있니?</q>', '[T와] [G였]어요.'], art: A => A.wrap(A.winter() + A.tree(60, 236, 1, true) + A.tree(360, 236, .9, true) + A.squirrel(250, 252, 1.15, { flip: true, mood: 'cry' }) + A.bunny(150, 252, 1.05, { mood: 'happy' }) + A.bear(90, 254, 1, { mood: 'happy' }), '우는 다람이에게 다가온 토순이와 곰곰이') },
-      { text: ['[D는] 부끄러워서 고개를 푹 숙였어요.', '<q data-s="D">어제 너희한테 하나도 안 나눠 줬는데… 그런데도 와 준 거야?</q>', '[G가] 웃으며 말했어요. <q data-s="G">친구가 울고 있는데 어떻게 그냥 가?</q>'], art: A => A.wrap(A.winter() + A.tree(355, 236, 1, true) + A.squirrel(260, 252, 1.2, { flip: true, mood: 'shy' }) + A.bear(150, 254, 1.15, { mood: 'joy' }) + A.bunny(70, 252, .95, { mood: 'happy' }), '부끄러워하는 다람이와 웃는 곰곰이') },
-      { text: ['[G는] 커다란 앞발로 눈을 쓱쓱 치우고, [T는] 기다란 귀를 쫑긋 세워 땅속 소리를 들었어요.', '<q data-s="T">여기야! 여기서 도토리가 데구루루 구르는 소리가 나!</q>', '셋이 함께 파자 도토리가 우르르 쏟아져 나왔어요.'], art: A => A.wrap(A.winter() + A.oak(true) + `<ellipse cx="200" cy="262" rx="62" ry="14" fill="#a9763a"/>` + A.pile(200, 262, 12, 1.1) + A.bear(95, 262, 1, { mood: 'joy' }) + A.bunny(300, 262, .95, { mood: 'joy', ears: -2, flip: true }) + A.squirrel(200, 218, .8, { mood: 'joy' }), '셋이 함께 눈을 파서 도토리를 찾은 장면') },
-      { text: ['[D는] 도토리를 세 무더기로 똑같이 나누었어요.', '<q data-s="D">이건 [T] 할머니 거, 이건 [G] 거, 그리고 이건 내 거야.</q>', '[T와] [G의] 눈이 동그래졌어요.'], art: A => A.wrap(A.winter() + A.pile(95, 268, 6, 1.1) + A.pile(200, 268, 6, 1.1) + A.pile(305, 268, 6, 1.1) + A.bear(70, 228, .75, { mood: 'happy' }) + A.squirrel(200, 228, .8, { mood: 'joy' }) + A.bunny(330, 228, .75, { mood: 'happy', flip: true }), '똑같이 나눈 세 개의 도토리 더미') },
-      { text: ['그날 저녁, 셋은 [D]네 나무 구멍에 모여 따끈한 도토리죽을 나눠 먹었어요.', '혼자 먹을 때보다 훨씬, 훨씬 맛있었어요.', '[D는] 생각했어요. <q data-s="D">나누면 줄어드는 게 아니라 더 커지는구나.</q>'], art: A => A.wrap(`<rect x="-200" y="-150" width="800" height="500" fill="#5a3520"/><ellipse cx="200" cy="120" rx="290" ry="190" fill="#7a4b2a"/><ellipse cx="200" cy="140" rx="250" ry="160" fill="#f2c27a" opacity=".35"/><circle cx="440" cy="150" r="30" fill="#9cc3ea" stroke="#5a3520" stroke-width="8"/><circle cx="450" cy="142" r="3" fill="#fff"/><circle cx="430" cy="160" r="2" fill="#fff"/><rect x="-200" y="240" width="800" height="110" fill="#6b3f22"/><ellipse cx="200" cy="246" rx="60" ry="14" fill="#c9893f"/><path d="M178,236 q22,14 44,0 v-14 h-44z" fill="#e8e1d6"/><ellipse cx="200" cy="222" rx="22" ry="6" fill="#c8954f"/><path d="M190,212 q4,-10 0,-18 M206,212 q4,-10 0,-18" stroke="#fff" stroke-width="2.5" fill="none" opacity=".8"/>` + A.bear(95, 262, 1, { mood: 'joy' }) + A.squirrel(200, 190, .7, { mood: 'joy' }) + A.bunny(305, 262, .95, { mood: 'joy', flip: true }), '나무 구멍 안에서 도토리죽을 나눠 먹는 세 친구') },
-      { end: true, text: ['<h2>끝</h2>', '<p><b>함께 이야기해요</b></p>', '<ol><li>[D는] 왜 처음에 도토리를 나눠 주지 않았을까요?</li><li>[T와] [G는] 왜 [D를] 도와주었을까요?</li><li>우리는 친구와 무엇을 나눌 수 있을까요?</li></ol>'], art: A => A.wrap(A.autumn() + A.tree(60, 232, 1) + A.tree(345, 232, 1.05) + A.leaves() + A.bear(130, 252, 1, { mood: 'joy' }) + A.squirrel(205, 252, 1.05, { mood: 'joy', hold: true }) + A.bunny(275, 252, .95, { mood: 'joy', flip: true }), '나란히 웃고 있는 세 친구') }
+      { text: ['<h2>[D의] 도토리</h2>', '<p class="by">하나, 둘, 셋… 다 같이!</p>'], art: A => A.wrap(A.autumn() + A.oak() + A.leaves() + A.pile(110, 250, 10, 1.3) + A.squirrel(290, 250, 1.25, { hold: true, mood: 'joy' }) + A.bunny(390, 252, .8, { flip: true, mood: 'happy' }) + A.bear(20, 254, .8, { mood: 'happy' }), '도토리를 안은 다람이와 친구들') },
+      { tone: ['bright'], sfx: ['acorn-drop'], act: '다 같이 말해요: “하나, 둘, 셋… 다 내 거!”',
+        text: ['가을 숲에 도토리가 톡, 톡, 떨어졌어요.', '[D*는] 도토리 세기를 세상에서 제일 좋아해요.', '<q data-s="D">하나, 둘, 셋… 다 내 거!</q>'],
+        art: A => A.wrap(A.autumn() + A.tree(80, 232, 1.2) + A.tree(250, 232, 1.4) + A.tree(370, 232, 1) + A.leaves() + `<g class="flutter">${A.acorn(230, 150, 1.4)}</g><g class="flutter" style="animation-delay:-1s">${A.acorn(290, 120, 1.4)}</g>` + A.pile(250, 252, 6, 1.1) + A.squirrel(170, 250, 1.2, { hold: true, mood: 'joy' }), '도토리가 떨어지는 가을 숲에서 도토리를 세는 다람이') },
+      { tone: ['playful'], sfx: ['hop', 'dig-dirt'], act: '손가락으로 열 걸음을 세어 볼까요?',
+        text: ['[D는] 볼이 빵빵해지도록 도토리를 날랐어요.', '커다란 참나무에서 깡충깡충, 딱 열 걸음. 쏙, 쏙, 쏙! 땅속에 꼭꼭 묻었지요.', '<q data-s="D">참나무에서 열 걸음. 나만 아는 비밀이야!</q>'],
+        art: A => A.wrap(A.autumn() + A.oak() + A.paws(236, 258, 10, 10) + `<path d="M334,258 q16,-12 32,0" fill="#a9763a"/>` + A.acorn(350, 248, 1) + A.squirrel(395, 262, 1.15, { flip: true, cheeks: true, mood: 'joy' }), '참나무에서 열 걸음 떨어진 곳에 도토리를 묻는 다람이') },
+      { tone: ['warm'],
+        text: ['그때 [T*가] 귀를 축 늘어뜨리고 왔어요.', '<q data-s="T">[D야], 할머니가 감기에 걸리셨어. 따끈한 도토리죽을 끓여 드리고 싶어.</q>', '[D는] 도토리를 꼭 끌어안았어요.', '<q data-s="D">하나, 둘, 셋… 다 내 거!</q>'],
+        art: A => A.wrap(A.autumn() + A.tree(60, 232, .9) + A.pile(300, 246, 8, 1.1) + A.squirrel(250, 250, 1.2, { flip: true, mood: 'pout', hold: true }) + A.bunny(110, 250, 1.15, { mood: 'sad' }), '부탁하는 토순이와 도토리를 끌어안은 다람이') },
+      { tone: ['sad', 'slow'], sfx: ['stomach', 'heavy-steps'],
+        text: ['이번엔 [G*가] 배를 문지르며 왔어요. 꼬르륵!', '<q data-s="G">[D야], 딱 하나만 줄래?</q>', '<q data-s="D">안 돼! 하나, 둘, 셋… 다 내 거!</q>', '[G는] 쿵, 쿵, 천천히 돌아갔어요.'],
+        art: A => A.wrap(A.autumn() + A.tree(380, 232, 1) + A.pile(320, 250, 8, 1.1) + A.squirrel(270, 250, 1.15, { flip: true, mood: 'pout', hold: true }) + A.bear(100, 252, 1.15, { flip: true, mood: 'sad', rub: true }), '배를 문지르며 돌아가는 곰곰이') },
+      { tone: ['calm', 'slow'], sfx: ['snow-wind'],
+        text: ['그날 밤, 하얀 눈이 펑펑 내렸어요.', '[D는] 나무 구멍 속에서 꼬리 이불을 덮었어요.', '<q data-s="D">괜찮아. 내 도토리는 땅속에 꼭꼭 있으니까.</q>', '눈은 밤새 그치지 않았어요.'],
+        art: A => A.wrap(A.sky('#24345f', '#44589a', '#eef4ff', 236) + `<circle cx="420" cy="140" r="22" fill="#fff6c8"/><circle cx="411" cy="134" r="22" fill="#2c3d6c"/>` + A.tree(40, 240, 1.1, true) + A.tree(360, 240, .9, true) + A.hollow(200, 250) + A.squirrel(200, 230, .6, { mood: 'happy' }) + A.zzz(240, 186) + A.snowfall(40), '눈 오는 밤, 나무 구멍 속에서 잠든 다람이') },
+      { tone: ['puzzled'], act: '어느 나무일까요? 손가락으로 골라 볼까요?',
+        text: ['아침이 되자 숲이 온통 하얘졌어요.', '길도, 바위도, 참나무도 모두 눈 모자를 썼어요.', '<q data-s="D">어? 내 참나무는… 어느 나무였지?</q>'],
+        art: A => A.wrap(A.winter() + A.tree(40, 236, 1.1, true) + A.tree(130, 236, 1.2, true) + A.tree(300, 236, 1.2, true) + A.tree(390, 236, 1.1, true) + A.squirrel(215, 256, 1.15, { mood: 'sad' }) + `<text x="250" y="172" font-family="Jua, sans-serif" font-size="44" fill="#23395b">?</text>`, '똑같아 보이는 눈 덮인 나무들 사이의 다람이') },
+      { tone: ['tense', 'slow'], sfx: ['dig-snow', 'dig-snow', 'dig-snow'], act: '이번엔 뭐가 나올까요?',
+        text: ['여기를 팠어요. 사각사각… 돌멩이!', '저기를 팠어요. 사각사각… 솔방울!', '또 팠어요. 사각사각… 아무것도 없었어요.'],
+        art: A => A.wrap(A.winter() + A.snowHole(40, 258) + A.rock(40, 254, .45) + A.snowHole(150, 258) + A.pinecone(150, 250) + A.snowHole(260, 258) + A.squirrel(330, 262, 1.15, { flip: true, mood: 'sad' }), '눈 속 세 구멍에서 돌멩이, 솔방울, 빈 구멍') },
+      { tone: ['sad', 'slow'], sfx: ['stomach'],
+        text: ['앞발이 꽁꽁 얼었어요. 배에서는 꼬르륵 소리가 났어요.', '[D는] 문득 어제의 [G가] 떠올랐어요.', '<q data-s="D">[G도]… 이렇게 배가 고팠겠구나.</q>'],
+        art: A => A.wrap(A.winter() + A.squirrel(150, 258, 1.2, { mood: 'cry' }) + A.thought(300, 150, A.bear(300, 186, .5, { mood: 'sad', rub: true, k: 'x' })), '곰곰이를 떠올리는 다람이') },
+      { tone: ['whisper', 'slow'], sfx: ['knock'],
+        text: ['[D는] 눈을 헤치고 [G]네 굴로 갔어요. 똑, 똑.', '<q data-s="D">[G야], 어제는 미안해. 나 좀 도와줄 수 있어?</q>', '문이 천천히 열렸어요.'],
+        art: A => A.wrap(A.winter() + A.snowDen(300) + A.squirrel(170, 258, 1.15, { mood: 'shy' }), '곰곰이네 굴 문을 두드리는 다람이') },
+      { tone: ['bright'], sfx: ['sniff'], act: '곰곰이처럼 킁킁, 토순이처럼 귀를 쫑긋 해 볼까요?',
+        text: ['<q data-s="G">그럼! [T도] 부르자.</q>', '[G는] 코를 킁킁, [T는] 귀를 쫑긋.', '<q data-s="G">이 나무야! 여기서 네 냄새가 나.</q>'],
+        art: A => A.wrap(A.winter() + A.oak(true) + A.bear(275, 262, 1.05, { flip: true, mood: 'joy' }) + A.bunny(360, 262, .95, { flip: true, mood: 'happy', ears: -2 }) + A.squirrel(100, 262, 1.05, { mood: 'happy' }), '참나무 냄새를 맡는 곰곰이와 귀를 세운 토순이') },
+      { tone: ['joyful'], sfx: ['acorns-pour'], act: '다 같이 열까지 세어요!',
+        text: ['<q data-s="D">참나무에서 열 걸음!</q>', '셋이 함께 걸으며 셌어요. 하나, 둘, 셋… 열!', '<q data-s="T">쉿! 여기 아래서 데구루루 소리가 나.</q>', '파고 또 파자, 도토리가 와르르 쏟아졌어요.'],
+        art: A => A.wrap(A.winter() + A.oak(true) + A.paws(236, 262, 10, 8, '#b9c7db') + `<ellipse cx="340" cy="262" rx="52" ry="13" fill="#a9763a"/>` + A.pile(340, 262, 10, 1.05) + A.bear(-10, 262, .9, { mood: 'joy' }) + A.bunny(80, 262, .85, { mood: 'joy' }) + A.squirrel(340, 222, .75, { flip: true, mood: 'joy' }), '열 걸음을 세어 도토리를 찾은 세 친구') },
+      { tone: ['warm'], act: '이번엔 뭐라고 했을까요? 다 같이: “하나, 둘, 셋… 다 같이 먹자!”',
+        text: ['[D는] 도토리를 세 무더기로 나누었어요.', '<q data-s="D">하나는 [T]네 할머니께, 하나는 [G에게], 하나는 나에게.</q>', '<q data-s="D">하나, 둘, 셋… 다 같이 먹자!</q>'],
+        art: A => A.wrap(A.winter() + A.pile(95, 268, 6, 1.1) + A.pile(200, 268, 6, 1.1) + A.pile(305, 268, 6, 1.1) + A.bear(70, 228, .75, { mood: 'joy' }) + A.squirrel(200, 228, .8, { mood: 'joy' }) + A.bunny(330, 228, .75, { mood: 'happy', flip: true }), '똑같이 나눈 세 개의 도토리 더미') },
+      { tone: ['warm', 'slow'], sfx: ['steam'],
+        text: ['그날 저녁, [T]네 집에 김이 모락모락 피어올랐어요.', '할머니도, [G도], [D도] 도토리죽을 후후 불어 먹었어요.', '[D의] 볼이 또 빵빵해졌어요. 이번엔 웃음 때문이었어요.'],
+        art: A => A.wrap(`<rect x="-200" y="-150" width="800" height="500" fill="#5a3520"/><ellipse cx="200" cy="120" rx="290" ry="190" fill="#7a4b2a"/><ellipse cx="200" cy="140" rx="250" ry="160" fill="#f2c27a" opacity=".35"/><circle cx="440" cy="150" r="30" fill="#9cc3ea" stroke="#5a3520" stroke-width="8"/><circle cx="450" cy="142" r="3" fill="#fff"/><circle cx="430" cy="160" r="2" fill="#fff"/><rect x="-200" y="240" width="800" height="110" fill="#6b3f22"/><ellipse cx="200" cy="246" rx="60" ry="14" fill="#c9893f"/><path d="M178,236 q22,14 44,0 v-14 h-44z" fill="#e8e1d6"/><ellipse cx="200" cy="222" rx="22" ry="6" fill="#c8954f"/><path d="M190,212 q4,-10 0,-18 M206,212 q4,-10 0,-18" stroke="#fff" stroke-width="2.5" fill="none" opacity=".8"/>` + A.grandma(-10, 262, .95) + A.bear(95, 262, 1, { mood: 'joy' }) + A.squirrel(200, 190, .7, { mood: 'joy', cheeks: true }) + A.bunny(305, 262, .95, { mood: 'joy', flip: true }), '토순이네 집에서 도토리죽을 먹는 할머니와 세 친구') },
+      { end: true, text: ['<h2>끝</h2>', '<p><b>함께 이야기해요</b></p>', '<ol><li>눈 속에서 도토리를 찾지 못했을 때, [D는] 어떤 마음이었을까요?</li><li>[D는] 왜 [G에게] 먼저 “미안해”라고 했을까요?</li><li>“다 내 거!”가 “다 같이 먹자!”로 바뀌었어요. 우리 가족이 다 같이 나누고 싶은 건 뭐예요?</li></ol>'], art: A => A.wrap(A.winter() + A.oak(true) + A.grandma(380, 252, .85) + A.bear(80, 252, 1, { mood: 'joy' }) + A.squirrel(200, 252, 1.05, { mood: 'joy', hold: true }) + A.bunny(300, 252, .95, { mood: 'joy', flip: true }), '눈 덮인 참나무 아래에서 웃는 세 친구와 할머니') }
     ]
   },
   {
@@ -2096,13 +2135,64 @@ function renderShelf() {
     b.append(art, tag, n, i); shelf.append(b);
   });
 }
+/* 동화 효과음: 파일 없이 브라우저에서 바로 만든다. 쪽을 넘기면 그 쪽의 소리가 차례로 난다 */
+let sfxOn = true;
+try { sfxOn = localStorage.getItem('kk-sfx') !== 'off'; } catch (e) {}
+function sfxCtx() { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); return audio; }
+function sfxTone(t, f0, f1, dur, type = 'sine', vol = .2) {
+  const a = sfxCtx(), o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0008, t + dur);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + .02);
+}
+function sfxNoise(t, dur, type, freq, vol = .2, q = 1, sweep) {
+  const a = sfxCtx(), n = Math.floor(a.sampleRate * dur), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  s.buffer = b; f.type = type; f.frequency.setValueAtTime(freq, t); f.Q.value = q; if (sweep) f.frequency.exponentialRampToValueAtTime(sweep, t + dur);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + Math.min(.05, dur / 4)); g.gain.exponentialRampToValueAtTime(.0008, t + dur);
+  s.connect(f); f.connect(g); g.connect(a.destination); s.start(t); s.stop(t + dur);
+}
+const SFX = {
+  'acorn-drop': t => { sfxTone(t, 1100, 520, .09, 'triangle', .22); sfxTone(t + .32, 980, 480, .09, 'triangle', .2); return .6; },
+  hop: t => { sfxTone(t, 420, 820, .12, 'sine', .16); sfxTone(t + .2, 460, 900, .12, 'sine', .16); return .45; },
+  'dig-dirt': t => { [0, .22, .44].forEach(d => sfxNoise(t + d, .14, 'lowpass', 700, .3)); return .7; },
+  'dig-snow': t => { sfxNoise(t, .12, 'highpass', 2800, .18); sfxNoise(t + .16, .12, 'highpass', 3200, .16); return .4; },
+  stomach: t => { const a = sfxCtx(), o = a.createOscillator(), l = a.createOscillator(), lg = a.createGain(), g = a.createGain();
+    o.type = 'sawtooth'; o.frequency.value = 95; l.frequency.value = 9; lg.gain.value = 30; l.connect(lg); lg.connect(o.frequency);
+    const f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 400;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.18, t + .1); g.gain.linearRampToValueAtTime(.12, t + .45); g.gain.exponentialRampToValueAtTime(.001, t + .7);
+    o.connect(f); f.connect(g); g.connect(a.destination); o.start(t); l.start(t); o.stop(t + .72); l.stop(t + .72); return .8; },
+  'heavy-steps': t => { sfxTone(t, 110, 45, .22, 'sine', .45); sfxTone(t + .45, 105, 42, .22, 'sine', .4); return .75; },
+  'snow-wind': t => { sfxNoise(t, 2.2, 'bandpass', 500, .12, 1.2, 1400); return 1.2; },
+  knock: t => { sfxTone(t, 260, 140, .08, 'triangle', .5); sfxNoise(t, .05, 'bandpass', 900, .25, 3); sfxTone(t + .3, 250, 135, .08, 'triangle', .5); sfxNoise(t + .3, .05, 'bandpass', 900, .25, 3); return .6; },
+  sniff: t => { sfxNoise(t, .16, 'highpass', 1800, .16); sfxNoise(t + .26, .16, 'highpass', 1900, .16); return .5; },
+  'acorns-pour': t => { for (let i = 0; i < 14; i++) sfxTone(t + i * .055 + Math.random() * .03, 900 + Math.random() * 500, 420, .08, 'triangle', .14); return .9; },
+  steam: t => { sfxNoise(t, 1.6, 'highpass', 3000, .07, .7); return 1; }
+};
+let sfxTimer = null;
+function playSfx(list) {
+  clearTimeout(sfxTimer);
+  if (!sfxOn || !list || !list.length) return;
+  try {
+    const a = sfxCtx(); let t = a.currentTime + .35;
+    list.forEach(k => { if (SFX[k]) t += SFX[k](t) + .15; });
+  } catch (e) {}
+}
+const TONE_WORD = { bright: '밝고 신나게', playful: '장난스럽게', warm: '따뜻하게', sad: '조금 슬프게', calm: '차분하게', tense: '조마조마하게, “…”에서 잠깐 쉬고', puzzled: '갸우뚱하며', whisper: '작은 목소리로', joyful: '기쁘게' };
+function toneLine(pg) {
+  if (!pg.tone) return '';
+  const w = TONE_WORD[pg.tone[0]] || '', slow = pg.tone.includes('slow') ? ' · 천천히' : '';
+  return `<p class="r-tone"><span aria-hidden="true">🎙</span> 읽는 느낌: ${w}${slow}</p>`;
+}
 let tale = null, tp = 0;
 function showPage() {
   const pg = tale.pages[tp];
   $t('rArt').innerHTML = pg.art(ART);
   const c = castOf(tale), names = {};
   Object.keys(c.names).forEach(k => { names[k] = esc(c.names[k]); });
-  $t('rText').innerHTML = pg.text.map(l => fillNames(l, tale, names)).map(l => /^<(h2|p|ol)/.test(l) ? l : '<p>' + l + '</p>').join('')
+  $t('rText').innerHTML = (toneLine(pg) + pg.text.map(l => fillNames(l, tale, names)).map(l => /^<(h2|p|ol)/.test(l) ? l : '<p>' + l + '</p>').join('')
+    + (pg.act ? `<p class="r-act"><span aria-hidden="true">🙌</span> ${fillNames(pg.act, tale, names)}</p>` : ''))
     .replace(/<q data-s="([A-Z])">/g, (all, k) => {
       if (!c.faces[k] && !c.names[k]) return all;
       const who = nameForms(tale.cast.find(q => q.k === k).base, c.names[k]).form;
@@ -2113,6 +2203,7 @@ function showPage() {
   $t('rPrev').disabled = tp === 0;
   $t('rNext').textContent = tp === tale.pages.length - 1 ? '↺' : '›';
   $t('rText').scrollTop = 0;
+  playSfx(pg.sfx);
   $t('rNext').setAttribute('aria-label', tp === tale.pages.length - 1 ? '처음부터 다시 읽기' : '다음 쪽');
 }
 function openTale(t) { tale = t; tp = 0; applyFaces(t); $t('rTitle').textContent = fillNames(t.pages[0].text[0].replace(/<[^>]+>/g, ''), t, castOf(t).names); $t('reader').hidden = false; readerLandscape(true); showPage(); $t('rNext').focus(); }
@@ -2122,6 +2213,9 @@ function turn(d) {
   showPage();
 }
 $t('rNext').addEventListener('click', () => turn(1));
+function sfxLabel() { $t('rSfx').setAttribute('aria-pressed', String(sfxOn)); $t('rSfx').textContent = sfxOn ? '🔔' : '🔕'; $t('rSfx').setAttribute('aria-label', sfxOn ? '효과음 끄기' : '효과음 켜기'); }
+sfxLabel();
+$t('rSfx').addEventListener('click', () => { sfxOn = !sfxOn; try { localStorage.setItem('kk-sfx', sfxOn ? 'on' : 'off'); } catch (e) {} sfxLabel(); if (sfxOn && tale) playSfx(tale.pages[tp].sfx); });
 $t('rPrev').addEventListener('click', () => turn(-1));
 $t('rArt').addEventListener('click', () => turn(1));
 function readerLandscape(on) {
