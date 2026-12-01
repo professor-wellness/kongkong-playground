@@ -1945,7 +1945,38 @@ const ART = (() => {
   const bug = (x, y) => `<g class="fly"><circle cx="${x}" cy="${y}" r="5" fill="#fff38a" style="filter:drop-shadow(0 0 5px #fff38a)"/><ellipse cx="${x - 4}" cy="${y - 5}" rx="4" ry="2.5" fill="#ffffff" opacity=".7"/></g>`;
   const trail = () => `<path d="M-110,266 Q60,244 180,258 T380,256" stroke="#e9f3ff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9" style="filter:drop-shadow(0 0 4px #ffffff)"/>`;
   const hat = (x, y, rot = 0) => `<g transform="translate(${x},${y}) rotate(${rot})"><path d="M-11,0 L0,-26 L11,0 Z" fill="#ff6b8a" stroke="#c94a6a" stroke-width="2"/><circle cx="0" cy="-27" r="4" fill="#ffcf3f"/><path d="M-6,-8 h12" stroke="#ffcf3f" stroke-width="3"/></g>`;
-  return { faces, squirrel, bunny, bear, tree, oak, acorn, pile, leaves, snowfall, autumn, winter, sky, wrap, lion, lioness, duck, raccoon, turtle, meadow, bush, rainy, cloud, rain, river, log, rock, den, rainbow, night, stars, fireflies, thought, cottage, fence, flower, pot, broken, butterflies, room , mouse, fox, crane, kid, zzz, hill, bigTree, flag, dust, sunset, net, netTorn, table, plate, jar, steam, pond, foxDen, indoor, crowd , snail, sparrow, kitten, chick, giraffe, sunflower, bed, can, leafUmbrella, fog, darkWood, fruitTree, bunting, balloons, cake, pebbles , paws, hollow, snowHole, pinecone, snowDen, grandma , frog, pouch, stones, boards, sparkles, dewCap, grass, drops, crown, bug, trail, hat };
+  /* 꼼지와 퐁당이: 두더지, 수달, 물길 소품 */
+  const mole = (x, y, s = 1, o = {}) => {
+    const f = o.flip ? -1 : 1, m = o.mood || 'happy', k = o.k || 'K';
+    return `<g transform="translate(${x},${y}) scale(${s * f},${s})">
+      <ellipse cx="0" cy="-26" rx="26" ry="26" fill="#5d5a66"/><ellipse cx="6" cy="-22" rx="14" ry="16" fill="#77738a"/>
+      <ellipse cx="-12" cy="-2" rx="11" ry="5" fill="#f4a3b5"/><ellipse cx="14" cy="-2" rx="11" ry="5" fill="#f4a3b5"/>
+      <g transform="rotate(${o.dig ? -50 : -20} 26 -30)"><ellipse cx="32" cy="-30" rx="12" ry="8" fill="#f4a3b5"/><path d="M40,-36 l6,-2 M42,-30 l7,0 M40,-24 l6,2" stroke="#e07b93" stroke-width="2" stroke-linecap="round"/></g>
+      ${head(k, 10, -58, 22, f, '#5d5a66', '#47444f', `<circle cx="10" cy="-58" r="20" fill="#5d5a66"/>
+      ${face(16, -62, m)}<g transform="translate(31,-54)" fill="#f48aa4"><circle r="4"/><circle cx="-3" cy="-4" r="2.6"/><circle cx="3" cy="-4" r="2.6"/><circle cx="4" cy="2" r="2.6"/><circle cx="-4" cy="2" r="2.6"/></g>${mouth(24, -46, m)}`)}
+    </g>`;
+  };
+  const otter = (x, y, s = 1, o = {}) => {
+    const f = o.flip ? -1 : 1, m = o.mood || 'happy', k = o.k || 'B';
+    return `<g transform="translate(${x},${y}) scale(${s * f},${s})">
+      <path d="M-14,-6 C-46,-4 -60,-14 -64,-26 C-50,-18 -34,-18 -16,-22 Z" fill="#7a4e33"/>
+      <ellipse cx="0" cy="-34" rx="20" ry="32" fill="#8a5a3c"/><ellipse cx="5" cy="-32" rx="11" ry="24" fill="#f1dcc0"/>
+      <ellipse cx="-8" cy="-2" rx="9" ry="5" fill="#7a4e33"/><ellipse cx="12" cy="-2" rx="9" ry="5" fill="#7a4e33"/>
+      <ellipse cx="20" cy="-44" rx="6" ry="9" fill="#8a5a3c" transform="rotate(${o.wave ? -60 : 20} 20 -44)"/>
+      ${head(k, 6, -76, 22, f, '#8a5a3c', '#6b4229', `<circle cx="-8" cy="-92" r="6" fill="#7a4e33"/><circle cx="18" cy="-93" r="6" fill="#7a4e33"/>
+      <circle cx="6" cy="-76" r="20" fill="#8a5a3c"/><ellipse cx="14" cy="-68" rx="13" ry="9" fill="#f1dcc0"/>
+      ${face(10, -80, m)}<ellipse cx="22" cy="-71" rx="4" ry="3" fill="#3a2a22"/><path d="M24,-68 l12,-3 M24,-66 l12,2" stroke="#3a2a22" stroke-width="1.2"/>${mouth(18, -62, m)}`)}
+    </g>`;
+  };
+  const brook = () => `<path d="M286,232 C320,226 380,236 520,224 L520,310 L262,310 C282,286 276,254 286,232 Z" fill="#6cc0ef"/><path d="M320,252 q20,-6 40,0 M400,270 q24,-6 48,0 M340,290 q20,-5 40,0" stroke="#e7f6ff" stroke-width="4" fill="none" stroke-linecap="round" class="wave"/>`;
+  const mound = (x, y, s = 1) => `<path transform="translate(${x},${y}) scale(${s})" d="M-46,0 Q-40,-34 0,-36 Q40,-34 46,0 Z" fill="#9a6a3f"/><g fill="#7a4e2a"><circle cx="${x - 40}" cy="${y - 4}" r="4"/><circle cx="${x + 34}" cy="${y - 6}" r="3"/><circle cx="${x + 52}" cy="${y - 2}" r="3"/></g>`;
+  const channel = (water = false) => `<path d="M300,262 Q250,250 200,268" stroke="#8a5a33" stroke-width="18" fill="none" stroke-linecap="round"/>${water ? `<path d="M300,262 Q250,250 200,268" stroke="#6cc0ef" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M284,257 q-12,-3 -24,0 M240,258 q-10,2 -20,4" stroke="#e7f6ff" stroke-width="3" fill="none" stroke-linecap="round" class="wave"/>` : ''}`;
+  const pool = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="62" ry="15" fill="#8a5a33"/><ellipse cx="${x}" cy="${y - 1}" rx="54" ry="11" fill="#6cc0ef"/><path d="M${x - 30},${y - 2} q10,-4 20,0" stroke="#e7f6ff" stroke-width="3" fill="none"/>`;
+  const splash = (x, y) => [[0, 0], [14, -10], [-14, -8], [6, -22], [-6, -18]].map(([a, b]) => `<circle cx="${x + a}" cy="${y + b}" r="${3 + (a + 30) % 3}" fill="#bfe8ff"/>`).join('');
+  const tunnel = () => `<rect x="-200" y="-150" width="800" height="500" fill="#7a4e2a"/><rect x="-200" y="-150" width="800" height="110" fill="#9fd36b"/><path d="M-200,262 Q60,226 200,248 T600,236 L600,290 Q340,300 200,284 T-200,300 Z" fill="#b98858"/><g fill="#6b4224">${[[40, 120], [300, 150], [420, 100], [160, 320], [460, 320]].map(([a, b]) => `<ellipse cx="${a}" cy="${b}" rx="12" ry="7"/>`).join('')}</g>`;
+  const smallRainbow = (x, y, s = .45) => `<g transform="translate(${x},${y}) scale(${s})">${rainbow()}</g>`;
+  const rings = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="14" ry="4" fill="none" stroke="#e7f6ff" stroke-width="2.5"/><ellipse cx="${x}" cy="${y}" rx="26" ry="7" fill="none" stroke="#e7f6ff" stroke-width="2" opacity=".6"/>`;
+  return { faces, squirrel, bunny, bear, tree, oak, acorn, pile, leaves, snowfall, autumn, winter, sky, wrap, lion, lioness, duck, raccoon, turtle, meadow, bush, rainy, cloud, rain, river, log, rock, den, rainbow, night, stars, fireflies, thought, cottage, fence, flower, pot, broken, butterflies, room , mouse, fox, crane, kid, zzz, hill, bigTree, flag, dust, sunset, net, netTorn, table, plate, jar, steam, pond, foxDen, indoor, crowd , snail, sparrow, kitten, chick, giraffe, sunflower, bed, can, leafUmbrella, fog, darkWood, fruitTree, bunting, balloons, cake, pebbles , paws, hollow, snowHole, pinecone, snowDen, grandma , frog, pouch, stones, boards, sparkles, dewCap, grass, drops, crown, bug, trail, hat, mole, otter, brook, mound, channel, pool, splash, tunnel, smallRainbow, rings };
 })();
 
 const TALES = [
@@ -2236,6 +2267,54 @@ const TALES = [
         art: A => A.wrap(A.sunset() + A.bunting() + A.cake(210, 248, 1.2) + A.giraffe(330, 252, 1, { flip: true, kneel: true, mood: 'joy' }) + A.bunny(90, 252, .85, { mood: 'joy' }) + A.mouse(150, 252, 1.05, { mood: 'joy' }), "촛불") },
       { end: true, text: ['<h2>끝</h2>', '<p><b>함께 이야기해요</b></p>', "<ol><li>아무것도 닿지 않을 때 친구들은 어떤 마음이었을까요?</li><li>[Z는] 무릎을 꿇고 무엇을 알게 되었나요?</li><li>동생이나 친구의 눈높이에서 도와준 적이 있나요?</li></ol>"], art: A => A.wrap(A.meadow() + A.bunting() + A.balloons(80, 252, 60) + A.giraffe(260, 252, 1, { flip: true, kneel: true, mood: 'joy' }) + A.bunny(130, 252, .85, { mood: 'joy' }) + A.mouse(185, 252, 1.05, { mood: 'joy' }), '함께 웃는 친구들') }
     ]
+  },
+  {
+    id: 'stream', title: '꼼지와 퐁당이의 무지개 물길', theme: '우정', minutes: '6분',
+    cast: [{ k: "K", base: "꼼지", kind: "두더지", icon: "🐾", who: "아이를 추천해요" }, { k: "B", base: "퐁당", kind: "수달", icon: "🦦", who: "가족 누구나" }],
+    cover: A => A.wrap(A.meadow() + A.brook() + A.channel(true) + A.pool(178, 276) + A.smallRainbow(150, 112) + A.mole(170, 262, 1.1, { mood: 'joy' }) + A.otter(260, 262, 1.05, { flip: true, mood: 'joy' }), "꼼지와 퐁당이의 무지개 물길"),
+    pages: [
+      { text: ["<h2>[K와] [B의] 무지개 물길</h2>", "<p class=\"by\">네 거랑 내 거랑, 같이 하자!</p>"], art: A => A.wrap(A.meadow() + A.brook() + A.channel(true) + A.pool(178, 276) + A.smallRainbow(150, 112) + A.mole(170, 262, 1.1, { mood: 'joy' }) + A.otter(260, 262, 1.05, { flip: true, mood: 'joy' }), "꼼지와 퐁당이의 무지개 물길") },
+      { tone: ["bright"], sfx: ["dig-dirt"], act: "꼼지처럼 두 손으로 사각사각 파 볼까요?",
+        text: ["언덕 아래 땅속에 두더지 [K가] 살아요.", "[K는] 땅 파기 대장이에요.", "사각사각, 쏙! 굴을 파면 신이 나지요."],
+        art: A => A.wrap(A.meadow() + A.mound(220, 252, 1.3) + A.mole(220, 236, 1.2, { mood: 'joy', dig: true }) + `<g fill="#9a6a3f"><circle cx="170" cy="200" r="4"/><circle cx="270" cy="196" r="3"/><circle cx="258" cy="180" r="3"/></g>`, "땅 파기 대장") },
+      { tone: ["bright"], sfx: ["splash"],
+        text: ["언덕 너머 냇가에는 수달 [B가] 살아요.", "[B는] 헤엄 대장이에요. 첨벙첨벙, 퐁당!", "둘은 둘도 없는 단짝이었어요."],
+        art: A => A.wrap(A.meadow() + A.brook() + A.otter(380, 268, 1.1, { flip: true, mood: 'joy', wave: true }) + A.splash(330, 250), "헤엄 대장") },
+      { tone: ["playful"], act: "다 같이 말해요: \"내 거 하자, 내 거!\"",
+        text: ["그런데 둘은 놀 때마다 말했어요.", "<q data-s=\"K\">내 거 하자, 내 거! 굴 파기!</q>", "<q data-s=\"B\">아니야, 내 거 하자, 내 거! 헤엄치기!</q>"],
+        art: A => A.wrap(A.meadow() + A.brook() + A.mound(110, 252) + A.mole(110, 252, 1.1, { mood: 'pout' }) + A.otter(360, 258, 1.05, { flip: true, mood: 'pout' }), "내 거 하자 (후렴)") },
+      { tone: ["sad"], sfx: ["heavy-steps"],
+        text: ["어느 날, 둘은 크게 다퉜어요.", "<q data-s=\"K\">내 거 하자, 내 거!</q>", "<q data-s=\"B\">싫어! 내 거 하자, 내 거!</q>", "둘은 쿵쿵, 각자 집으로 돌아가 버렸어요."],
+        art: A => A.wrap(A.meadow() + A.brook() + A.mound(40, 252) + A.mole(100, 252, 1.05, { flip: true, mood: 'pout' }) + A.otter(400, 262, 1, { mood: 'pout' }), "다툼") },
+      { tone: ["sad", "slow"], sfx: ["dig-dirt"],
+        text: ["[K는] 혼자 굴을 팠어요. 사각사각…", "그런데 하나도 재미없었어요.", "\"[K야], 대단하다!\" 말해 줄 친구가 없었거든요."],
+        art: A => A.wrap(A.tunnel() + A.mole(220, 262, 1.15, { mood: 'sad' }), "혼자 굴 파기") },
+      { tone: ["sad", "slow"], sfx: ["splash"], act: "앞쪽이랑 무엇이 똑같을까요?",
+        text: ["[B도] 혼자 헤엄쳤어요. 첨벙첨벙…", "그런데 하나도 재미없었어요.", "\"[B야], 멋지다!\" 말해 줄 친구가 없었거든요."],
+        art: A => A.wrap(A.meadow() + A.brook() + A.otter(390, 268, 1.05, { flip: true, mood: 'sad' }), "혼자 헤엄치기") },
+      { tone: ["calm"], sfx: ["plop"],
+        text: ["다음 날 아침, [K는] 언덕 위에서 냇가를 내려다보았어요.", "[B가] 혼자 돌멩이를 던지고 있었어요. 퐁당, 퐁당.", "<q data-s=\"K\">[B도] 심심한가 봐…</q>"],
+        art: A => A.wrap(A.meadow() + A.brook() + `<path d="M-110,236 Q-20,120 120,130 Q220,140 250,236 Z" fill="#86c35a"/>` + A.mole(110, 140, .8, { mood: 'happy' }) + A.otter(360, 262, 1, { flip: true, mood: 'sad' }) + A.rings(420, 262), "언덕 위에서") },
+      { tone: ["warm"],
+        text: ["[K는] 꼼지락꼼지락 냇가로 내려갔어요.", "<q data-s=\"K\">[B야], 어제는 미안해. 오늘은 네 거 하자!</q>", "[B의] 눈이 동그래졌어요."],
+        art: A => A.wrap(A.meadow() + A.brook() + A.mole(170, 258, 1.1, { mood: 'shy' }) + A.otter(330, 262, 1.05, { flip: true, mood: 'joy' }), "먼저 다가가기 (선택)") },
+      { tone: ["playful"], sfx: ["splash", "sneeze"], act: "다 같이 \"에취!\" 해 볼까요?",
+        text: ["발끝을 담갔더니, 앗, 차가워!", "무릎까지 들어갔더니, 앗, 깊어!", "고개를 숙였더니, 에취! 코에 물이 들어갔어요."],
+        art: A => A.wrap(A.meadow() + A.brook() + A.mole(270, 256, 1.05, { mood: 'cry' }) + A.splash(310, 228) + A.otter(400, 266, 1, { flip: true, mood: 'joy' }), "세 번 첨벙 (세 번 실패)") },
+      { tone: ["joyful"], sfx: ["dig-dirt", "splash"], act: "물이 어디로 흘러갈까요?",
+        text: ["<q data-s=\"K\">좋은 생각! 내가 땅을 파고, 네가 물을 데려오면 어때?</q>", "[K는] 사각사각 물길을 팠어요.", "[B는] 첨벙첨벙 물을 끌어왔어요."],
+        art: A => A.wrap(A.meadow() + A.brook() + A.channel() + A.mole(170, 262, 1.05, { mood: 'joy', dig: true }) + A.otter(330, 266, 1, { flip: true, mood: 'joy', wave: true }) + A.splash(300, 248), "좋은 생각 (단서 회수)") },
+      { tone: ["joyful"], sfx: ["river-rush"],
+        text: ["콸콸콸! 냇물이 물길을 따라 언덕 아래로 흘렀어요.", "[K에게] 딱 맞는 얕은 물놀이터가 생겼지요.", "<q data-s=\"K\">여기선 하나도 안 무서워!</q>"],
+        art: A => A.wrap(A.meadow() + A.brook() + A.channel(true) + A.pool(178, 276) + A.mole(178, 272, .95, { mood: 'joy' }) + A.otter(330, 266, 1, { flip: true, mood: 'joy' }), "얕은 웅덩이 (단서 회수)") },
+      { tone: ["joyful"], sfx: ["sparkle"],
+        text: ["해님이 물보라를 비추자, 물길 위에 작은 무지개가 떴어요.", "<q data-s=\"B\">와, 무지개 물길이다!</q>", "둘은 사각사각, 첨벙첨벙 해가 질 때까지 놀았어요."],
+        art: A => A.wrap(A.meadow() + A.brook() + A.channel(true) + A.pool(178, 276) + A.smallRainbow(150, 112) + A.splash(220, 236) + A.mole(170, 272, .95, { mood: 'joy' }) + A.otter(300, 262, 1, { flip: true, mood: 'joy', wave: true }), "무지개 물길") },
+      { tone: ["warm", "slow"], act: "이번엔 뭐라고 약속했을까요? \"네 거랑 내 거랑, 같이 하자!\"",
+        text: ["해 질 녘, 둘은 나란히 앉아 약속했어요.", "<q data-s=\"K\">네 거랑 내 거랑, 같이 하자!</q>", "<q data-s=\"B\">네 거랑 내 거랑, 같이 하자!</q>"],
+        art: A => A.wrap(A.sunset() + A.brook() + A.channel(true) + A.pool(178, 276) + A.mole(180, 258, 1, { mood: 'joy' }) + A.otter(245, 258, 1, { flip: true, mood: 'joy' }), "바뀐 후렴") },
+      { end: true, text: ['<h2>끝</h2>', '<p><b>함께 이야기해요</b></p>', "<ol><li>혼자 놀 때 [K와] [B는] 어떤 마음이었을까요?</li><li>[K는] 왜 먼저 \"오늘은 네 거 하자!\"라고 했을까요?</li><li>친구와 하고 싶은 게 다를 때, 어떻게 같이 놀 수 있을까요?</li></ol>"], art: A => A.wrap(A.meadow() + A.brook() + A.channel(true) + A.pool(178, 276) + A.smallRainbow(150, 112) + A.mole(170, 262, 1.1, { mood: 'joy' }) + A.otter(260, 262, 1.05, { flip: true, mood: 'joy' }), '함께 웃는 친구들') }
+    ]
   }
 ];
 /* 이름 바꾸기: [D는] 처럼 쓰면 받침에 맞춰 조사를 고른다. 별(*)은 이름을 바꾸지 않았을 때 '다람쥐 다람이'처럼 동물 이름을 붙인다 */
@@ -2264,7 +2343,7 @@ function esc(t) { return String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<'
 const CAST = {};
 function castOf(t) { return CAST[t.id] || (CAST[t.id] = { names: {}, faces: {} }); }
 function applyFaces(t) { const c = castOf(t); Object.keys(ART.faces).forEach(k => delete ART.faces[k]); t.cast.forEach(r => { if (c.faces[r.k]) ART.faces[r.k] = c.faces[r.k]; }); }
-const SOON = [['🤝', '우정', '두 친구의 무지개 다리']];
+const SOON = [];
 
 const $t = id => document.getElementById(id);
 function renderShelf() {
@@ -2352,6 +2431,11 @@ Object.assign(SFX, {
   whee: t => { sfxTone(t, 500, 1300, .5, 'sine', .12); return .6; },
   blow: t => { sfxNoise(t, .7, 'bandpass', 700, .18, .6); return .8; },
   clap: t => { for (let i = 0; i < 8; i++) sfxNoise(t + i * .14 + Math.random() * .04, .05, 'bandpass', 1500, .25, 1.5); return 1.2; }
+});
+Object.assign(SFX, {
+  splash: t => { sfxNoise(t, .45, 'bandpass', 1400, .25, .8, 600); [0, .12].forEach(d => sfxTone(t + d, 700, 1400, .08, 'sine', .08)); return .55; },
+  plop: t => { sfxTone(t, 900, 250, .12, 'sine', .22); sfxTone(t + .4, 950, 260, .12, 'sine', .2); return .6; },
+  sneeze: t => { sfxNoise(t, .25, 'bandpass', 1200, .12, 1, 2400); sfxNoise(t + .3, .18, 'highpass', 2500, .3); return .55; }
 });
 let sfxTimer = null;
 function playSfx(list) {
