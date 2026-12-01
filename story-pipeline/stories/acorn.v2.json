@@ -1,0 +1,258 @@
+{
+  "schemaVersion": "1.0",
+  "id": "acorn",
+  "title": "[D의] 도토리",
+  "subtitle": "하나, 둘, 셋… 다 같이!",
+  "level": 2,
+  "ageRange": "4-7",
+  "readMinutes": 6,
+  "plan": {
+    "hiddenMoral": "나눔: 내가 배고파 보니 친구의 배고픔이 보인다. 나누면 함께 웃을 수 있다.",
+    "logline": "도토리 세기를 좋아하는 다람쥐가 눈 속에서 도토리를 잃고, 처음으로 친구에게 도움을 청한다.",
+    "hero": {
+      "key": "D",
+      "want": "도토리를 많이 모아 혼자 겨울을 나고 싶다",
+      "flaw": "세는 것이 곧 '내 것'이라고 생각한다",
+      "change": "친구의 배고픔을 자기 일처럼 느끼고, 먼저 사과하고 나눈다"
+    },
+    "refrain": {
+      "before": "하나, 둘, 셋… 다 내 거!",
+      "after": "하나, 둘, 셋… 다 같이 먹자!",
+      "pages": [1, 3, 4, 12]
+    },
+    "ruleOfThree": "눈 속을 세 번 파서 돌멩이, 솔방울, 아무것도 없음 (7쪽)",
+    "setupPayoff": [
+      { "setup": 2, "payoff": 11, "what": "참나무에서 열 걸음" },
+      { "setup": 2, "payoff": 13, "what": "볼이 빵빵" },
+      { "setup": 4, "payoff": 8, "what": "곰곰이의 꼬르륵" }
+    ],
+    "heroSolves": "다람이가 스스로 사과하러 가고(9쪽), 자기가 기억한 열 걸음으로 장소를 찾는다(11쪽)"
+  },
+  "cast": [
+    {
+      "key": "D", "base": "다람", "species": "다람쥐", "faceSlot": true, "who": "아이를 추천해요",
+      "look": "DARAM: a small squirrel with orange-brown fur, cream belly, three dark stripes down the back, a very big curled tail, round puffy cheeks, big shiny black eyes, no clothes",
+      "voice": { "tone": "bright", "note": "빠르고 들뜬 목소리, 셀 때는 노래하듯" },
+      "catchphrase": "하나, 둘, 셋…",
+      "talent": "무엇이든 세고 기억한다"
+    },
+    {
+      "key": "T", "base": "토순", "species": "토끼", "faceSlot": true, "who": "가족 누구나",
+      "look": "TOSUN: a small white rabbit, long upright ears with pink insides, pink nose, soft round body, a short red knitted scarf",
+      "voice": { "tone": "warm", "note": "조곤조곤, 조금 작은 목소리" },
+      "talent": "귀가 밝아 작은 소리도 듣는다"
+    },
+    {
+      "key": "G", "base": "곰곰", "species": "아기곰", "faceSlot": true, "who": "아빠를 추천해요",
+      "look": "GOMGOM: a baby brown bear, round ears, light tan muzzle, chubby body, gentle sleepy eyes, no clothes",
+      "voice": { "tone": "calm", "note": "느릿느릿 낮은 목소리" },
+      "talent": "코가 좋아 냄새로 찾는다"
+    },
+    {
+      "key": "H", "base": "할머니", "species": "토끼", "faceSlot": false,
+      "look": "GRANDMA: an elderly white rabbit, small round glasses, lilac knitted shawl",
+      "voice": { "tone": "warm", "note": "느리고 다정하게" }
+    }
+  ],
+  "styleBible": {
+    "promptPrefix": "Children's picture book illustration, soft gouache texture, rounded friendly shapes, warm autumn-to-winter palette (amber, rust, cream, pine green, snow white), gentle light, simple uncluttered background, 16:9 landscape, characters in the lower half, top third kept plain for overlaid text",
+    "negative": "text, letters, watermark, photorealistic fur, scary faces, sharp teeth, extra limbs, characters wearing different clothes than their sheet",
+    "rule": "매 쪽 프롬프트 = promptPrefix + 등장 캐릭터 look 문구(바꾸지 않고 그대로) + 그 쪽의 scene"
+  },
+  "structure": [
+    { "act": "기", "pages": [1, 2], "purpose": "다람이와 후렴, 비밀 장소(단서) 소개" },
+    { "act": "승", "pages": [3, 4], "purpose": "두 친구의 부탁과 거절, 후렴 반복으로 긴장 쌓기" },
+    { "act": "전", "pages": [5, 6, 7, 8, 9], "purpose": "눈, 세 번의 실패, 배고픔으로 친구 마음 알기, 사과하러 가는 선택" },
+    { "act": "결", "pages": [10, 11, 12, 13], "purpose": "각자의 특기로 함께 찾기, 바뀐 후렴, 여운" }
+  ],
+  "pages": [
+    {
+      "n": 0, "kind": "cover",
+      "lines": [{ "type": "title", "text": "[D의] 도토리" }, { "type": "subtitle", "text": "하나, 둘, 셋… 다 같이!" }],
+      "art": { "scene": "Daram hugging a pile of acorns under a big oak, Tosun and Gomgom peeking from behind the trunk", "cast": ["D", "T", "G"], "camera": "eye level, wide" }
+    },
+    {
+      "n": 1, "act": "기", "beat": "도토리 세기 대장",
+      "lines": [
+        { "type": "narration", "text": "가을 숲에 도토리가 톡, 톡, 떨어졌어요." },
+        { "type": "narration", "text": "[D*는] 도토리 세기를 세상에서 제일 좋아해요." },
+        { "type": "dialogue", "speaker": "D", "text": "하나, 둘, 셋… 다 내 거!" }
+      ],
+      "narration": { "tone": "bright", "pace": "normal", "pauseAfterMs": 600, "emphasis": ["톡, 톡", "다 내 거"] },
+      "sfx": [{ "cue": "acorn-drop", "word": "톡, 톡", "line": 0 }],
+      "interaction": { "type": "say-along", "prompt": "다 같이: 하나, 둘, 셋… 다 내 거!" },
+      "turnHook": null,
+      "art": { "scene": "autumn forest, acorns falling, Daram counting acorns on his fingers with a proud grin", "cast": [{ "key": "D", "pose": "standing on a pile of acorns, one paw raised counting", "expression": "proud joy" }], "camera": "eye level, medium" }
+    },
+    {
+      "n": 2, "act": "기", "beat": "비밀 장소 (단서 심기)",
+      "lines": [
+        { "type": "narration", "text": "[D는] 볼이 빵빵해지도록 도토리를 날랐어요." },
+        { "type": "narration", "text": "커다란 참나무에서 깡충깡충, 딱 열 걸음. 쏙, 쏙, 쏙! 땅속에 꼭꼭 묻었지요." },
+        { "type": "dialogue", "speaker": "D", "text": "참나무에서 열 걸음. 나만 아는 비밀이야!" }
+      ],
+      "narration": { "tone": "playful", "pace": "normal", "pauseAfterMs": 500, "emphasis": ["열 걸음", "비밀"] },
+      "sfx": [{ "cue": "hop", "word": "깡충깡충", "line": 1 }, { "cue": "dig-dirt", "word": "쏙, 쏙, 쏙", "line": 1 }],
+      "interaction": { "type": "count", "prompt": "손가락으로 열 걸음을 세어 볼까요?" },
+      "turnHook": null,
+      "art": { "scene": "Daram with puffed cheeks burying acorns in a small hole, ten tiny footprints from a big oak tree to the hole", "cast": [{ "key": "D", "pose": "kneeling, pushing an acorn into the soil", "expression": "secretive smile" }], "camera": "slightly high, wide" }
+    },
+    {
+      "n": 3, "act": "승", "beat": "토순이의 부탁",
+      "lines": [
+        { "type": "narration", "text": "그때 [T*가] 귀를 축 늘어뜨리고 왔어요." },
+        { "type": "dialogue", "speaker": "T", "text": "[D야], 할머니가 감기에 걸리셨어. 따끈한 도토리죽을 끓여 드리고 싶어." },
+        { "type": "narration", "text": "[D는] 도토리를 꼭 끌어안았어요." },
+        { "type": "dialogue", "speaker": "D", "text": "하나, 둘, 셋… 다 내 거!" }
+      ],
+      "narration": { "tone": "warm", "pace": "normal", "pauseAfterMs": 700, "emphasis": ["다 내 거"] },
+      "sfx": [],
+      "interaction": { "type": "say-along", "prompt": "다람이는 뭐라고 했을까요?" },
+      "turnHook": null,
+      "art": { "scene": "Tosun with drooping ears holding an empty basket, Daram hugging his acorns and turning away", "cast": [{ "key": "T", "pose": "standing, holding an empty basket", "expression": "worried" }, { "key": "D", "pose": "hugging acorns, body turned away", "expression": "stubborn" }], "camera": "eye level, two-shot" }
+    },
+    {
+      "n": 4, "act": "승", "beat": "곰곰이의 꼬르륵",
+      "lines": [
+        { "type": "narration", "text": "이번엔 [G*가] 배를 문지르며 왔어요. 꼬르륵!" },
+        { "type": "dialogue", "speaker": "G", "text": "[D야], 딱 하나만 줄래?" },
+        { "type": "dialogue", "speaker": "D", "text": "안 돼! 하나, 둘, 셋… 다 내 거!" },
+        { "type": "narration", "text": "[G는] 쿵, 쿵, 천천히 돌아갔어요." }
+      ],
+      "narration": { "tone": "sad", "pace": "slow", "pauseAfterMs": 900, "emphasis": ["꼬르륵", "쿵, 쿵"] },
+      "sfx": [{ "cue": "stomach", "word": "꼬르륵", "line": 0 }, { "cue": "heavy-steps", "word": "쿵, 쿵", "line": 3 }],
+      "interaction": null,
+      "turnHook": null,
+      "art": { "scene": "Gomgom walking away slowly with his head down, Daram sitting on his acorns with crossed arms", "cast": [{ "key": "G", "pose": "walking away, paw on belly", "expression": "sad" }, { "key": "D", "pose": "arms crossed on acorn pile", "expression": "pouting" }], "camera": "eye level, wide" }
+    },
+    {
+      "n": 5, "act": "전", "beat": "눈 오는 밤",
+      "lines": [
+        { "type": "narration", "text": "그날 밤, 하얀 눈이 펑펑 내렸어요." },
+        { "type": "narration", "text": "[D는] 나무 구멍 속에서 꼬리 이불을 덮었어요." },
+        { "type": "dialogue", "speaker": "D", "text": "괜찮아. 내 도토리는 땅속에 꼭꼭 있으니까." },
+        { "type": "narration", "text": "눈은 밤새 그치지 않았어요." }
+      ],
+      "narration": { "tone": "calm", "pace": "slow", "pauseAfterMs": 1200, "emphasis": ["밤새"] },
+      "sfx": [{ "cue": "snow-wind", "word": "펑펑", "line": 0 }],
+      "interaction": null,
+      "turnHook": "눈은 밤새 그치지 않았어요.",
+      "art": { "scene": "night, heavy snowfall over the forest, Daram curled up in a cozy tree hollow wrapped in his own tail", "cast": [{ "key": "D", "pose": "curled up, tail as blanket", "expression": "content, eyes half closed" }], "camera": "outside the tree, looking in" }
+    },
+    {
+      "n": 6, "act": "전", "beat": "모두 하얘졌어요",
+      "lines": [
+        { "type": "narration", "text": "아침이 되자 숲이 온통 하얘졌어요." },
+        { "type": "narration", "text": "길도, 바위도, 참나무도 모두 눈 모자를 썼어요." },
+        { "type": "dialogue", "speaker": "D", "text": "어? 내 참나무는… 어느 나무였지?" }
+      ],
+      "narration": { "tone": "puzzled", "pace": "normal", "pauseAfterMs": 1000, "emphasis": ["어느 나무"] },
+      "sfx": [],
+      "interaction": { "type": "guess", "prompt": "어느 나무일까요? 손가락으로 골라 볼까요?" },
+      "turnHook": "어느 나무였지?",
+      "art": { "scene": "snow-covered forest with five oak trees that all look the same, Daram in the middle looking left and right", "cast": [{ "key": "D", "pose": "standing in deep snow, paw on head", "expression": "confused" }], "camera": "wide, slightly high" }
+    },
+    {
+      "n": 7, "act": "전", "beat": "세 번 파기 (세 번의 실패)",
+      "lines": [
+        { "type": "narration", "text": "여기를 팠어요. 사각사각… 돌멩이!" },
+        { "type": "narration", "text": "저기를 팠어요. 사각사각… 솔방울!" },
+        { "type": "narration", "text": "또 팠어요. 사각사각… 아무것도 없었어요." }
+      ],
+      "narration": { "tone": "tense", "pace": "slow", "pauseAfterMs": 1200, "emphasis": ["사각사각"], "note": "'…' 뒤에서 1초 쉬고 나온 것을 말하기" },
+      "sfx": [{ "cue": "dig-snow", "word": "사각사각", "line": 0 }, { "cue": "dig-snow", "word": "사각사각", "line": 1 }, { "cue": "dig-snow", "word": "사각사각", "line": 2 }],
+      "interaction": { "type": "guess", "prompt": "이번엔 뭐가 나올까요?" },
+      "turnHook": null,
+      "art": { "scene": "three small snow holes in a row: a stone in the first, a pine cone in the second, the third empty; Daram digging the third", "cast": [{ "key": "D", "pose": "digging snow with both paws", "expression": "worried" }], "camera": "eye level, wide" }
+    },
+    {
+      "n": 8, "act": "전", "beat": "꼬르륵, 그리고 알게 된 마음",
+      "lines": [
+        { "type": "narration", "text": "앞발이 꽁꽁 얼었어요. 배에서는 꼬르륵 소리가 났어요." },
+        { "type": "narration", "text": "[D는] 문득 어제의 [G가] 떠올랐어요." },
+        { "type": "dialogue", "speaker": "D", "text": "[G도]… 이렇게 배가 고팠겠구나." }
+      ],
+      "narration": { "tone": "sad", "pace": "slow", "pauseAfterMs": 1500, "emphasis": ["꼬르륵", "배가 고팠겠구나"] },
+      "sfx": [{ "cue": "stomach", "word": "꼬르륵", "line": 0 }],
+      "interaction": null,
+      "turnHook": null,
+      "art": { "scene": "Daram sitting alone in the snow, paws tucked under arms, a faint thought bubble showing Gomgom rubbing his belly", "cast": [{ "key": "D", "pose": "sitting, hugging himself", "expression": "teary, thoughtful" }], "camera": "close, eye level" }
+    },
+    {
+      "n": 9, "act": "전", "beat": "똑, 똑 (주인공의 선택)",
+      "lines": [
+        { "type": "narration", "text": "[D는] 눈을 헤치고 [G]네 굴로 갔어요. 똑, 똑." },
+        { "type": "dialogue", "speaker": "D", "text": "[G야], 어제는 미안해. 나 좀 도와줄 수 있어?" },
+        { "type": "narration", "text": "문이 천천히 열렸어요." }
+      ],
+      "narration": { "tone": "whisper", "pace": "slow", "pauseAfterMs": 1500, "emphasis": ["미안해"] },
+      "sfx": [{ "cue": "knock", "word": "똑, 똑", "line": 0 }],
+      "interaction": null,
+      "turnHook": "문이 천천히 열렸어요.",
+      "art": { "scene": "Daram small in front of a round wooden door in a snowy hill den, knocking, door just starting to open with warm light inside", "cast": [{ "key": "D", "pose": "knocking, ears down", "expression": "nervous, sorry" }], "camera": "low angle from behind Daram" }
+    },
+    {
+      "n": 10, "act": "결", "beat": "킁킁, 쫑긋",
+      "lines": [
+        { "type": "dialogue", "speaker": "G", "text": "그럼! [T도] 부르자." },
+        { "type": "narration", "text": "[G는] 코를 킁킁, [T는] 귀를 쫑긋." },
+        { "type": "dialogue", "speaker": "G", "text": "이 나무야! 여기서 네 냄새가 나." }
+      ],
+      "narration": { "tone": "bright", "pace": "normal", "pauseAfterMs": 600, "emphasis": ["킁킁", "쫑긋"] },
+      "sfx": [{ "cue": "sniff", "word": "킁킁", "line": 1 }],
+      "interaction": { "type": "act-out", "prompt": "곰곰이처럼 킁킁, 토순이처럼 귀를 쫑긋 해 볼까요?" },
+      "turnHook": null,
+      "art": { "scene": "snowy oak trees, Gomgom sniffing one trunk, Tosun with ears straight up listening, Daram between them", "cast": [{ "key": "G", "pose": "nose against the oak", "expression": "focused" }, { "key": "T", "pose": "ears straight up", "expression": "alert" }, { "key": "D", "pose": "watching hopefully", "expression": "hopeful" }], "camera": "eye level, three-shot" }
+    },
+    {
+      "n": 11, "act": "결", "beat": "다 같이 열 걸음 (단서 회수)",
+      "lines": [
+        { "type": "dialogue", "speaker": "D", "text": "참나무에서 열 걸음!" },
+        { "type": "narration", "text": "셋이 함께 걸으며 셌어요. 하나, 둘, 셋… 열!" },
+        { "type": "dialogue", "speaker": "T", "text": "쉿! 여기 아래서 데구루루 소리가 나." },
+        { "type": "narration", "text": "파고 또 파자, 도토리가 와르르 쏟아졌어요." }
+      ],
+      "narration": { "tone": "joyful", "pace": "normal", "pauseAfterMs": 800, "emphasis": ["열", "와르르"] },
+      "sfx": [{ "cue": "acorns-pour", "word": "와르르", "line": 3 }],
+      "interaction": { "type": "count", "prompt": "다 같이 열까지 세어요!" },
+      "turnHook": null,
+      "art": { "scene": "three friends in a line taking big steps in the snow, then a burst of acorns spilling out of a snow hole", "cast": [{ "key": "D", "pose": "leading, counting on fingers", "expression": "excited" }, { "key": "T", "pose": "ear to the ground", "expression": "surprised" }, { "key": "G", "pose": "digging with big paws", "expression": "happy" }], "camera": "eye level, wide" }
+    },
+    {
+      "n": 12, "act": "결", "beat": "바뀐 후렴",
+      "lines": [
+        { "type": "narration", "text": "[D는] 도토리를 세 무더기로 나누었어요." },
+        { "type": "dialogue", "speaker": "D", "text": "하나는 [T]네 할머니께, 하나는 [G에게], 하나는 나에게." },
+        { "type": "dialogue", "speaker": "D", "text": "하나, 둘, 셋… 다 같이 먹자!" }
+      ],
+      "narration": { "tone": "warm", "pace": "normal", "pauseAfterMs": 1000, "emphasis": ["다 같이 먹자"] },
+      "sfx": [],
+      "interaction": { "type": "say-along", "prompt": "이번엔 뭐라고 했을까요? 다 같이: 하나, 둘, 셋… 다 같이 먹자!" },
+      "turnHook": null,
+      "art": { "scene": "three equal piles of acorns on the snow, Daram pointing to each pile, Tosun and Gomgom wide-eyed", "cast": [{ "key": "D", "pose": "pointing at piles", "expression": "beaming" }, { "key": "T", "pose": "paws on cheeks", "expression": "touched" }, { "key": "G", "pose": "sitting", "expression": "delighted" }], "camera": "eye level, three-shot" }
+    },
+    {
+      "n": 13, "act": "결", "beat": "볼이 빵빵 (여운)",
+      "lines": [
+        { "type": "narration", "text": "그날 저녁, [T]네 집에 김이 모락모락 피어올랐어요." },
+        { "type": "narration", "text": "할머니도, [G도], [D도] 도토리죽을 후후 불어 먹었어요." },
+        { "type": "narration", "text": "[D의] 볼이 또 빵빵해졌어요. 이번엔 웃음 때문이었어요." }
+      ],
+      "narration": { "tone": "warm", "pace": "slow", "pauseAfterMs": 1500, "emphasis": ["웃음 때문"] },
+      "sfx": [{ "cue": "steam", "word": "모락모락", "line": 0 }],
+      "interaction": null,
+      "turnHook": null,
+      "art": { "scene": "cozy rabbit burrow kitchen at night, steaming pot of acorn porridge, Grandma rabbit in a shawl, three friends blowing on their bowls, snow outside the round window", "cast": [{ "key": "H", "pose": "sitting with a bowl", "expression": "gentle smile" }, { "key": "D", "pose": "cheeks puffed with laughter", "expression": "laughing" }, { "key": "T", "pose": "blowing on spoon", "expression": "happy" }, { "key": "G", "pose": "holding a big bowl", "expression": "happy" }], "camera": "eye level, warm interior" }
+    },
+    {
+      "n": 14, "kind": "end",
+      "lines": [{ "type": "title", "text": "끝" }],
+      "discussion": [
+        { "type": "feeling", "q": "눈 속에서 도토리를 찾지 못했을 때, [D는] 어떤 마음이었을까요?" },
+        { "type": "reason", "q": "[D는] 왜 [G에게] 먼저 \"미안해\"라고 했을까요?" },
+        { "type": "connect", "q": "\"다 내 거!\"가 \"다 같이 먹자!\"로 바뀌었어요. 우리 가족이 다 같이 나누고 싶은 건 뭐예요?" }
+      ],
+      "art": { "scene": "three friends and Grandma waving under the oak in the snow", "cast": ["D", "T", "G", "H"], "camera": "wide" }
+    }
+  ]
+}
