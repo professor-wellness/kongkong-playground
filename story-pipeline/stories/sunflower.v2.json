@@ -1,0 +1,683 @@
+{
+ "schemaVersion": "1.0",
+ "id": "sunflower",
+ "title": "[W의] 해바라기",
+ "subtitle": "오늘도 조금, 꼬물꼬물!",
+ "level": 2,
+ "ageRange": "4-7",
+ "readMinutes": 6,
+ "plan": {
+  "hiddenMoral": "꾸준함: 느려도 날마다 조금씩 하면 꽃이 핀다",
+  "logline": "느린 달팽이가 날마다 조금씩 해바라기를 돌보고, 폭풍 전날 밤 빠른 참새에게 도움을 청한다.",
+  "hero": {
+   "key": "W",
+   "want": "해님 축제에 해바라기를 피우고 싶다",
+   "flaw": "느려서 놀림을 받는다",
+   "change": "느린 자기 방식을 믿고, 필요할 땐 친구에게 도움을 청한다"
+  },
+  "refrain": {
+   "before": "오늘도 조금, 꼬물꼬물!",
+   "after": "나도 조금, 꼬물꼬물!",
+   "pages": [
+    3,
+    4,
+    5,
+    13
+   ]
+  },
+  "ruleOfThree": "가뭄, 큰바람, 혼자서는 못 붙잡는 줄기(7~9쪽)",
+  "setupPayoff": [
+   {
+    "setup": 3,
+    "payoff": 8,
+    "what": "도토리 모자 이슬"
+   },
+   {
+    "setup": 2,
+    "payoff": 10,
+    "what": "짹짹이의 빠른 날개"
+   }
+  ],
+  "heroSolves": "새벽마다 이슬을 모아 가뭄을 견디고(8쪽), 폭풍 전날 짹짹이에게 도움을 청한다(10쪽)"
+ },
+ "cast": [
+  {
+   "key": "W",
+   "base": "꼬물",
+   "species": "달팽이",
+   "faceSlot": true,
+   "who": "아이를 추천해요",
+   "look": "KKOMUL: a small snail, pale yellow body, swirly orange shell, two little eye stalks",
+   "voice": {
+    "tone": "calm",
+    "note": "느릿느릿, 또박또박"
+   },
+   "talent": "꼼꼼함",
+   "catchphrase": "오늘도 조금, 꼬물꼬물!"
+  },
+  {
+   "key": "Q",
+   "base": "짹짹",
+   "species": "참새",
+   "faceSlot": true,
+   "who": "가족 누구나",
+   "look": "JJAEKJJAEK: a brown sparrow, cream belly, quick little wings, short beak",
+   "voice": {
+    "tone": "bright",
+    "note": "빠르고 들뜬 목소리"
+   },
+   "talent": "빠른 날개"
+  }
+ ],
+ "styleBible": {
+  "promptPrefix": "Children's picture book illustration, soft gouache texture, rounded friendly shapes, warm gentle palette, simple uncluttered background, 16:9 landscape, characters in the lower half, top third kept plain for overlaid text",
+  "negative": "text, letters, watermark, photorealistic fur, scary faces, sharp teeth, extra limbs, characters wearing different clothes than their sheet",
+  "rule": "매 쪽 프롬프트 = promptPrefix + 등장 캐릭터 look 문구(바꾸지 않고 그대로) + 그 쪽의 scene"
+ },
+ "structure": [
+  {
+   "act": "기",
+   "pages": [
+    1,
+    2,
+    3
+   ],
+   "purpose": "해님 축제, 빠른 짹짹이와 느린 꼬물이, 이슬"
+  },
+  {
+   "act": "승",
+   "pages": [
+    4,
+    5,
+    6
+   ],
+   "purpose": "놀림, 새싹, 시드는 짹짹이 새싹"
+  },
+  {
+   "act": "전",
+   "pages": [
+    7,
+    8,
+    9
+   ],
+   "purpose": "가뭄과 큰바람"
+  },
+  {
+   "act": "결",
+   "pages": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "purpose": "도움 청하기, 함께 지키기, 축제, 바뀐 후렴"
+  }
+ ],
+ "pages": [
+  {
+   "n": 0,
+   "kind": "cover",
+   "lines": [
+    {
+     "type": "title",
+     "text": "[W의] 해바라기"
+    },
+    {
+     "type": "subtitle",
+     "text": "오늘도 조금, 꼬물꼬물!"
+    }
+   ],
+   "art": {
+    "scene": "a big sunflower with a snail and a sparrow",
+    "cast": [
+     "W",
+     "Q"
+    ]
+   }
+  },
+  {
+   "n": 1,
+   "act": "기",
+   "beat": "해님 축제",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "숲속에 해님 축제가 열린대요."
+    },
+    {
+     "type": "narration",
+     "text": "가장 예쁜 해바라기를 피운 친구는 해님 왕관을 받아요."
+    },
+    {
+     "type": "narration",
+     "text": "[W*와] [Q*도] 씨앗을 하나씩 받았어요."
+    }
+   ],
+   "narration": {
+    "tone": "bright",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "forest meadow with a festival banner, a snail and a sparrow each holding a sunflower seed",
+    "cast": [
+     "W",
+     "Q"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "act": "기",
+   "beat": "빠른 짹짹이",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[Q는] 무엇이든 빨라요."
+    },
+    {
+     "type": "narration",
+     "text": "포르르 날아 씨앗을 심고, 물을 콸콸!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "Q",
+     "text": "다 했다! 이제 놀러 가야지."
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "flutter",
+     "word": "포르르",
+     "line": 1
+    },
+    {
+     "cue": "pour",
+     "word": "콸콸",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "Jjaekjjaek pouring a whole can of water on a seed bed and flying off",
+    "cast": [
+     "Q"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "act": "기",
+   "beat": "느린 꼬물이 (이슬 단서)",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[W는] 무엇이든 느려요. 씨앗 하나 심는 데 아침이 다 갔어요."
+    },
+    {
+     "type": "narration",
+     "text": "[W는] 도토리 모자에 이슬을 모아 조르륵 부어 주었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "W",
+     "text": "오늘도 조금, 꼬물꼬물!"
+    }
+   ],
+   "narration": {
+    "tone": "calm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "drip",
+     "word": "조르륵",
+     "line": 1
+    }
+   ],
+   "interaction": {
+    "type": "say-along",
+    "prompt": "다 같이 말해요: \"오늘도 조금, 꼬물꼬물!\""
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "Kkomul pouring dew from an acorn cap onto a small seed bed",
+    "cast": [
+     "W"
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "act": "승",
+   "beat": "놀림",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "Q",
+     "text": "[W야], 그렇게 느려서 언제 꽃을 피워?"
+    },
+    {
+     "type": "narration",
+     "text": "[Q가] 깔깔 웃었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "W",
+     "text": "오늘도 조금, 꼬물꼬물!"
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "laugh",
+     "word": "깔깔",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "Jjaekjjaek laughing in the air above Kkomul",
+    "cast": [
+     "W",
+     "Q"
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "act": "승",
+   "beat": "새싹",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[W는] 날마다 찾아왔지요. 해가 쨍쨍한 날도, 비가 오는 날도요."
+    },
+    {
+     "type": "narration",
+     "text": "그러다 쏙! 작은 새싹이 올라왔어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "W",
+     "text": "오늘도 조금, 꼬물꼬물!"
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "sprout",
+     "word": "쏙",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "Kkomul next to a tiny green sprout, a leaf umbrella over it",
+    "cast": [
+     "W"
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "act": "승",
+   "beat": "시드는 새싹",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[Q는] 생각날 때만 와서 물을 콸콸 붓고 날아갔어요."
+    },
+    {
+     "type": "narration",
+     "text": "[Q의] 새싹은 시들시들 고개를 숙였어요."
+    },
+    {
+     "type": "narration",
+     "text": "이대로 괜찮을까요?"
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "pour",
+     "word": "콸콸",
+     "line": 0
+    }
+   ],
+   "interaction": null,
+   "turnHook": "이대로 괜찮을까요?",
+   "art": {
+    "scene": "Jjaekjjaek flying past a drooping sprout",
+    "cast": [
+     "Q"
+    ]
+   }
+  },
+  {
+   "n": 7,
+   "act": "전",
+   "beat": "가뭄",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "여름이 되자 비가 한 방울도 오지 않았어요."
+    },
+    {
+     "type": "narration",
+     "text": "냇물도 바짝 말랐어요."
+    },
+    {
+     "type": "narration",
+     "text": "해바라기들이 축 늘어졌어요."
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": "해바라기들이 축 늘어졌어요.",
+   "art": {
+    "scene": "hot summer sun, dry stream bed, drooping plants",
+    "cast": [
+     "W"
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "act": "전",
+   "beat": "이슬 모으기 (단서 회수)",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[W는] 새벽마다 풀잎을 돌며 이슬을 모았어요."
+    },
+    {
+     "type": "narration",
+     "text": "한 방울, 두 방울, 세 방울…"
+    },
+    {
+     "type": "narration",
+     "text": "도토리 모자가 가득 찼어요."
+    }
+   ],
+   "narration": {
+    "tone": "calm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "drip",
+     "word": "한 방울",
+     "line": 1
+    }
+   ],
+   "interaction": {
+    "type": "count",
+    "prompt": "이슬 방울을 같이 세어요: 하나, 둘, 셋!"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "dawn, Kkomul collecting dew drops from grass blades into an acorn cap",
+    "cast": [
+     "W"
+    ]
+   }
+  },
+  {
+   "n": 9,
+   "act": "전",
+   "beat": "큰바람",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "축제 전날 밤, 휘이잉! 큰바람이 불었어요."
+    },
+    {
+     "type": "narration",
+     "text": "해바라기가 이리 휘청, 저리 휘청."
+    },
+    {
+     "type": "narration",
+     "text": "[W] 혼자서는 줄기를 붙잡을 수 없었어요."
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "snow-wind",
+     "word": "휘이잉",
+     "line": 0
+    }
+   ],
+   "interaction": null,
+   "turnHook": "[W] 혼자서는 줄기를 붙잡을 수 없었어요.",
+   "art": {
+    "scene": "windy night, the tall sunflower bending, Kkomul looking up worried",
+    "cast": [
+     "W"
+    ]
+   }
+  },
+  {
+   "n": 10,
+   "act": "결",
+   "beat": "도와줘 (선택)",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[W는] [Q]네 둥지로 꼬물꼬물 기어갔어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "W",
+     "text": "[Q야], 도와줘. 네 빠른 날개가 필요해!"
+    },
+    {
+     "type": "narration",
+     "text": "[Q는] 포르르 날아 풀잎 끈을 물어 왔어요."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "flutter",
+     "word": "포르르",
+     "line": 2
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "Kkomul at the bottom of a tree calling up to a nest, Jjaekjjaek flying down with a grass string",
+    "cast": [
+     "W",
+     "Q"
+    ]
+   }
+  },
+  {
+   "n": 11,
+   "act": "결",
+   "beat": "함께 지키기",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "둘은 해바라기 줄기를 막대에 꽁꽁 묶었지요."
+    },
+    {
+     "type": "narration",
+     "text": "[Q는] 빨리빨리, [W는] 꼼꼼히."
+    },
+    {
+     "type": "narration",
+     "text": "바람이 그칠 때까지 둘은 해바라기 곁을 지켰어요."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "act-out",
+    "prompt": "빨리빨리 짹짹이처럼, 꼼꼼히 꼬물이처럼 해 볼까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "the two tying the sunflower stem to a stick in the wind",
+    "cast": [
+     "W",
+     "Q"
+    ]
+   }
+  },
+  {
+   "n": 12,
+   "act": "결",
+   "beat": "해님 축제",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "아침이 되자 해바라기가 해님처럼 활짝 피었어요."
+    },
+    {
+     "type": "narration",
+     "text": "친구들이 모두 \"와아!\" 했어요."
+    },
+    {
+     "type": "narration",
+     "text": "해님 왕관은 [W와] [Q] 둘에게 씌워졌어요."
+    }
+   ],
+   "narration": {
+    "tone": "joyful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "cheer",
+     "word": "와아",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "the sunflower in full bloom at the festival, Kkomul and Jjaekjjaek wearing little sun crowns",
+    "cast": [
+     "W",
+     "Q"
+    ]
+   }
+  },
+  {
+   "n": 13,
+   "act": "결",
+   "beat": "바뀐 후렴",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "가을, [W는] 해바라기 씨앗을 한 줌 [Q에게] 나눠 주었어요."
+    },
+    {
+     "type": "narration",
+     "text": "[Q는] 씨앗을 심고 날마다 노래했어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "Q",
+     "text": "나도 조금, 꼬물꼬물!"
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "say-along",
+    "prompt": "짹짹이는 뭐라고 노래했을까요? \"나도 조금, 꼬물꼬물!\""
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "autumn, Jjaekjjaek planting seeds and singing, Kkomul smiling",
+    "cast": [
+     "W",
+     "Q"
+    ]
+   }
+  },
+  {
+   "n": 14,
+   "kind": "end",
+   "lines": [
+    {
+     "type": "title",
+     "text": "끝"
+    }
+   ],
+   "discussion": [
+    {
+     "type": "feeling",
+     "q": "느리다고 놀림을 받을 때 [W는] 어떤 마음이었을까요?"
+    },
+    {
+     "type": "reason",
+     "q": "[W는] 왜 [Q에게] 도와 달라고 했을까요?"
+    },
+    {
+     "type": "connect",
+     "q": "날마다 조금씩 해 보고 싶은 일은 뭐예요?"
+    }
+   ],
+   "art": {
+    "scene": "a big sunflower with a snail and a sparrow",
+    "cast": [
+     "W",
+     "Q"
+    ]
+   }
+  }
+ ]
+}

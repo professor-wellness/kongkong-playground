@@ -42,7 +42,7 @@ const text = body.flatMap(p => p.lines.map(l => l.text)).join('\n');
 const count = s => text.split(s).length - 1;
 const R = story.plan.refrain;
 if (L && count(R.before) < L.refrainMin) errs.push(`처음 후렴 '${R.before}' ${count(R.before)}번 (기준 ${L.refrainMin}번 이상)`);
-if (R.after && !body.slice(-3).some(p => p.lines.some(l => l.text.includes(R.after)))) errs.push(`바뀐 후렴 '${R.after}'이 마지막 세 쪽에 없음`);
+if (R.after && !body.filter(p => p.act === '결').some(p => p.lines.some(l => l.text.includes(R.after)))) errs.push(`바뀐 후렴 '${R.after}'이 결(마지막 막)에 없음`);
 story.plan.setupPayoff.forEach(x => { if (x.payoff <= x.setup) errs.push(`단서 '${x.what}': 회수(${x.payoff}쪽)가 심기(${x.setup}쪽)보다 앞`); });
 if (!story.plan.heroSolves) errs.push('plan.heroSolves 없음: 주인공이 스스로 푸는 장면을 적어야 해요');
 const disc = story.pages.find(p => p.kind === 'end');

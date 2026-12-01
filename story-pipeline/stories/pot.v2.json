@@ -1,0 +1,707 @@
+{
+ "schemaVersion": "1.0",
+ "id": "pot",
+ "title": "[R와] 깨진 화분",
+ "subtitle": "마음속 돌멩이 이야기",
+ "level": 2,
+ "ageRange": "4-7",
+ "readMinutes": 6,
+ "plan": {
+  "hiddenMoral": "정직: 거짓말은 마음을 무겁게 하고, 사실대로 말하면 가벼워진다",
+  "logline": "공을 차서 화분을 깬 아기 너구리가 거짓말을 할수록 마음속 돌멩이가 늘어나, 새벽에 혼자 할아버지를 찾아간다.",
+  "hero": {
+   "key": "R",
+   "want": "혼나지 않고 계속 공놀이를 하고 싶다",
+   "flaw": "혼날까 봐 얼른 남 탓을 한다",
+   "change": "스스로 찾아가 사실대로 말하고, 함께 고친다"
+  },
+  "refrain": {
+   "before": "마음속에 돌멩이가 쿵!",
+   "after": "마음속 돌멩이가 사르르!",
+   "pages": [
+    4,
+    6,
+    7,
+    10
+   ]
+  },
+  "ruleOfThree": "거짓말, 바람막이 세우기, 토순이 피하기로 돌멩이가 세 번 쿵(4·6·7쪽)",
+  "setupPayoff": [
+   {
+    "setup": 2,
+    "payoff": 11,
+    "what": "할아버지의 씨앗 주머니"
+   },
+   {
+    "setup": 5,
+    "payoff": 12,
+    "what": "바람막이"
+   },
+   {
+    "setup": 1,
+    "payoff": 13,
+    "what": "공을 뻥 차기"
+   }
+  ],
+  "heroSolves": "새벽에 혼자 할아버지 집 문을 두드려 사실대로 말하고(9~10쪽), 새 화분을 함께 심는다(12쪽)"
+ },
+ "cast": [
+  {
+   "key": "R",
+   "base": "구리",
+   "species": "아기 너구리",
+   "faceSlot": true,
+   "who": "아이를 추천해요",
+   "look": "GURI: a small raccoon kit, grey fur, black eye mask, striped bushy tail, round ears",
+   "voice": {
+    "tone": "bright",
+    "note": "씩씩하게, 거짓말할 땐 더듬더듬"
+   },
+   "talent": "공차기"
+  },
+  {
+   "key": "K",
+   "base": "할아버지",
+   "species": "거북",
+   "faceSlot": true,
+   "who": "할아버지나 아빠를 추천해요",
+   "look": "GRANDPA TURTLE: an old green turtle, brown patterned shell, round glasses, a little straw hat",
+   "voice": {
+    "tone": "calm",
+    "note": "아주 느리고 낮게"
+   }
+  },
+  {
+   "key": "T",
+   "base": "토순",
+   "species": "토끼",
+   "faceSlot": true,
+   "who": "가족 누구나",
+   "look": "TOSUN: a small white rabbit, long upright ears with pink insides, pink nose, soft round body",
+   "voice": {
+    "tone": "warm",
+    "note": "조곤조곤"
+   }
+  }
+ ],
+ "styleBible": {
+  "promptPrefix": "Children's picture book illustration, soft gouache texture, rounded friendly shapes, warm gentle palette, simple uncluttered background, 16:9 landscape, characters in the lower half, top third kept plain for overlaid text",
+  "negative": "text, letters, watermark, photorealistic fur, scary faces, sharp teeth, extra limbs, characters wearing different clothes than their sheet",
+  "rule": "매 쪽 프롬프트 = promptPrefix + 등장 캐릭터 look 문구(바꾸지 않고 그대로) + 그 쪽의 scene"
+ },
+ "structure": [
+  {
+   "act": "기",
+   "pages": [
+    1,
+    2,
+    3
+   ],
+   "purpose": "공놀이, 할아버지의 화분과 씨앗, 쨍그랑"
+  },
+  {
+   "act": "승",
+   "pages": [
+    4,
+    5
+   ],
+   "purpose": "첫 거짓말과 바람막이 계획"
+  },
+  {
+   "act": "전",
+   "pages": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "purpose": "돌멩이가 늘고 잠 못 드는 밤, 새벽의 선택"
+  },
+  {
+   "act": "결",
+   "pages": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "purpose": "고백, 씨앗 심기, 여운"
+  }
+ ],
+ "pages": [
+  {
+   "n": 0,
+   "kind": "cover",
+   "lines": [
+    {
+     "type": "title",
+     "text": "[R와] 깨진 화분"
+    },
+    {
+     "type": "subtitle",
+     "text": "마음속 돌멩이 이야기"
+    }
+   ],
+   "art": {
+    "scene": "Guri, Tosun and Grandpa Turtle beside a pot of red flowers",
+    "cast": [
+     "R",
+     "K",
+     "T"
+    ]
+   }
+  },
+  {
+   "n": 1,
+   "act": "기",
+   "beat": "공놀이 대장",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "봄날, [R*는] [T*와] 공놀이를 했어요."
+    },
+    {
+     "type": "narration",
+     "text": "데굴데굴, 통통!"
+    },
+    {
+     "type": "narration",
+     "text": "[R는] 공을 뻥 차는 걸 제일 좋아했어요."
+    }
+   ],
+   "narration": {
+    "tone": "bright",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "bounce",
+     "word": "통통",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "Guri and Tosun playing ball in a spring meadow next to a low fence",
+    "cast": [
+     "R",
+     "T"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "act": "기",
+   "beat": "할아버지의 화분 (단서)",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "울타리 너머는 [K*의] 마당이에요."
+    },
+    {
+     "type": "narration",
+     "text": "[K는] 빨간 꽃 화분을 날마다 닦아 주었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "K",
+     "text": "이 꽃은 해마다 씨앗을 남긴단다. 여기 꼭꼭 모아 두지."
+    }
+   ],
+   "narration": {
+    "tone": "calm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "Grandpa Turtle polishing a pot of red flowers, a little seed pouch on the table",
+    "cast": [
+     "K"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "act": "기",
+   "beat": "쨍그랑",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "R",
+     "text": "간다, 뻥!"
+    },
+    {
+     "type": "narration",
+     "text": "공이 높이 날아 울타리를 넘어갔어요."
+    },
+    {
+     "type": "narration",
+     "text": "쨍그랑! 빨간 화분이 깨졌어요."
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "kick",
+     "word": "뻥",
+     "line": 0
+    },
+    {
+     "cue": "crash",
+     "word": "쨍그랑",
+     "line": 2
+    }
+   ],
+   "interaction": {
+    "type": "guess",
+    "prompt": "무슨 소리일까요?"
+   },
+   "turnHook": "쨍그랑! 빨간 화분이 깨졌어요.",
+   "art": {
+    "scene": "the ball flying over the fence, the red pot broken on the ground",
+    "cast": [
+     "R",
+     "T"
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "act": "승",
+   "beat": "첫 거짓말",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "K",
+     "text": "누가 그랬니?"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "R",
+     "text": "바, 바람이요!"
+    },
+    {
+     "type": "narration",
+     "text": "그러자 마음속에 돌멩이가 쿵!"
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "thud",
+     "word": "쿵",
+     "line": 2
+    }
+   ],
+   "interaction": {
+    "type": "act-out",
+    "prompt": "다 같이 \"쿵!\" 하고 가슴을 짚어 볼까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "Grandpa Turtle holding broken pieces, Guri hiding his paws behind his back",
+    "cast": [
+     "R",
+     "K"
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "act": "승",
+   "beat": "바람막이 계획",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[T는] 눈이 동그래졌지만 아무 말도 못 했어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "K",
+     "text": "바람이 셌구나. 내일 바람막이를 세워야겠다."
+    }
+   ],
+   "narration": {
+    "tone": "calm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "Tosun looking at Guri wide-eyed, Grandpa nodding slowly",
+    "cast": [
+     "R",
+     "K",
+     "T"
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "act": "전",
+   "beat": "두 번째 쿵",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "K",
+     "text": "[R야], 바람막이 세우는 것 좀 도와주겠니?"
+    },
+    {
+     "type": "narration",
+     "text": "[R는] 나무판을 날랐어요. 영차, 영차."
+    },
+    {
+     "type": "narration",
+     "text": "그러자 마음속에 돌멩이가 쿵!"
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "pull",
+     "word": "영차",
+     "line": 1
+    },
+    {
+     "cue": "thud",
+     "word": "쿵",
+     "line": 2
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "Guri carrying wooden boards to build a windbreak next to the new flowerless spot",
+    "cast": [
+     "R",
+     "K"
+    ]
+   }
+  },
+  {
+   "n": 7,
+   "act": "전",
+   "beat": "세 번째 쿵",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "T",
+     "text": "[R야], 왜 사실대로 말 안 해?"
+    },
+    {
+     "type": "narration",
+     "text": "[R는] 못 들은 척 뛰어가 버렸어요."
+    },
+    {
+     "type": "narration",
+     "text": "그러자 마음속에 돌멩이가 쿵!"
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "thud",
+     "word": "쿵",
+     "line": 2
+    }
+   ],
+   "interaction": {
+    "type": "count",
+    "prompt": "구리 마음속에 돌멩이가 몇 개 생겼을까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "Guri running away from Tosun, three grey stones drawn in a thought bubble",
+    "cast": [
+     "R",
+     "T"
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "act": "전",
+   "beat": "잠 못 드는 밤",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "그날 밤, [R는] 잠이 오지 않았어요."
+    },
+    {
+     "type": "narration",
+     "text": "돌멩이 세 개가 마음을 꾹꾹 눌렀어요."
+    },
+    {
+     "type": "narration",
+     "text": "깨진 화분이 자꾸만 떠올랐어요."
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": "깨진 화분이 자꾸만 떠올랐어요.",
+   "art": {
+    "scene": "Guri awake in bed at night, moonlight, a thought bubble of the broken pot",
+    "cast": [
+     "R"
+    ]
+   }
+  },
+  {
+   "n": 9,
+   "act": "전",
+   "beat": "새벽의 문 앞 (선택)",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "새벽, [R는] 혼자 [K]네 문 앞에 섰어요."
+    },
+    {
+     "type": "narration",
+     "text": "두드릴까, 말까."
+    },
+    {
+     "type": "narration",
+     "text": "똑, 똑."
+    }
+   ],
+   "narration": {
+    "tone": "whisper",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [
+    {
+     "cue": "knock",
+     "word": "똑, 똑",
+     "line": 2
+    }
+   ],
+   "interaction": null,
+   "turnHook": "똑, 똑.",
+   "art": {
+    "scene": "dawn light, Guri alone in front of Grandpa Turtle's round door, raising a paw to knock",
+    "cast": [
+     "R"
+    ]
+   }
+  },
+  {
+   "n": 10,
+   "act": "결",
+   "beat": "사르르 (고백)",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "R",
+     "text": "[K]… 제가 공을 차서 화분을 깼어요. 거짓말해서 죄송해요."
+    },
+    {
+     "type": "narration",
+     "text": "말을 하고 나자, 마음속 돌멩이가 사르르!"
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "sparkle",
+     "word": "사르르",
+     "line": 1
+    }
+   ],
+   "interaction": {
+    "type": "say-along",
+    "prompt": "다 같이 말해요: \"마음속 돌멩이가 사르르!\""
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "Guri bowing his head at the open door, Grandpa Turtle listening",
+    "cast": [
+     "R",
+     "K"
+    ]
+   }
+  },
+  {
+   "n": 11,
+   "act": "결",
+   "beat": "씨앗 주머니 (단서 회수)",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[K는] 한참 [R를] 바라보았어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "K",
+     "text": "말해 줘서 고맙구나. 화분은 다시 만들 수 있단다."
+    },
+    {
+     "type": "narration",
+     "text": "[K는] 씨앗 주머니를 꺼냈어요."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "Grandpa Turtle smiling, holding out the little seed pouch to Guri",
+    "cast": [
+     "R",
+     "K"
+    ]
+   }
+  },
+  {
+   "n": 12,
+   "act": "결",
+   "beat": "바람막이를 뽑다",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[R와] [K는] 새 화분에 씨앗을 심었어요. [T도] 달려와 물을 주었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "K",
+     "text": "바람막이는 이제 필요 없겠구나!"
+    },
+    {
+     "type": "narration",
+     "text": "셋은 바람막이를 뽑으며 껄껄 웃었어요."
+    }
+   ],
+   "narration": {
+    "tone": "joyful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "laugh",
+     "word": "껄껄",
+     "line": 2
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "the three planting seeds in a new pot and pulling out the windbreak, laughing",
+    "cast": [
+     "R",
+     "K",
+     "T"
+    ]
+   }
+  },
+  {
+   "n": 13,
+   "act": "결",
+   "beat": "멀리서 살살 (여운)",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "여름이 되자 새 화분에 빨간 꽃이 활짝 피었어요."
+    },
+    {
+     "type": "narration",
+     "text": "[R는] 공을 살살 굴렸어요."
+    },
+    {
+     "type": "narration",
+     "text": "이번엔 화분에서 아주 멀리 떨어져서요."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "bounce",
+     "word": "살살",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "summer, red flowers blooming in the new pot, Guri gently rolling the ball far away from it",
+    "cast": [
+     "R",
+     "T",
+     "K"
+    ]
+   }
+  },
+  {
+   "n": 14,
+   "kind": "end",
+   "lines": [
+    {
+     "type": "title",
+     "text": "끝"
+    }
+   ],
+   "discussion": [
+    {
+     "type": "feeling",
+     "q": "거짓말을 한 뒤 [R의] 마음은 어땠을까요?"
+    },
+    {
+     "type": "reason",
+     "q": "[R는] 왜 새벽에 혼자 [K를] 찾아갔을까요?"
+    },
+    {
+     "type": "connect",
+     "q": "실수했을 때 \"제가 그랬어요\"라고 말해 본 적 있나요?"
+    }
+   ],
+   "art": {
+    "scene": "Guri, Tosun and Grandpa Turtle beside a pot of red flowers",
+    "cast": [
+     "R",
+     "K",
+     "T"
+    ]
+   }
+  }
+ ]
+}

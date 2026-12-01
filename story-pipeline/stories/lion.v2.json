@@ -1,0 +1,725 @@
+{
+ "schemaVersion": "1.0",
+ "id": "lion",
+ "title": "[L의] 용기",
+ "subtitle": "콩닥콩닥, 그래도 한 걸음!",
+ "level": 2,
+ "ageRange": "4-7",
+ "readMinutes": 6,
+ "plan": {
+  "hiddenMoral": "용기: 무서운 마음이 없어지는 게 아니라, 무서워도 한 걸음 내딛는 것",
+  "logline": "겁 많은 아기 사자가 물에 갇힌 오리 친구를 위해 처음으로 통나무 다리를 건넌다.",
+  "hero": {
+   "key": "L",
+   "want": "냇물 건너 노랑이네 섬에 놀러 가고 싶다",
+   "flaw": "무서우면 '나는 못 해' 하고 숨는다",
+   "change": "무서워도 '그래도 한 걸음'을 내딛는다"
+  },
+  "refrain": {
+   "before": "콩닥콩닥, 나는 못 해!",
+   "after": "콩닥콩닥, 그래도 한 걸음!",
+   "pages": [
+    2,
+    4,
+    5,
+    9,
+    12
+   ]
+  },
+  "ruleOfThree": "바람·나뭇잎·개구리에 세 번 깜짝(1쪽), 다리 앞에서 세 번 돌아감(5쪽), 세 걸음(10쪽)",
+  "setupPayoff": [
+   {
+    "setup": 3,
+    "payoff": 11,
+    "what": "꼬리 잡기 놀이"
+   },
+   {
+    "setup": 2,
+    "payoff": 13,
+    "what": "엄마가 꼬리로 감싸 주기"
+   }
+  ],
+  "heroSolves": "엄마를 부르기엔 너무 멀다는 걸 알고 스스로 다리를 건너(9~10쪽), 꼬리 잡기 놀이로 노랑이를 구한다(11쪽)"
+ },
+ "cast": [
+  {
+   "key": "L",
+   "base": "뭉치",
+   "species": "아기 사자",
+   "faceSlot": true,
+   "who": "아이를 추천해요",
+   "look": "MUNCHI: a small lion cub, golden fur, short fluffy light-brown mane, long tail with a brown tuft, round ears, big eyes",
+   "voice": {
+    "tone": "bright",
+    "note": "작고 떨리는 목소리, 마지막엔 또렷하게"
+   },
+   "talent": "긴 꼬리",
+   "catchphrase": "콩닥콩닥"
+  },
+  {
+   "key": "O",
+   "base": "노랑",
+   "species": "아기 오리",
+   "faceSlot": true,
+   "who": "가족 누구나",
+   "look": "NORANG: a yellow duckling, orange beak and feet, tiny tuft on head",
+   "voice": {
+    "tone": "bright",
+    "note": "빠르고 명랑하게"
+   },
+   "talent": "헤엄"
+  },
+  {
+   "key": "M",
+   "base": "엄마",
+   "species": "사자",
+   "faceSlot": true,
+   "who": "엄마나 아빠를 추천해요",
+   "look": "MOM LION: a gentle adult lioness, golden fur, warm eyes, long tail",
+   "voice": {
+    "tone": "warm",
+    "note": "느리고 다정하게"
+   }
+  }
+ ],
+ "styleBible": {
+  "promptPrefix": "Children's picture book illustration, soft gouache texture, rounded friendly shapes, warm gentle palette, simple uncluttered background, 16:9 landscape, characters in the lower half, top third kept plain for overlaid text",
+  "negative": "text, letters, watermark, photorealistic fur, scary faces, sharp teeth, extra limbs, characters wearing different clothes than their sheet",
+  "rule": "매 쪽 프롬프트 = promptPrefix + 등장 캐릭터 look 문구(바꾸지 않고 그대로) + 그 쪽의 scene"
+ },
+ "structure": [
+  {
+   "act": "기",
+   "pages": [
+    1,
+    2,
+    3
+   ],
+   "purpose": "겁 많은 뭉치, 후렴, 꼬리 잡기 놀이 소개"
+  },
+  {
+   "act": "승",
+   "pages": [
+    4,
+    5
+   ],
+   "purpose": "섬에 초대받지만 세 번 돌아감"
+  },
+  {
+   "act": "전",
+   "pages": [
+    6,
+    7,
+    8
+   ],
+   "purpose": "비, 불어난 냇물, 엄마는 너무 멂"
+  },
+  {
+   "act": "결",
+   "pages": [
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "purpose": "스스로 건너고 꼬리로 구함, 여운"
+  }
+ ],
+ "pages": [
+  {
+   "n": 0,
+   "kind": "cover",
+   "lines": [
+    {
+     "type": "title",
+     "text": "[L의] 용기"
+    },
+    {
+     "type": "subtitle",
+     "text": "콩닥콩닥, 그래도 한 걸음!"
+    }
+   ],
+   "art": {
+    "scene": "Munchi and Norang under a rainbow by the stream",
+    "cast": [
+     "L",
+     "O",
+     "M"
+    ]
+   }
+  },
+  {
+   "n": 1,
+   "act": "기",
+   "beat": "겁 많은 사자",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "넓은 초원 바위 굴에 [L*가] 살아요."
+    },
+    {
+     "type": "narration",
+     "text": "[L는] 사자인데 겁이 아주 많아요."
+    },
+    {
+     "type": "narration",
+     "text": "바람이 휙! 깜짝. 나뭇잎이 바스락! 깜짝. 개구리가 폴짝! 또 깜짝!"
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "snow-wind",
+     "word": "휙",
+     "line": 2
+    },
+    {
+     "cue": "rustle",
+     "word": "바스락",
+     "line": 2
+    },
+    {
+     "cue": "boing",
+     "word": "폴짝",
+     "line": 2
+    }
+   ],
+   "interaction": {
+    "type": "act-out",
+    "prompt": "다 같이 \"깜짝!\" 놀라 볼까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "Munchi jumping in surprise as a frog leaps past and leaves blow",
+    "cast": [
+     "L"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "act": "기",
+   "beat": "후렴 소개",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "그럴 때마다 [L는] [M의] 등 뒤로 쏙 숨었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "L",
+     "text": "콩닥콩닥, 나는 못 해!"
+    },
+    {
+     "type": "narration",
+     "text": "[M는] 긴 꼬리로 [L를] 살살 감싸 주었어요."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "heartbeat",
+     "word": "콩닥콩닥",
+     "line": 1
+    }
+   ],
+   "interaction": {
+    "type": "say-along",
+    "prompt": "다 같이 말해요: \"콩닥콩닥, 나는 못 해!\""
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "Munchi hiding behind Mom Lion, her tail wrapped around him",
+    "cast": [
+     "L",
+     "M"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "act": "기",
+   "beat": "꼬리 잡기 놀이 (단서)",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "가장 친한 친구는 냇물 건너 사는 [O*였]어요."
+    },
+    {
+     "type": "narration",
+     "text": "둘은 날마다 꼬리 잡기 놀이를 해요."
+    },
+    {
+     "type": "narration",
+     "text": "[O가] 꼬리 끝을 콕 물면, [L가] 영차! 끌어 주었지요."
+    }
+   ],
+   "narration": {
+    "tone": "bright",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "pull",
+     "word": "영차",
+     "line": 2
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "Norang holding the tuft of Munchi's tail in her beak while Munchi pulls her along the riverbank",
+    "cast": [
+     "L",
+     "O"
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "act": "승",
+   "beat": "섬에 초대",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "[L야], 내일 우리 섬에 놀러 와! 통나무 다리만 건너면 돼."
+    },
+    {
+     "type": "narration",
+     "text": "[L는] 통나무 다리를 보았어요. 다리가 후들후들 떨렸어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "L",
+     "text": "콩닥콩닥, 나는 못 해!"
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "heartbeat",
+     "word": "콩닥콩닥",
+     "line": 2
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "Norang swimming across the stream, Munchi staring at a narrow log bridge",
+    "cast": [
+     "L",
+     "O"
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "act": "승",
+   "beat": "세 번 돌아가기",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "다음 날, [L는] 다리 앞까지 갔다가 돌아왔어요."
+    },
+    {
+     "type": "narration",
+     "text": "그다음 날도, 또 그다음 날도요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "L",
+     "text": "콩닥콩닥, 나는 못 해!"
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "heartbeat",
+     "word": "콩닥콩닥",
+     "line": 2
+    }
+   ],
+   "interaction": {
+    "type": "count",
+    "prompt": "뭉치는 몇 번 돌아왔을까요? 손가락으로 세어 봐요."
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "Munchi walking away from the log bridge with his head down, three sets of paw prints turning back",
+    "cast": [
+     "L"
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "act": "전",
+   "beat": "소나기",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "어느 날 오후, 비가 후두둑 쏟아졌어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "[L야], 나 이제 집에 갈게!"
+    },
+    {
+     "type": "narration",
+     "text": "[O는] 서둘러 냇물로 들어갔어요."
+    },
+    {
+     "type": "narration",
+     "text": "그런데 냇물이 점점 불어나기 시작했어요."
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "rain",
+     "word": "후두둑",
+     "line": 0
+    }
+   ],
+   "interaction": null,
+   "turnHook": "그런데 냇물이 점점 불어나기 시작했어요.",
+   "art": {
+    "scene": "sudden rain over the stream, Norang paddling into rising water",
+    "cast": [
+     "L",
+     "O"
+    ]
+   }
+  },
+  {
+   "n": 7,
+   "act": "전",
+   "beat": "물에 갇힌 노랑이",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "냇물이 콸콸 넘쳐흘렀어요."
+    },
+    {
+     "type": "narration",
+     "text": "[O는] 물살에 밀려 한가운데 바위에 겨우 매달렸어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "살려 줘! [L야]!"
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [
+    {
+     "cue": "river-rush",
+     "word": "콸콸",
+     "line": 0
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "flooded stream, Norang clinging to a rock in the middle",
+    "cast": [
+     "O"
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "act": "전",
+   "beat": "너무 먼 엄마",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[L는] 엄마를 부르려고 뒤를 돌아보았어요."
+    },
+    {
+     "type": "narration",
+     "text": "바위 굴은 너무너무 멀었어요."
+    },
+    {
+     "type": "narration",
+     "text": "[O의] 목소리는 점점 작아졌어요."
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": "[O의] 목소리는 점점 작아졌어요.",
+   "art": {
+    "scene": "Munchi in the rain looking back at the faraway den, then at the stream",
+    "cast": [
+     "L"
+    ]
+   }
+  },
+  {
+   "n": 9,
+   "act": "결",
+   "beat": "그래도 한 걸음 (선택)",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[L는] 젖은 통나무 다리 앞에 섰어요."
+    },
+    {
+     "type": "narration",
+     "text": "가슴이 콩닥콩닥 뛰었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "L",
+     "text": "콩닥콩닥, 그래도 한 걸음!"
+    }
+   ],
+   "narration": {
+    "tone": "whisper",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [
+    {
+     "cue": "heartbeat",
+     "word": "콩닥콩닥",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": "콩닥콩닥, 그래도 한 걸음!",
+   "art": {
+    "scene": "Munchi placing one front paw on the slippery log bridge, rain falling",
+    "cast": [
+     "L"
+    ]
+   }
+  },
+  {
+   "n": 10,
+   "act": "결",
+   "beat": "세 걸음",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "한 걸음, 또 한 걸음, 또 한 걸음."
+    },
+    {
+     "type": "narration",
+     "text": "통나무가 미끌미끌 흔들렸지만 [L는] 멈추지 않았어요."
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "step",
+     "word": "한 걸음",
+     "line": 0
+    }
+   ],
+   "interaction": {
+    "type": "count",
+    "prompt": "뭉치와 같이 세어요: 한 걸음, 두 걸음, 세 걸음!"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "Munchi in the middle of the log bridge, legs trembling, eyes forward",
+    "cast": [
+     "L"
+    ]
+   }
+  },
+  {
+   "n": 11,
+   "act": "결",
+   "beat": "꼬리 잡기 (단서 회수)",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[L는] 꼬리를 길게 내밀었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "L",
+     "text": "[O야], 꼬리 잡기 놀이 기억나지? 꽉 물어!"
+    },
+    {
+     "type": "narration",
+     "text": "[O가] 꼬리 끝을 콕 물자, [L가] 영차! 끌어 올렸어요."
+    }
+   ],
+   "narration": {
+    "tone": "joyful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "pull",
+     "word": "영차",
+     "line": 2
+    }
+   ],
+   "interaction": {
+    "type": "act-out",
+    "prompt": "다 같이 \"영차!\" 하고 당겨 볼까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "Munchi on the far bank stretching his tail to the rock, Norang biting the tuft",
+    "cast": [
+     "L",
+     "O"
+    ]
+   }
+  },
+  {
+   "n": 12,
+   "act": "결",
+   "beat": "무지개",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "비가 그치고 무지개가 떴어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "[L야], 고마워! 안 무서웠어?"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "L",
+     "text": "무서웠어. 콩닥콩닥, 그래도 한 걸음!"
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "sparkle",
+     "word": "무지개",
+     "line": 0
+    }
+   ],
+   "interaction": {
+    "type": "say-along",
+    "prompt": "이번엔 뭐라고 했을까요? \"콩닥콩닥, 그래도 한 걸음!\""
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "rainbow over the stream, Munchi and Norang sitting together on the island",
+    "cast": [
+     "L",
+     "O"
+    ]
+   }
+  },
+  {
+   "n": 13,
+   "act": "결",
+   "beat": "엄마 꼬리 (여운)",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "그날 밤, [L는] [M] 품에서 오늘 이야기를 했어요."
+    },
+    {
+     "type": "narration",
+     "text": "[M는] [L를] 꼬리로 살살 감싸 주었어요."
+    },
+    {
+     "type": "narration",
+     "text": "이번엔 숨겨 주려는 게 아니라, 꼭 안아 주려는 거였어요."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "night at the den, fireflies, Mom Lion hugging Munchi with her tail",
+    "cast": [
+     "L",
+     "M"
+    ]
+   }
+  },
+  {
+   "n": 14,
+   "kind": "end",
+   "lines": [
+    {
+     "type": "title",
+     "text": "끝"
+    }
+   ],
+   "discussion": [
+    {
+     "type": "feeling",
+     "q": "통나무 다리 앞에 섰을 때 [L는] 어떤 마음이었을까요?"
+    },
+    {
+     "type": "reason",
+     "q": "[L는] 왜 엄마를 부르지 않고 직접 다리를 건넜을까요?"
+    },
+    {
+     "type": "connect",
+     "q": "무서웠지만 \"그래도 한 걸음!\" 하고 해 보고 싶은 건 뭐예요?"
+    }
+   ],
+   "art": {
+    "scene": "Munchi and Norang under a rainbow by the stream",
+    "cast": [
+     "L",
+     "O",
+     "M"
+    ]
+   }
+  }
+ ]
+}

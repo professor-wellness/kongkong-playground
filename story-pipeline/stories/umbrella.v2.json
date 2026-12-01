@@ -1,0 +1,691 @@
+{
+ "schemaVersion": "1.0",
+ "id": "umbrella",
+ "title": "[N의] 연잎 우산",
+ "subtitle": "괜찮아, 같이 쓰자!",
+ "level": 2,
+ "ageRange": "4-7",
+ "readMinutes": 6,
+ "plan": {
+  "hiddenMoral": "친절: 내가 나눈 작은 친절이 나를 도와 돌아온다",
+  "logline": "연잎 우산을 친구들과 나눠 쓰느라 흠뻑 젖은 아기 고양이가, 안개 속에서 길을 잃자 그 친구들이 길을 밝혀 준다.",
+  "hero": {
+   "key": "N",
+   "want": "반짝이는 조약돌을 모으고 싶다",
+   "flaw": "반짝이는 것만 보면 정신없이 쫓아간다",
+   "change": "모은 조약돌을 친구들과 나눈다"
+  },
+  "refrain": {
+   "before": "괜찮아, 같이 쓰자!",
+   "after": "괜찮아, 같이 가자!",
+   "pages": [
+    3,
+    4,
+    6,
+    12
+   ]
+  },
+  "ruleOfThree": "달팽이, 반딧불이, 삐약이에게 우산 나누기(3~6쪽), 조약돌 세 개 쫓기(7쪽)",
+  "setupPayoff": [
+   {
+    "setup": 1,
+    "payoff": 7,
+    "what": "반짝이는 조약돌을 쫓는 버릇"
+   },
+   {
+    "setup": 4,
+    "payoff": 9,
+    "what": "반딧불이 반짝이"
+   },
+   {
+    "setup": 3,
+    "payoff": 11,
+    "what": "달팽이의 은빛 자국"
+   },
+   {
+    "setup": 1,
+    "payoff": 13,
+    "what": "조약돌 주머니"
+   }
+  ],
+  "heroSolves": "꽉 찬 우산에서 스스로 한 발 나와 삐약이를 들이고(6쪽), 마지막에 조약돌을 친구들과 나눈다(13쪽)"
+ },
+ "cast": [
+  {
+   "key": "N",
+   "base": "나비",
+   "species": "아기 고양이",
+   "faceSlot": true,
+   "who": "아이를 추천해요",
+   "look": "NABI: a small orange tabby kitten, white paws and chest, curled tail, a tiny pebble pouch on a string",
+   "voice": {
+    "tone": "bright",
+    "note": "상냥하고 밝게"
+   },
+   "talent": "반짝이는 것 찾기"
+  },
+  {
+   "key": "P",
+   "base": "삐약",
+   "species": "아기 병아리",
+   "faceSlot": true,
+   "who": "가족 누구나",
+   "look": "PPIYAK: a fluffy yellow chick, tiny orange beak and feet",
+   "voice": {
+    "tone": "bright",
+    "note": "높고 또랑또랑"
+   },
+   "talent": "큰 목소리"
+  }
+ ],
+ "styleBible": {
+  "promptPrefix": "Children's picture book illustration, soft gouache texture, rounded friendly shapes, warm gentle palette, simple uncluttered background, 16:9 landscape, characters in the lower half, top third kept plain for overlaid text",
+  "negative": "text, letters, watermark, photorealistic fur, scary faces, sharp teeth, extra limbs, characters wearing different clothes than their sheet",
+  "rule": "매 쪽 프롬프트 = promptPrefix + 등장 캐릭터 look 문구(바꾸지 않고 그대로) + 그 쪽의 scene"
+ },
+ "structure": [
+  {
+   "act": "기",
+   "pages": [
+    1,
+    2
+   ],
+   "purpose": "조약돌 좋아하는 나비, 소나기와 연잎 우산"
+  },
+  {
+   "act": "승",
+   "pages": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "purpose": "세 번 나누기, 흠뻑 젖은 나비"
+  },
+  {
+   "act": "전",
+   "pages": [
+    7,
+    8,
+    9
+   ],
+   "purpose": "조약돌을 쫓다 길을 잃음, 반짝이의 불빛"
+  },
+  {
+   "act": "결",
+   "pages": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "purpose": "친구들이 길을 밝힘, 바뀐 후렴, 조약돌 나누기"
+  }
+ ],
+ "pages": [
+  {
+   "n": 0,
+   "kind": "cover",
+   "lines": [
+    {
+     "type": "title",
+     "text": "[N의] 연잎 우산"
+    },
+    {
+     "type": "subtitle",
+     "text": "괜찮아, 같이 쓰자!"
+    }
+   ],
+   "art": {
+    "scene": "Nabi and Ppiyak sharing a lotus leaf umbrella",
+    "cast": [
+     "N",
+     "P"
+    ]
+   }
+  },
+  {
+   "n": 1,
+   "act": "기",
+   "beat": "반짝이는 조약돌",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[N*는] 반짝이는 조약돌을 좋아해요."
+    },
+    {
+     "type": "narration",
+     "text": "반짝! 하면 쪼르르 달려가 주머니에 쏙."
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "pebble",
+     "word": "쏙",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "Nabi running toward a shiny pebble by a pond",
+    "cast": [
+     "N"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "act": "기",
+   "beat": "연잎 우산",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "어느 여름날, 후드득! 소나기가 쏟아졌어요."
+    },
+    {
+     "type": "narration",
+     "text": "[N는] 커다란 연잎을 따서 머리에 썼어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "N",
+     "text": "와, 멋진 우산이다!"
+    }
+   ],
+   "narration": {
+    "tone": "bright",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "rain",
+     "word": "후드득",
+     "line": 0
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "summer shower at the pond, Nabi holding a big lotus leaf as an umbrella",
+    "cast": [
+     "N"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "act": "승",
+   "beat": "첫 번째 나누기",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "풀잎 아래에서 달팽이가 떨고 있었어요."
+    },
+    {
+     "type": "narration",
+     "text": "[N는] 연잎을 살짝 기울였어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "N",
+     "text": "괜찮아, 같이 쓰자!"
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "say-along",
+    "prompt": "다 같이 말해요: \"괜찮아, 같이 쓰자!\""
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "Nabi tilting the lotus leaf over a shivering snail",
+    "cast": [
+     "N"
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "act": "승",
+   "beat": "두 번째 나누기",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "이번엔 반딧불이 반짝이가 날개가 젖어 떨고 있었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "N",
+     "text": "괜찮아, 같이 쓰자!"
+    },
+    {
+     "type": "narration",
+     "text": "[N의] 꼬리가 살짝 젖었어요."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "sparkle",
+     "word": "반짝",
+     "line": 0
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "a tiny firefly joining the snail under the leaf, Nabi's tail getting wet",
+    "cast": [
+     "N"
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "act": "승",
+   "beat": "꽉 찬 우산",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "나무 아래에서 [P*가] 덜덜 떨고 있었어요."
+    },
+    {
+     "type": "narration",
+     "text": "그런데 연잎 아래는 이제 꽉 찼어요."
+    },
+    {
+     "type": "narration",
+     "text": "[N는] 어떻게 할까요?"
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "guess",
+    "prompt": "나비는 어떻게 할까요?"
+   },
+   "turnHook": "[N는] 어떻게 할까요?",
+   "art": {
+    "scene": "a shivering chick under a tree, the lotus leaf already full with the snail and firefly",
+    "cast": [
+     "N",
+     "P"
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "act": "승",
+   "beat": "한 발 밖으로 (선택)",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[N는] 연잎 밖으로 한 발 나왔어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "N",
+     "text": "괜찮아, 같이 쓰자!"
+    },
+    {
+     "type": "narration",
+     "text": "[N의] 등은 흠뻑 젖었지만, 친구들은 하나도 젖지 않았어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "P",
+     "text": "고마워, [N야]!"
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "chick",
+     "word": "고마워",
+     "line": 3
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "soaked Nabi smiling, three dry friends under the leaf thanking her",
+    "cast": [
+     "N",
+     "P"
+    ]
+   }
+  },
+  {
+   "n": 7,
+   "act": "전",
+   "beat": "조약돌 세 개",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "며칠 뒤 저녁, [N는] 반짝이는 조약돌을 쫓아 숲으로 들어갔어요."
+    },
+    {
+     "type": "narration",
+     "text": "하나, 또 하나, 또 하나…"
+    },
+    {
+     "type": "narration",
+     "text": "고개를 들어 보니 처음 보는 곳이었어요."
+    }
+   ],
+   "narration": {
+    "tone": "puzzled",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "pebble",
+     "word": "하나",
+     "line": 1
+    }
+   ],
+   "interaction": {
+    "type": "count",
+    "prompt": "나비가 주운 조약돌을 세어 볼까요?"
+   },
+   "turnHook": "고개를 들어 보니 처음 보는 곳이었어요.",
+   "art": {
+    "scene": "Nabi picking up pebbles deeper into a darkening wood",
+    "cast": [
+     "N"
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "act": "전",
+   "beat": "안개 속",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "부엉부엉, 날이 어두워지고 안개가 자욱하게 꼈어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "N",
+     "text": "여기가 어디지? 무서워…"
+    },
+    {
+     "type": "narration",
+     "text": "[N는] 바위 옆에 웅크렸어요."
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [
+    {
+     "cue": "owl",
+     "word": "부엉",
+     "line": 0
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "foggy dark wood, Nabi curled up beside a rock",
+    "cast": [
+     "N"
+    ]
+   }
+  },
+  {
+   "n": 9,
+   "act": "전",
+   "beat": "반짝, 또 반짝",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "그때 저 멀리서 작은 불빛 하나가 반짝!"
+    },
+    {
+     "type": "narration",
+     "text": "또 하나가 반짝!"
+    },
+    {
+     "type": "narration",
+     "text": "반짝이가 반딧불이 친구들을 데리고 온 거예요."
+    }
+   ],
+   "narration": {
+    "tone": "whisper",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "sparkle",
+     "word": "반짝",
+     "line": 0
+    }
+   ],
+   "interaction": null,
+   "turnHook": "반짝이가 반딧불이 친구들을 데리고 온 거예요.",
+   "art": {
+    "scene": "tiny firefly lights appearing one by one in the fog",
+    "cast": [
+     "N"
+    ]
+   }
+  },
+  {
+   "n": 10,
+   "act": "결",
+   "beat": "삐약삐약",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "P",
+     "text": "[N야]! 어디 있어?"
+    },
+    {
+     "type": "narration",
+     "text": "[P가] 삐약삐약 큰 소리로 불렀어요."
+    },
+    {
+     "type": "narration",
+     "text": "반딧불이들이 길을 환하게 밝혔어요."
+    }
+   ],
+   "narration": {
+    "tone": "bright",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "chick",
+     "word": "삐약삐약",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "Ppiyak calling out with fireflies lighting the path",
+    "cast": [
+     "N",
+     "P"
+    ]
+   }
+  },
+  {
+   "n": 11,
+   "act": "결",
+   "beat": "은빛 자국 (단서 회수)",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "불빛 아래 은빛 줄이 반짝였어요."
+    },
+    {
+     "type": "narration",
+     "text": "달팽이가 지나간 자국이었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "P",
+     "text": "이 길을 따라가면 집이야!"
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "guess",
+    "prompt": "반짝이는 줄은 누가 남겼을까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "a glittering silver snail trail on the ground lit by fireflies, the snail waving",
+    "cast": [
+     "N",
+     "P"
+    ]
+   }
+  },
+  {
+   "n": 12,
+   "act": "결",
+   "beat": "바뀐 후렴",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[N는] 친구들과 함께 걸었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "P",
+     "text": "괜찮아, 같이 가자!"
+    },
+    {
+     "type": "narration",
+     "text": "이번엔 친구들이 [N에게] 말해 주었어요."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "say-along",
+    "prompt": "친구들은 뭐라고 했을까요? \"괜찮아, 같이 가자!\""
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "Nabi, Ppiyak, the snail and fireflies walking home together",
+    "cast": [
+     "N",
+     "P"
+    ]
+   }
+  },
+  {
+   "n": 13,
+   "act": "결",
+   "beat": "조약돌 나누기 (여운)",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "그날 밤, [N는] 주머니 속 조약돌을 꺼냈어요."
+    },
+    {
+     "type": "narration",
+     "text": "창밖 반딧불이처럼 반짝반짝 빛났어요."
+    },
+    {
+     "type": "narration",
+     "text": "[N는] 조약돌을 하나씩 친구들 몫으로 나눠 놓았어요."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [
+    {
+     "cue": "pebble",
+     "word": "반짝반짝",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "Nabi in her cozy room sorting pebbles into small piles, fireflies outside the window",
+    "cast": [
+     "N"
+    ]
+   }
+  },
+  {
+   "n": 14,
+   "kind": "end",
+   "lines": [
+    {
+     "type": "title",
+     "text": "끝"
+    }
+   ],
+   "discussion": [
+    {
+     "type": "feeling",
+     "q": "연잎 밖으로 나와 비를 맞을 때 [N는] 어떤 마음이었을까요?"
+    },
+    {
+     "type": "reason",
+     "q": "친구들은 어떻게 [N를] 찾아올 수 있었을까요?"
+    },
+    {
+     "type": "connect",
+     "q": "오늘 누구에게 \"같이 하자!\"라고 말해 줄 수 있을까요?"
+    }
+   ],
+   "art": {
+    "scene": "Nabi and Ppiyak sharing a lotus leaf umbrella",
+    "cast": [
+     "N",
+     "P"
+    ]
+   }
+  }
+ ]
+}
