@@ -58,6 +58,25 @@ button:focus-visible { outline: 4px solid var(--berry); outline-offset: 2px; }
 body:has(#play:not([hidden])) #muteBtn { right: calc(max(12px, env(safe-area-inset-right, 0px)) + 82px); top: calc(env(safe-area-inset-top, 0px) + 6px); }
 body:has(#reader:not([hidden])) #muteBtn, body:has(#cam:not([hidden])) #muteBtn { display: none; }
 .page .top { padding-right: 52px; }
+#moveGuide { position: absolute; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 62px); transform: translateX(-50%); z-index: 4; display: flex; align-items: center; gap: 10px; background: var(--paper); border: 4px solid var(--line); border-radius: 26px; padding: 8px 18px 8px 12px; box-shadow: 0 6px 0 rgba(35, 57, 91, .35); pointer-events: none; animation: mgIn .3s ease-out; white-space: nowrap; }
+#moveGuide[hidden] { display: none; }
+#moveGuide::after { content: ''; position: absolute; left: 34px; bottom: -14px; border: 10px solid transparent; border-top-color: var(--line); }
+#moveGuide .mg-who { font-size: 2.6rem; line-height: 1; }
+#moveGuide .mg-pic { display: flex; align-items: center; gap: 4px; font-size: 2.4rem; line-height: 1; min-width: 96px; justify-content: center; }
+#moveGuide .mg-word { font-family: var(--display); font-weight: 400; font-size: 1.6rem; color: var(--ink); }
+#moveGuide .mg-feet { display: inline-block; }
+#moveGuide .mg-away { animation: mgAway 1s ease-in-out infinite; }
+#moveGuide .mg-near { animation: mgNear 1s ease-in-out infinite; }
+#moveGuide .mg-l { animation: mgL .8s ease-in-out infinite; }
+#moveGuide .mg-r { animation: mgR .8s ease-in-out infinite; }
+#moveGuide[data-kind="close"], #moveGuide[data-kind="far"] { border-color: #ff6b3d; }
+@keyframes mgIn { from { transform: translate(-50%, -10px) scale(.8); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
+@keyframes mgAway { 0%, 100% { transform: translateX(0) scale(1); } 50% { transform: translateX(18px) scale(.8); } }
+@keyframes mgNear { 0%, 100% { transform: translateX(18px) scale(.8); } 50% { transform: translateX(0) scale(1.1); } }
+@keyframes mgL { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-10px); } }
+@keyframes mgR { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(10px); } }
+@media (max-width: 420px) { #moveGuide .mg-who { font-size: 2rem; } #moveGuide .mg-pic { font-size: 2rem; min-width: 76px; } #moveGuide .mg-word { font-size: 1.3rem; } }
+@media (prefers-reduced-motion: reduce) { #moveGuide, #moveGuide * { animation: none !important; } }
 #confettiLayer { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
 #comboPill { position: fixed; left: 50%; top: 22%; z-index: 59; transform: translate(-50%, 0) scale(.6); opacity: 0; pointer-events: none; font-family: var(--display); font-size: 2rem; color: #fff; background: #ff6b3d; border: 4px solid var(--line); border-radius: 999px; padding: 4px 20px; white-space: nowrap; }
 #comboPill.show { animation: comboPop .9s ease-out; }
@@ -324,6 +343,7 @@ body:has(#reader:not([hidden])) #muteBtn, body:has(#cam:not([hidden])) #muteBtn 
 </div>
 
 <script src="js/feedback.js"></script>
+<script src="js/motion.js"></script>
 <script src="vendor/zzfx.micro.js"></script>
 <script src="vendor/confetti.browser.js"></script>
 <script id="engine">
@@ -355,6 +375,8 @@ function autoView(g, vw, vh, W, H) {
 function mapPoint(l, v) { return { x: v.W - (v.ox + l.x * v.dw), y: v.oy + l.y * v.dh }; }
 function torso(lm) { return Math.hypot((lm[11].x + lm[12].x - lm[23].x - lm[24].x) / 2, (lm[11].y + lm[12].y - lm[23].y - lm[24].y) / 2) || .001; }
 function fullBody(lm) { return !!lm && [0, 11, 12, 23, 24, 27, 28].every(i => lm[i].visibility > .4); }
+/* 상반신 핵심(머리·두 어깨)만 보여도 되는 동작용: 좁은 실내에서 발이 화면에 안 들어와도 판정한다 */
+function upperCore(lm) { return !!lm && [0, 11, 12].every(i => lm[i].visibility > .4); }
 function upperBody(lm) { return !!lm && [11, 12, 15, 16].every(i => lm[i].visibility > .4); }
 function oneLeg(lm) { return Math.abs(lm[27].y - lm[28].y) / torso(lm) > .12; }
 /* 기린: 두 손 머리 위, 비행기: 양팔 옆으로, 개구리: 쪼그려 앉기 */
@@ -520,20 +542,26 @@ function bestSide(lm) {
 function sideBody(lm) { if (!lm) return false; const S = bestSide(lm); return [S.sh, S.hip, S.kn, S.an].every(i => lm[i].visibility > .5); }
 function lying(lm, S, asp) { return Math.abs(lm[S.sh].y - lm[S.hip].y) < Math.abs(lm[S.sh].x - lm[S.hip].x) * asp * .7; }
 function leanDeg(lm, asp) {
+  /* 골반이 화면 밖이면 어깨선 기울기로 대신 잰다(몸통이 기울면 어깨선도 같은 각도로 기운다) */
+  if ((lm[23].visibility ?? 1) < .4 || (lm[24].visibility ?? 1) < .4) return -Math.atan2(lm[11].y - lm[12].y, Math.abs(lm[11].x - lm[12].x) * asp) * 180 / Math.PI;
   const sx = 1 - (lm[11].x + lm[12].x) / 2, hx = 1 - (lm[23].x + lm[24].x) / 2, sy = (lm[11].y + lm[12].y) / 2, hy = (lm[23].y + lm[24].y) / 2;
   return Math.atan2((sx - hx) * asp, hy - sy) * 180 / Math.PI;
 }
 const kneeMin = (lm, asp) => Math.min(jAng(lm, 23, 25, 27, asp), jAng(lm, 24, 26, 28, asp));
 const kneeAvg = (lm, asp) => (jAng(lm, 23, 25, 27, asp) + jAng(lm, 24, 26, 28, asp)) / 2;
-const armsUp = lm => lm[15].y < lm[11].y && lm[16].y < lm[12].y;
+/* 팔 올리기: 손목이 화면 위로 잘려 안 보이면 팔꿈치가 어깨보다 높은지로 본다 */
+const armUp = (lm, s, e, w) => (lm[w].visibility ?? 1) > .4 ? lm[w].y < lm[s].y : (lm[e].visibility ?? 1) > .4 && lm[e].y < lm[s].y - .02;
+const armsUp = lm => armUp(lm, 11, 13, 15) && armUp(lm, 12, 14, 16);
+/* 머리 위로 쭉: 손목이 보이면 코보다 위 + 팔꿈치 펴짐, 손목이 잘렸으면 팔꿈치가 어깨보다 충분히 위 */
+const reachUp = (lm, a) => [[11, 13, 15], [12, 14, 16]].every(([s, e, w]) => (lm[w].visibility ?? 1) > .4 ? lm[w].y < lm[0].y && jAng(lm, s, e, w, a) > 130 : (lm[e].visibility ?? 1) > .4 && lm[e].y < lm[s].y - .05);
 /* 앞모습 스쿼트는 무릎 각도가 잘 안 보이므로, 골반과 무릎의 높이 차를 몸통 길이와 비교한다 */
 const thighDrop = lm => ((lm[25].y + lm[26].y) / 2 - (lm[23].y + lm[24].y) / 2) / torso(lm);
 const feetGap = (lm, asp) => Math.abs(lm[27].x - lm[28].x) / (Math.abs(lm[11].x - lm[12].x) || .05);
 /* kind: hold는 n초 버티기, rep는 a 자세에서 b 자세로 갈 때마다 1회 */
 const MOVES = {
-  reach: { name: '기지개 켜기', kind: 'hold', n: 8, tip: '두 손을 머리 위로 쭉 뻗어요', cue: '편안하게 서서, 숨을 깊이 들이마시며, 두 팔을 머리 위로 길게 뻗어 볼게요.', ok: (lm, a) => lm[15].y < lm[0].y && lm[16].y < lm[0].y && jAng(lm, 11, 13, 15, a) > 130 && jAng(lm, 12, 14, 16, a) > 130 },
-  sideL: { name: '왼쪽으로 기울이기', kind: 'hold', n: 8, tip: '두 손을 올리고 몸을 왼쪽으로 기울여요', cue: '두 팔을 위로 올린 채, 숨을 내쉬며, 몸을 천천히 왼쪽으로 기울여요. 옆구리가 시원하게 늘어나요.', ok: (lm, a) => armsUp(lm) && leanDeg(lm, a) < -12 },
-  sideR: { name: '오른쪽으로 기울이기', kind: 'hold', n: 8, tip: '두 손을 올리고 몸을 오른쪽으로 기울여요', cue: '이번엔 반대쪽이에요. 숨을 내쉬며, 몸을 천천히 오른쪽으로 기울여요.', ok: (lm, a) => armsUp(lm) && leanDeg(lm, a) > 12 },
+  reach: { name: '기지개 켜기', kind: 'hold', n: 8, body: 'upper', tip: '두 손을 머리 위로 쭉 뻗어요', cue: '편안하게 서서, 숨을 깊이 들이마시며, 두 팔을 머리 위로 길게 뻗어 볼게요.', ok: (lm, a) => reachUp(lm, a) },
+  sideL: { name: '왼쪽으로 기울이기', kind: 'hold', n: 8, body: 'upper', tip: '두 손을 올리고 몸을 왼쪽으로 기울여요', cue: '두 팔을 위로 올린 채, 숨을 내쉬며, 몸을 천천히 왼쪽으로 기울여요. 옆구리가 시원하게 늘어나요.', ok: (lm, a) => armsUp(lm) && leanDeg(lm, a) < -12 },
+  sideR: { name: '오른쪽으로 기울이기', kind: 'hold', n: 8, body: 'upper', tip: '두 손을 올리고 몸을 오른쪽으로 기울여요', cue: '이번엔 반대쪽이에요. 숨을 내쉬며, 몸을 천천히 오른쪽으로 기울여요.', ok: (lm, a) => armsUp(lm) && leanDeg(lm, a) > 12 },
   squat: { name: '스쿼트', kind: 'rep', n: 10, tip: '의자에 앉듯 엉덩이를 내렸다 일어나요', cue: '발을 골반 너비로 벌리고, 의자에 앉듯 엉덩이를 뒤로 내렸다가, 천천히 일어나요. 열 번 할게요.', a: lm => thighDrop(lm) > .8, b: lm => thighDrop(lm) < .55 },
   jack: { name: '팔 벌려 뛰기', kind: 'rep', n: 10, tip: '팔을 올리며 다리를 벌리고, 내리며 모아요', cue: '이제 몸을 가볍게 깨워 볼게요. 팔을 올리며 다리를 벌리고, 내리며 모아요. 열 번이에요.', a: (lm, s) => !armsUp(lm) && feetGap(lm, s) < 1.3, b: (lm, s) => armsUp(lm) && feetGap(lm, s) > 1.6 },
   tree: { name: '나무 자세', kind: 'hold', n: 10, tip: '한 발을 들어 다른 다리에 대고 버텨요', cue: '한 발로 바닥을 단단히 딛고, 다른 발을 다리 안쪽에 대요. 한 곳을 바라보며, 숨을 고르게 쉬어요.', ok: (lm, a) => Math.abs(lm[27].y - lm[28].y) / torso(lm) > .3 },
@@ -563,7 +591,7 @@ function starsFor(game, n) {
   const c = { balloon: [5, 12, 20], balance: [3, 6, 10], poses: [1, 3, 5], step: [8, 18, 28], hop: [8, 16, 26], trace: [1, 3, 5], race: [5, 12, 20], hoop: [4, 10, 18] }[game];
   return n >= c[2] ? 3 : n >= c[1] ? 2 : 1;
 }
-if (typeof module !== 'undefined') module.exports = { zoomTarget, bodyBox, jAng, bestSide, sideBody, leanDeg, MOVES, ROUTINES, repStep, hopSide, coverView, mapPoint, fullBody, upperBody, oneLeg, POSES, starsFor, footState, makeChart, judge, SHAPES, SEGS, shapeJoints, matchShape, userDirs, pickShapes, steerAngle, steerValue, bodyVisible, shotStep, aimX, isBasket, palmsOf, fromHalf, vsResult, handInfo };
+if (typeof module !== 'undefined') module.exports = { upperCore, armsUp, reachUp, zoomTarget, bodyBox, jAng, bestSide, sideBody, leanDeg, MOVES, ROUTINES, repStep, hopSide, coverView, mapPoint, fullBody, upperBody, oneLeg, POSES, starsFor, footState, makeChart, judge, SHAPES, SEGS, shapeJoints, matchShape, userDirs, pickShapes, steerAngle, steerValue, bodyVisible, shotStep, aimX, isBasket, palmsOf, fromHalf, vsResult, handInfo };
 </script>
 
 <script>
@@ -680,7 +708,7 @@ function loadPose() {
         urls[name] = URL.createObjectURL(new Blob([bytes]));
       }
       const pose = new window.Pose({ locateFile: f => urls[f] || 'pose/' + f });
-      pose.setOptions({ modelComplexity: 0, smoothLandmarks: true, minDetectionConfidence: .5, minTrackingConfidence: .5 });
+      pose.setOptions({ modelComplexity: 0, smoothLandmarks: false, minDetectionConfidence: .5, minTrackingConfidence: .5 });
       pose.onResults(r => { poseResult = r.poseLandmarks || null; });
       loadStep = '인식 모델 시작';
       await pose.initialize();
@@ -733,7 +761,7 @@ function loadPose2() {
   pose2Promise = (async () => {
     await loadPose();
     const pose = new window.Pose({ locateFile: f => poseUrls[f] || 'pose/' + f });
-    pose.setOptions({ modelComplexity: 0, smoothLandmarks: true, minDetectionConfidence: .5, minTrackingConfidence: .5 });
+    pose.setOptions({ modelComplexity: 0, smoothLandmarks: false, minDetectionConfidence: .5, minTrackingConfidence: .5 });
     pose.onResults(r => { pose2Result = r.poseLandmarks || null; });
     await pose.initialize();
     return pose;
@@ -752,7 +780,7 @@ function cropHalf(v, i) {
 
 let G = null, current = null;
 const INTRO = { balloon: '손으로 풍선을 터트려요', balance: '한 발을 들고 알을 깨워요', poses: '동물을 따라 해 봐요', step: '화살표가 선에 닿을 때 콩콩 밟아요', hop: '가운데 선을 좌우로 폴짝 넘어요', move: '시범 그림을 보고 천천히 따라 해요', trace: '초록 틀과 똑같이 자세를 잡아요', race: '두 손을 뻗어 핸들을 잡아요', hoop: '좌우로 움직여 골대에 맞추고 두 손을 번쩍 올려요' };
-const NEED = { balloon: upperBody, balance: fullBody, poses: fullBody, step: fullBody, hop: fullBody, move: lm => G && G.routine === 'mat' ? sideBody(lm) : fullBody(lm), trace: fullBody, race: upperBody, hoop: bodyVisible };
+const NEED = { balloon: upperBody, balance: fullBody, poses: fullBody, step: fullBody, hop: fullBody, move: lm => G && G.routine === 'mat' ? sideBody(lm) : upperCore(lm), trace: fullBody, race: upperBody, hoop: bodyVisible };
 const CARDS = [
   { id: 'giraffe', e: '🦒', t: '기린처럼 두 손을 위로!' },
   { id: 'plane', e: '✈️', t: '비행기처럼 팔을 쭉!' },
@@ -801,7 +829,7 @@ async function start(game, opts = {}) {
       await Promise.race([once(), limit(30000)]);
       if (G !== g) return;
       g.phase = 'calib'; g.t0 = performance.now();
-      (async () => { while (G === g) { try { await once(); } catch (e) {} await new Promise(r => requestAnimationFrame(r)); } })();
+      MOTION.loop(() => G === g, once, MOTION.fps('hands'));
       return;
     }
     g.pose = await Promise.race([loadPose(), limit(60000)]);
@@ -818,26 +846,33 @@ async function start(game, opts = {}) {
       if (G !== g) return;
       const both = async () => {
         const v = $('vid');
-        await g.pose.send({ image: cropHalf(v, 0) }); g.raw[0] = poseResult; g.lms[0] = fromHalf(poseResult, .5);
-        await g.pose2.send({ image: cropHalf(v, 1) }); g.raw[1] = pose2Result; g.lms[1] = fromHalf(pose2Result, 0);
+        const t = performance.now();
+        await g.pose.send({ image: cropHalf(v, 0) }); g.tracks[0].push(poseResult, t);
+        await g.pose2.send({ image: cropHalf(v, 1) }); g.tracks[1].push(pose2Result, t);
       };
+      g.tracks = [MOTION.track(), MOTION.track()];
       await Promise.race([both(), limit(30000)]);
       if (G !== g) return;
       g.phase = 'calib'; g.t0 = performance.now();
-      (async () => { while (G === g) { try { await both(); } catch (e) {} await new Promise(r => requestAnimationFrame(r)); } })();
+      MOTION.loop(() => G === g, both, MOTION.fps('vs'));
     } else {
-      await Promise.race([g.pose.send({ image: $('vid') }), limit(30000)]);
+      g.track = MOTION.track();
+      const once = async () => { const t = performance.now(); await g.pose.send({ image: $('vid') }); g.track.push(poseResult, t); };
+      await Promise.race([once(), limit(30000)]);
       if (G !== g) return;
-      g.lm = poseResult; g.phase = 'calib'; g.t0 = performance.now();
-      (async () => { while (G === g) { try { await g.pose.send({ image: $('vid') }); g.lm = poseResult; } catch (e) {} await new Promise(r => requestAnimationFrame(r)); } })();
+      g.lm = g.track.sample(); g.phase = 'calib'; g.t0 = performance.now();
+      MOTION.loop(() => G === g, once, MOTION.fps());
     }
   } catch (e) {
     if (G !== g) return;
     toTouch('카메라 놀이 실패: ' + loadStep + ' 단계 (' + String(e && e.message || e).slice(0, 60) + ')');
   }
 }
+/* 놀이마다 화면에 꼭 보여야 하는 몸 범위 */
+const NEED_BODY = { balance: 'full', poses: 'full', step: 'full', hop: 'full', trace: 'full', race: 'upper', hoop: 'waist' };
+function needOf(g) { return g.game === 'move' ? (g.need || (g.routine === 'mat' ? 'side' : 'upper')) : NEED_BODY[g.game] || null; }
 function stop() {
-  const g = G; G = null;
+  const g = G; G = null; MOTION.hide();
   if (g && g.stream) g.stream.getTracks().forEach(t => t.stop());
   $('vid').srcObject = null; $('play').hidden = true;
   try { speechSynthesis.cancel(); } catch (e) {}
@@ -879,6 +914,9 @@ function frame(now) {
   const x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0);
   const dt = now - g.last; g.last = now;
   DPR = dpr;
+  /* 추론(15~20fps) 사이를 보간한 좌표를 60fps 렌더에 쓴다 */
+  if (g.track) g.lm = g.track.sample(now);
+  if (g.tracks) g.tracks.forEach((t, i) => { g.raw[i] = t.sample(now); g.lms[i] = fromHalf(g.raw[i], i ? 0 : .5); });
   const v = $('vid'), split = !!g.players;
   let view = null, hands = [], rings = [];
   if (split) vsHalves(g, x, now, dt, W, H);
@@ -943,6 +981,10 @@ function frame(now) {
     if (g.players.every(P => P.done)) finishVs(g.players[0].result, g.players[1].result, g.game);
   } else if (g.phase === 'play') playFrame(g, x, now, dt, W, H, hands, view);
 
+  /* 위치 안내 말풍선: 혼자 하는 카메라 놀이에서 몸이 너무 가깝거나 멀거나 벗어났을 때 */
+  if (g.cam && g.track && !split && (g.phase === 'calib' || g.phase === 'count' || g.phase === 'play')) MOTION.guide(g, g.lm, needOf(g), g.phase, t => say(t, true));
+  else MOTION.hide();
+  if (MOTION.tickRender(now)) { x.textAlign = 'left'; x.font = '13px system-ui'; x.fillStyle = 'rgba(0,0,0,.6)'; x.fillRect(6, H - 26, 250, 20); x.fillStyle = '#fff'; x.fillText('화면 ' + MOTION.stats.renderFps.toFixed(0) + 'fps · 인식 ' + MOTION.stats.inferFps.toFixed(0) + 'fps (' + MOTION.stats.inferMs.toFixed(0) + 'ms)', 12, H - 15); x.textAlign = 'center'; }
   drawRings(x, rings);
   g.sparks = g.sparks.filter(s => s.life-- > 0);
   x.fillStyle = '#ffcf3f'; g.sparks.forEach(s => { s.x += s.dx; s.y += s.dy; x.fillRect(s.x, s.y, 8, 8); });
@@ -957,7 +999,7 @@ function initPlay(g, now, shared) {
   if (g.game === 'race') { g.carX = .5; g.steer = 0; g.road = 0; g.items = []; g.spawn = now + 600; g.crash = 0; g.rnd = shared ? seeded(shared.seed) : null; }
   if (g.game === 'move') moveInit(g, now);
   if (g.game === 'hop') {
-    g.side = null; g.twoMs = 0; g.flash = null; g.center = .5; g.unit = .1;
+    g.side = null; g.twoMs = 0; g.spanMs = 0; g.flash = null; g.center = .5; g.unit = .1;
     if (g.cam && g.lm) g.unit = Math.abs(g.lm[11].x - g.lm[12].x) || .1;
   }
   if (g.game === 'step') {
@@ -1125,15 +1167,16 @@ function hopFrame(g, x, now, dt, W, H, view) {
   let side = null, body = true;
   if (g.cam) {
     body = !!g.lm && fullBody(g.lm);
-    if (body) { side = hopSide(g.lm, g.center, g.unit, g.level); if (g.level === 'hard' && !oneLeg(g.lm)) g.twoMs += dt; }
+    if (body) { side = hopSide(g.lm, g.center, g.unit, g.level); g.spanMs += dt; if (g.level === 'hard' && !oneLeg(g.lm)) g.twoMs += dt; }
   } else if (g.down) side = g.down.x < lx ? 'L' : 'R';
   g.down = null;
   if (side && side !== g.side) {
     if (g.side) {
-      if (g.level === 'hard' && g.cam && g.twoMs > 350) { g.flash = { t: now, text: '한 발로 뛰어요!', bad: true }; beep(330, 100); }
+      /* 고급: 지난번 넘은 뒤로 두 발로 있던 시간이 절반을 넘으면 한 발 뛰기가 아니다(추론 속도와 상관없이 비율로 본다) */
+      if (g.level === 'hard' && g.cam && g.spanMs > 150 && g.twoMs > g.spanMs * .5) { g.flash = { t: now, text: '한 발로 뛰어요!', bad: true }; beep(330, 100); }
       else { g.score++; g.flash = { t: now, text: '+1' }; FB.hit(); burst(side === 'L' ? lx / 2 : (lx + W) / 2, H * .8); }
     }
-    g.side = side; g.twoMs = 0;
+    g.side = side; g.twoMs = 0; g.spanMs = 0;
   }
   /* 양쪽 칸: 지금 서 있는 쪽은 노랗게, 다음에 갈 쪽에는 화살표 */
   const top = H * .2, floor = H * .72;
@@ -1220,7 +1263,8 @@ function moveInit(g, now) {
 function moveFrame(g, x, now, dt, W, H) {
   const id = g.list[g.mi], M = MOVES[id], el = now - g.stageT, v = $('vid');
   const asp = g.cam && v.videoWidth ? v.videoWidth / v.videoHeight : 1, wide = W > H;
-  const seen = !g.cam || (M.side ? sideBody(g.lm) : fullBody(g.lm));
+  const seen = !g.cam || (M.side ? sideBody(g.lm) : M.body === 'upper' ? upperCore(g.lm) : fullBody(g.lm));
+  g.need = M.side ? 'side' : M.body === 'upper' ? 'upper' : 'full';
   const goal = M.n + (M.kind === 'rep' ? '회' : '초');
   hud('🌞 ' + (g.mi + 1) + ' / ' + g.list.length);
   /* 이름표 */
