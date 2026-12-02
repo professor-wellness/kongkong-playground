@@ -1,0 +1,20 @@
+{
+  "name": "콩콩 놀이터",
+  "short_name": "콩콩놀이터",
+  "description": "카메라 앞에서 몸으로 노는 유아 신체놀이, 가족 그림 동화, 아침 몸풀기",
+  "lang": "ko",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#bdeafe",
+  "theme_color": "#ffcf3f",
+  "categories": ["kids", "education", "health", "fitness"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

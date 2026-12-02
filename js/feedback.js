@@ -149,7 +149,52 @@
     if (b && !b.disabled && b.id !== 'muteBtn') SND.tap();
   }, { capture: true, passive: true });
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountMute); else mountMute();
+  const init = () => { mountMute(); voiceUI(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+  /* ---- 응원 목소리(브라우저 내장 한국어 TTS) ----
+     글을 아직 못 읽는 아이를 위해 짧은 응원을 들려준다. 음소거면 말하지 않고, 다른 안내 음성이 나오는 중이면 끼어들지 않는다 */
+  let voiceOn = store.get('kk-cheer') !== 'off', lastCheer = 0, koVoice;
+  const CHEER = {
+    hit: ['잘했어요!', '좋아요!', '최고!'], combo: ['우와, 콤보!', '계속 가요!', '대단해요!'], star: ['해냈어요!', '멋져요!', '짝짝짝!'],
+    miss: { default: ['괜찮아요, 한 번 더!', '다시 해 봐요!'], hop: ['한 번 더 점프!'], balloon: ['풍선을 콕!', '손을 쫙 펴요!'], step: ['화살표를 콩!'], race: ['별을 잡아요!'], hoop: ['한 번 더 던져요!'], trace: ['자세를 맞춰요!'], balance: ['한 발로 버텨요!'] }
+  };
+  const pickOne = a => a[Math.floor(Math.random() * a.length)];
+  function gameNow() { try { return typeof G !== 'undefined' && G ? G.game : ''; } catch (e) { return ''; } }
+  function talk(text, force) {
+    if (!voiceOn || muted || !window.speechSynthesis || !text) return false;
+    if (!force && speechSynthesis.speaking) return false;
+    try {
+      if (force) speechSynthesis.cancel();
+      if (koVoice === undefined) { const vs = speechSynthesis.getVoices().filter(v => /^ko/i.test(v.lang)); koVoice = vs[0] || null; }
+      const u = new SpeechSynthesisUtterance(text); u.lang = 'ko-KR'; if (koVoice) u.voice = koVoice; u.rate = 1.12; u.pitch = 1.35;
+      speechSynthesis.speak(u); return true;
+    } catch (e) { return false; }
+  }
+  function cheer(kind, n = 0) {
+    const game = gameNow(), now = performance.now();
+    if (game === 'move') return; /* 아침 체조는 숫자를 세는 목소리가 따로 있다 */
+    if (now - lastCheer < 2600) return;
+    let text = '';
+    if (kind === 'hit') { if (n === 3 || n === 6 || n % 10 === 0) text = pickOne(CHEER.combo); else if (n === 1 && Math.random() < .35) text = pickOne(CHEER.hit); }
+    else if (kind === 'star') text = pickOne(CHEER.star);
+    else if (kind === 'miss') text = pickOne(CHEER.miss[game] || CHEER.miss.default);
+    if (text && talk(text)) lastCheer = now;
+  }
+  function voiceUI() { document.querySelectorAll('[data-cheer-toggle]').forEach(b => { b.setAttribute('aria-pressed', String(voiceOn)); b.textContent = voiceOn ? '🗣️ 응원 목소리 켜짐' : '🤫 응원 목소리 꺼짐'; }); }
+  function setVoice(on) { voiceOn = !!on; store.set('kk-cheer', voiceOn ? 'on' : 'off'); voiceUI(); if (voiceOn) talk('응원할게요!', true); }
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-cheer-toggle]'); if (b) setVoice(!voiceOn); });
+  /* 글을 못 읽는 아이를 위해: 큰 카드를 누르면 이름을 읽어 준다 */
+  function labelOf(el) {
+    if (el.dataset.say) return el.dataset.say;
+    const b = el.querySelector('b'); if (b) return b.textContent;
+    let t = ''; el.childNodes.forEach(n => { if (n.nodeType === 3) t += n.textContent; });
+    return t.replace(/[\p{Extended_Pictographic}\uFE0F]/gu, '').trim();
+  }
+  document.addEventListener('pointerdown', e => {
+    const el = e.target.closest && e.target.closest('.hub-card, .game, .routine, .book');
+    if (el && !el.disabled) talk(labelOf(el), true);
+  }, { capture: true, passive: true });
 
   /* 마스코트 같은 다른 화면 요소가 반응할 수 있게 이벤트로 알린다 */
   const emit = kind => { try { window.dispatchEvent(new CustomEvent('kk:fb', { detail: { kind } })); } catch (e) {} };
@@ -171,16 +216,17 @@
       combo.n = now - combo.t < COMBO_GAP ? combo.n + 1 : 1; combo.t = now;
       if (combo.n >= 3) { comboSound(combo.n - 2); if (combo.n % 5 === 0 || combo.n === 3) showCombo(combo.n); }
       else SND.success();
-      emit('hit');
+      emit('hit'); cheer('hit', combo.n);
       return combo.n;
     },
     resetCombo() { combo.n = 0; combo.t = 0; },
     /* 목표 하나 달성(자세 성공, 체조 동작 하나 완료 등): 별 소리 + 작은 폭죽. x, y는 화면 비율(0~1) */
-    star(x = .5, y = .45) { SND.success(988); party('small', x, y); emit('star'); },
+    star(x = .5, y = .45) { SND.success(988); party('small', x, y); emit('star'); cheer('star'); },
     /* 게임·체조 끝 */
     clear() { SND.clear(); party('big'); emit('clear'); },
     /* 실수(틀린 손, 놓친 공 등): 부드러운 소리 + 마스코트 격려 */
-    miss() { combo.n = 0; missSnd(); emit('miss'); },
+    miss() { combo.n = 0; missSnd(); emit('miss'); cheer('miss'); },
+    setVoice, get voice() { return voiceOn; }, talk,
     party,
     lowEnd
   };
