@@ -151,6 +151,11 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountMute); else mountMute();
 
+  /* 마스코트 같은 다른 화면 요소가 반응할 수 있게 이벤트로 알린다 */
+  const emit = kind => { try { window.dispatchEvent(new CustomEvent('kk:fb', { detail: { kind } })); } catch (e) {} };
+  /* 실수: 짧게 내려가는 부드러운 소리(혼내는 느낌이 나지 않게 작고 둥글게) */
+  const missSnd = () => play([.5, 0, 330, .01, .04, .14, 0, 1.4, -10, 0, 0, 0, 0, 0, 0, 0, 0, .7, .03]);
+
   window.FB = {
     ctx: getCtx,
     get muted() { return muted; },
@@ -161,18 +166,21 @@
     hit() {
       /* 둘이 겨루기(화면 반반)에서는 두 사람 점수가 섞이므로 콤보를 세지 않는다 */
       let split = false; try { split = typeof SUB !== 'undefined' && !!SUB; } catch (e) {}
-      if (split) { SND.success(); return 0; }
+      if (split) { SND.success(); emit('hit'); return 0; }
       const now = performance.now();
       combo.n = now - combo.t < COMBO_GAP ? combo.n + 1 : 1; combo.t = now;
       if (combo.n >= 3) { comboSound(combo.n - 2); if (combo.n % 5 === 0 || combo.n === 3) showCombo(combo.n); }
       else SND.success();
+      emit('hit');
       return combo.n;
     },
     resetCombo() { combo.n = 0; combo.t = 0; },
     /* 목표 하나 달성(자세 성공, 체조 동작 하나 완료 등): 별 소리 + 작은 폭죽. x, y는 화면 비율(0~1) */
-    star(x = .5, y = .45) { SND.success(988); party('small', x, y); },
+    star(x = .5, y = .45) { SND.success(988); party('small', x, y); emit('star'); },
     /* 게임·체조 끝 */
-    clear() { SND.clear(); party('big'); },
+    clear() { SND.clear(); party('big'); emit('clear'); },
+    /* 실수(틀린 손, 놓친 공 등): 부드러운 소리 + 마스코트 격려 */
+    miss() { combo.n = 0; missSnd(); emit('miss'); },
     party,
     lowEnd
   };
