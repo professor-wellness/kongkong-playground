@@ -2125,7 +2125,14 @@ const ART = (() => {
   const tunnel = () => `<rect x="-200" y="-150" width="800" height="500" fill="#7a4e2a"/><rect x="-200" y="-150" width="800" height="110" fill="#9fd36b"/><path d="M-200,262 Q60,226 200,248 T600,236 L600,290 Q340,300 200,284 T-200,300 Z" fill="#b98858"/><g fill="#6b4224">${[[40, 120], [300, 150], [420, 100], [160, 320], [460, 320]].map(([a, b]) => `<ellipse cx="${a}" cy="${b}" rx="12" ry="7"/>`).join('')}</g>`;
   const smallRainbow = (x, y, s = .45) => `<g transform="translate(${x},${y}) scale(${s})">${rainbow()}</g>`;
   const rings = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="14" ry="4" fill="none" stroke="#e7f6ff" stroke-width="2.5"/><ellipse cx="${x}" cy="${y}" rx="26" ry="7" fill="none" stroke="#e7f6ff" stroke-width="2" opacity=".6"/>`;
-  return { faces, squirrel, bunny, bear, tree, oak, acorn, pile, leaves, snowfall, autumn, winter, sky, wrap, lion, lioness, duck, raccoon, turtle, meadow, bush, rainy, cloud, rain, river, log, rock, den, rainbow, night, stars, fireflies, thought, cottage, fence, flower, pot, broken, butterflies, room , mouse, fox, crane, kid, zzz, hill, bigTree, flag, dust, sunset, net, netTorn, table, plate, jar, steam, pond, foxDen, indoor, crowd , snail, sparrow, kitten, chick, giraffe, sunflower, bed, can, leafUmbrella, fog, darkWood, fruitTree, bunting, balloons, cake, pebbles , paws, hollow, snowHole, pinecone, snowDen, grandma , frog, pouch, stones, boards, sparkles, dewCap, grass, drops, crown, bug, trail, hat, mole, otter, brook, mound, channel, pool, splash, tunnel, smallRainbow, rings };
+  /* 뒤뚱이의 하늘 그네: 그네, 모래밭, 해 */
+  const swing = (x, ang = 0, rider = null) => { const top = 112, len = 120;
+    return `<g><path d="M${x - 70},252 L${x - 52},${top} M${x + 70},252 L${x + 52},${top}" stroke="#8a5a33" stroke-width="10" stroke-linecap="round"/><rect x="${x - 62}" y="${top - 8}" width="124" height="14" rx="7" fill="#a8703f"/>
+    <g transform="rotate(${ang} ${x} ${top})"><path d="M${x - 22},${top} V${top + len} M${x + 22},${top} V${top + len}" stroke="#6e4521" stroke-width="3"/><rect x="${x - 30}" y="${top + len - 4}" width="60" height="10" rx="4" fill="#7cc7ff" stroke="#23395b" stroke-width="2.5"/>
+    ${rider ? `<g transform="translate(${x},${top + len - 2})">${rider}</g>` : ''}</g></g>`; };
+  const sandbox = x => `<path d="M${x - 70},258 Q${x + 40},230 ${x + 170},252 L${x + 170},270 L${x - 70},270 Z" fill="#f2d49b"/><path d="M${x + 110},236 l14,-22 l12,20 z" fill="#ff9a3c"/><rect x="${x + 40}" y="244" width="22" height="10" rx="3" fill="#ff6b8a"/>`;
+  const sun = (x, y) => `<g><circle cx="${x}" cy="${y}" r="26" fill="#ffd34d"/><g stroke="#ffd34d" stroke-width="5" stroke-linecap="round">${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<path d="M${x + Math.cos(a * Math.PI / 180) * 34},${y + Math.sin(a * Math.PI / 180) * 34} L${x + Math.cos(a * Math.PI / 180) * 44},${y + Math.sin(a * Math.PI / 180) * 44}"/>`).join('')}</g></g>`;
+  return { faces, squirrel, bunny, bear, tree, oak, acorn, pile, leaves, snowfall, autumn, winter, sky, wrap, lion, lioness, duck, raccoon, turtle, meadow, bush, rainy, cloud, rain, river, log, rock, den, rainbow, night, stars, fireflies, thought, cottage, fence, flower, pot, broken, butterflies, room , mouse, fox, crane, kid, zzz, hill, bigTree, flag, dust, sunset, net, netTorn, table, plate, jar, steam, pond, foxDen, indoor, crowd , snail, sparrow, kitten, chick, giraffe, sunflower, bed, can, leafUmbrella, fog, darkWood, fruitTree, bunting, balloons, cake, pebbles , paws, hollow, snowHole, pinecone, snowDen, grandma , frog, pouch, stones, boards, sparkles, dewCap, grass, drops, crown, bug, trail, hat, mole, otter, brook, mound, channel, pool, splash, tunnel, smallRainbow, rings , swing, sandbox, sun };
 })();
 
 const TALES = [
@@ -2464,6 +2471,54 @@ const TALES = [
         art: A => A.wrap(A.sunset() + A.brook() + A.channel(true) + A.pool(178, 276) + A.mole(180, 258, 1, { mood: 'joy' }) + A.otter(245, 258, 1, { flip: true, mood: 'joy' }), "바뀐 후렴") },
       { end: true, text: ['<h2>끝</h2>', '<p><b>함께 이야기해요</b></p>', "<ol><li>혼자 놀 때 [K와] [B는] 어떤 마음이었을까요?</li><li>[K는] 왜 먼저 \"오늘은 네 거 하자!\"라고 했을까요?</li><li>친구와 하고 싶은 게 다를 때, 어떻게 같이 놀 수 있을까요?</li></ol>"], art: A => A.wrap(A.meadow() + A.brook() + A.channel(true) + A.pool(178, 276) + A.smallRainbow(150, 112) + A.mole(170, 262, 1.1, { mood: 'joy' }) + A.otter(260, 262, 1.05, { flip: true, mood: 'joy' }), '함께 웃는 친구들') }
     ]
+  },
+  {
+    id: 'swing', title: '뒤뚱이의 하늘 그네', theme: '차례 지키기', minutes: '6분',
+    cast: [{ k: "O", base: "뒤뚱", kind: "아기 오리", icon: "🐥", who: "아이를 추천해요" }, { k: "J", base: "찍찍", kind: "생쥐", icon: "🐭", who: "가족 누구나" }, { k: "K", base: "느릿", kind: "아기 거북", icon: "🐢", who: "아빠나 할아버지를 추천해요" }],
+    cover: A => A.wrap(A.meadow() + A.swing(220, -18, A.duck(0, 0, .85, { mood: 'joy' })) + A.mouse(90, 252, 1, { mood: 'joy' }) + A.kid(370, 254, 0.7, { mood: 'joy', flip: true }), "뒤뚱이의 하늘 그네"),
+    pages: [
+      { text: ["<h2>[O의] 하늘 그네</h2>", "<p class=\"by\">하나부터 열까지, 다음은 네 차례!</p>"], art: A => A.wrap(A.meadow() + A.swing(220, -18, A.duck(0, 0, .85, { mood: 'joy' })) + A.mouse(90, 252, 1, { mood: 'joy' }) + A.kid(370, 254, 0.7, { mood: 'joy', flip: true }), "뒤뚱이의 하늘 그네") },
+      { tone: ["bright"], sfx: ["creak"],
+        text: ["숲속 놀이터에 새 그네가 생겼어요.", "삐걱삐걱, 하늘색 그네가 바람에 흔들렸어요.", "친구들은 신이 나서 줄을 섰지요."],
+        art: A => A.wrap(A.meadow() + A.swing(250, 0) + A.duck(120, 252, 0.95, { mood: 'joy' }) + A.mouse(60, 252, 0.95, { mood: 'joy' }) + A.kid(10, 254, 0.7, { mood: 'happy' }), "새 그네") },
+      { tone: ["calm"],
+        text: ["맨 앞은 [O*였]어요.", "<q data-s=\"K\">그네는 누가 밀어 줘야 하늘까지 가.</q>", "[K*가] 느릿느릿 말했어요."],
+        art: A => A.wrap(A.meadow() + A.swing(330, 0) + A.duck(220, 252, 1, { mood: 'happy' }) + A.mouse(130, 252, 1, { mood: 'happy' }) + A.kid(50, 254, 0.75, { mood: 'happy' }), "하늘까지 (단서)") },
+      { tone: ["playful"], sfx: ["whee"], act: "다 같이 말해요: \"나 먼저! 조금만 더!\"",
+        text: ["[O는] 그네에 폴짝 올라탔어요. 휘익!", "<q data-s=\"O\">나 먼저! 조금만 더!</q>"],
+        art: A => A.wrap(A.meadow() + A.swing(220, -26, A.duck(0, 0, .85, { mood: 'joy' })), "나 먼저") },
+      { tone: ["playful"],
+        text: ["<q data-s=\"J\">[O야], 이제 내 차례야?</q>", "<q data-s=\"O\">나 먼저! 조금만 더!</q>", "[J는] 발을 동동 굴렀어요."],
+        art: A => A.wrap(A.meadow() + A.swing(220, 22, A.duck(0, 0, .85, { mood: 'joy' })) + A.mouse(380, 252, 1.05, { mood: 'pout', flip: true }), "찍찍이의 차례?") },
+      { tone: ["calm", "slow"], act: "뒤뚱이는 이번엔 뭐라고 했을까요?",
+        text: ["[K는] 꾹 참고 기다렸어요.", "해님이 하늘 가운데로 올라갔어요.", "<q data-s=\"O\">나 먼저! 조금만 더!</q>"],
+        art: A => A.wrap(A.meadow() + A.sun(380, 70) + A.swing(200, -20, A.duck(0, 0, .85, { mood: 'joy' })) + A.kid(380, 254, 0.8, { mood: 'sad', flip: true }), "느릿이의 기다림") },
+      { tone: ["sad", "slow"], sfx: ["step"],
+        text: ["<q data-s=\"J\">우리 딴 데서 놀자.</q>", "둘은 터벅터벅 모래밭으로 가 버렸어요.", "놀이터에 [O] 혼자 남았어요."],
+        art: A => A.wrap(A.meadow() + A.sandbox(-30) + A.swing(320, 6, A.duck(0, 0, .85, { mood: 'shy' })) + A.mouse(-10, 246, 0.85, { mood: 'sad' }) + A.kid(60, 248, 0.65, { mood: 'sad' }), "떠난 친구들") },
+      { tone: ["sad"], sfx: ["creak"], act: "뒤뚱이처럼 발을 굴러 볼까요? 하나, 둘, 셋!",
+        text: ["발을 한 번 굴렀어요. 조금 올라갔어요.", "두 번 굴렀어요. 또 조금.", "세 번 굴렀어요. 끼익… 그네가 멈춰 버렸어요."],
+        art: A => A.wrap(A.meadow() + A.swing(220, 4, A.duck(0, 0, .85, { mood: 'sad' })), "혼자 그네 (세 번 실패)") },
+      { tone: ["sad", "slow"],
+        text: ["[O는] 그네에 앉아 모래밭을 바라보았어요.", "[K의] 말이 생각났어요.", "<q data-s=\"O\">기다리는 건… 이렇게 심심한 거구나.</q>"],
+        art: A => A.wrap(A.meadow() + A.sandbox(-30) + A.swing(320, 0, A.duck(0, 0, .85, { mood: 'sad' })) + A.mouse(-10, 246, 0.85, { mood: 'happy' }) + A.kid(60, 248, 0.65, { mood: 'happy' }), "알게 된 마음") },
+      { tone: ["warm"], sfx: ["step"],
+        text: ["[O는] 뒤뚱뒤뚱 모래밭으로 갔어요.", "<q data-s=\"O\">아까는 미안해. 이번엔 너희 차례야!</q>", "<q data-s=\"J\">그런데… 누가 먼저 타지?</q>"],
+        art: A => A.wrap(A.meadow() + A.sandbox(-30) + A.swing(380, 0) + A.mouse(-10, 246, 0.85, { mood: 'happy' }) + A.kid(60, 248, 0.65, { mood: 'happy' }) + A.duck(200, 252, 1, { mood: 'shy', flip: true }), "먼저 다가가기 (선택)") },
+      { tone: ["joyful"], sfx: ["clap"],
+        text: ["<q data-s=\"O\">좋은 생각! 열까지 세면 바꾸자.</q>", "<q data-s=\"O\">타는 친구는 하늘로, 기다리는 친구는 밀어 주기!</q>", "[J와] [K가] 손뼉을 짝짝 쳤어요."],
+        art: A => A.wrap(A.meadow() + A.swing(300, 0) + A.duck(110, 252, 1, { mood: 'joy' }) + A.mouse(200, 252, 1, { mood: 'joy' }) + A.kid(400, 254, 0.75, { mood: 'joy', flip: true }) + A.sparkles(160, 170), "열까지 세기 (해결)") },
+      { tone: ["joyful"], sfx: ["pull"], act: "다 같이 열까지 세어요!",
+        text: ["[J가] 그네에 앉았어요. [O와] [K가] 영차, 밀었어요.", "모두 함께 셌어요. 하나, 둘, 셋… 열!"],
+        art: A => A.wrap(A.meadow() + A.swing(220, -22, A.mouse(0, 0, .9, { mood: 'joy' })) + A.duck(130, 252, 0.95, { mood: 'joy' }) + A.kid(340, 254, 0.72, { mood: 'joy', flip: true }), "다 같이 세기") },
+      { tone: ["joyful"], sfx: ["whee"],
+        text: ["마지막은 [O] 차례. 친구들이 힘껏 밀어 주었어요.", "휘이익! 그네가 구름까지 닿을 것 같았어요.", "<q data-s=\"O\">와, 정말 하늘까지 간다!</q>"],
+        art: A => A.wrap(A.meadow() + A.swing(200, -48, A.duck(0, 0, .85, { mood: 'joy' })) + A.mouse(300, 252, 1, { mood: 'joy', flip: true }) + A.kid(380, 254, 0.7, { mood: 'joy', flip: true }) + `<g opacity=".9"><ellipse cx="60" cy="115" rx="40" ry="14" fill="#fff"/><ellipse cx="86" cy="108" rx="26" ry="12" fill="#fff"/></g>`, "하늘까지 (단서 회수)") },
+      { tone: ["warm"], act: "이번엔 뭐라고 했을까요? \"하나부터 열까지, 다음은 네 차례!\"",
+        text: ["해 질 녘까지 셋은 번갈아 그네를 탔어요.", "<q data-s=\"O\">하나부터 열까지, 다음은 네 차례!</q>", "밀어 주는 것도, 기다리는 것도 이제 신났어요."],
+        art: A => A.wrap(A.sunset() + A.swing(250, 18, A.kid(0, 0, .55, { mood: 'joy' })) + A.duck(100, 252, 0.95, { mood: 'joy' }) + A.mouse(170, 252, 0.95, { mood: 'joy' }), "바뀐 후렴") },
+      { end: true, text: ['<h2>끝</h2>', '<p><b>함께 이야기해요</b></p>', "<ol><li>줄을 서서 기다릴 때 [J와] [K는] 어떤 마음이었을까요?</li><li>[O는] 왜 혼자 탈 때 그네가 높이 올라가지 않았을까요?</li><li>놀이터에서 차례를 기다릴 때, 기다리는 동안 무엇을 할 수 있을까요?</li></ol>"], art: A => A.wrap(A.meadow() + A.bunting() + A.swing(230, 0) + A.duck(110, 252, 1, { mood: 'joy' }) + A.mouse(330, 252, 1, { mood: 'joy', flip: true }) + A.kid(410, 254, 0.72, { mood: 'joy', flip: true }), '함께 웃는 친구들') }
+    ]
   }
 ];
 /* 이름 바꾸기: [D는] 처럼 쓰면 받침에 맞춰 조사를 고른다. 별(*)은 이름을 바꾸지 않았을 때 '다람쥐 다람이'처럼 동물 이름을 붙인다 */
@@ -2577,6 +2632,7 @@ Object.assign(SFX, {
   slip: t => { sfxTone(t, 900, 200, .45, 'triangle', .1); return .5; },
   drop: t => { sfxTone(t, 600, 300, .08, 'triangle', .14); return .2; },
   pop: t => { sfxTone(t, 700, 300, .07, 'sine', .25); sfxTone(t + .2, 750, 320, .07, 'sine', .22); return .4; },
+  creak: t => { sfxTone(t, 520, 380, .22, 'sawtooth', .04); sfxTone(t + .3, 480, 360, .25, 'sawtooth', .04); return .6; },
   whee: t => { sfxTone(t, 500, 1300, .5, 'sine', .12); return .6; },
   blow: t => { sfxNoise(t, .7, 'bandpass', 700, .18, .6); return .8; },
   clap: t => { for (let i = 0; i < 8; i++) sfxNoise(t + i * .14 + Math.random() * .04, .05, 'bandpass', 1500, .25, 1.5); return 1.2; }

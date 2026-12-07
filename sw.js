@@ -4,7 +4,7 @@
    - 인식 모델(pose/, hands/)은 처음 쓸 때 저장해 두고 다음부터는 저장본을 쓴다(수 MB라 미리 받지 않음)
    - 모든 경로는 이 파일 위치 기준 상대 경로라 GitHub Pages 하위 경로(/kongkong-playground/)에서도 그대로 동작한다
    - 카메라 영상은 네트워크를 거치지 않으므로 여기서 다루지 않는다 */
-const VERSION = 'kk-2026-12-02-1';
+const VERSION = 'kk-2026-12-07-1';
 const SHELL = `${VERSION}-shell`, MODELS = 'kk-models-v1', FONTS = 'kk-fonts-v1';
 const PRECACHE = ['./', 'index.html', 'manifest.json', 'js/feedback.js', 'js/motion.js', 'js/poseActions.js', 'js/mascot.js',
   'vendor/zzfx.micro.js', 'vendor/confetti.browser.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];

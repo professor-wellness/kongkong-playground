@@ -1,0 +1,627 @@
+{
+ "schemaVersion": "1.0",
+ "id": "swing",
+ "title": "[O의] 하늘 그네",
+ "subtitle": "하나부터 열까지, 다음은 네 차례!",
+ "level": 2,
+ "ageRange": "4-7",
+ "readMinutes": 6,
+ "plan": {
+  "hiddenMoral": "차례: 기다리는 친구의 마음을 알면, 차례를 지키며 함께 더 즐겁게 놀 수 있다",
+  "logline": "새 그네를 혼자 차지한 아기 오리가 혼자서는 그네가 높이 오르지 않는 걸 겪고, 열까지 세고 바꾸는 규칙을 만든다.",
+  "hero": {
+   "key": "O",
+   "want": "새 그네를 오래오래 타고 싶다",
+   "flaw": "'나 먼저! 조금만 더!' 하며 차례를 넘기지 않는다",
+   "change": "차례 규칙을 스스로 만들고, 기다리는 동안 친구를 밀어 준다"
+  },
+  "refrain": {
+   "before": "나 먼저! 조금만 더!",
+   "after": "하나부터 열까지, 다음은 네 차례!",
+   "pages": [
+    3,
+    4,
+    5,
+    13
+   ]
+  },
+  "ruleOfThree": "혼자 발 구르기 세 번(7쪽)",
+  "setupPayoff": [
+   {
+    "setup": 2,
+    "payoff": 12,
+    "what": "누가 밀어 줘야 하늘까지"
+   },
+   {
+    "setup": 7,
+    "payoff": 11,
+    "what": "혼자서는 안 올라가는 그네"
+   }
+  ],
+  "heroSolves": "먼저 모래밭으로 가 사과하고(9쪽), 열까지 세고 바꾸며 서로 밀어 주는 규칙을 생각해 낸다(10쪽)"
+ },
+ "cast": [
+  {
+   "key": "O",
+   "base": "뒤뚱",
+   "species": "아기 오리",
+   "faceSlot": true,
+   "who": "아이를 추천해요",
+   "look": "DWITTUNG: a fluffy yellow duckling, orange beak and feet, small tuft on head",
+   "voice": {
+    "tone": "bright",
+    "note": "신나고 빠르게"
+   },
+   "catchphrase": "나 먼저! 조금만 더!"
+  },
+  {
+   "key": "J",
+   "base": "찍찍",
+   "species": "생쥐",
+   "faceSlot": true,
+   "who": "가족 누구나",
+   "look": "JJIKJJIK: a tiny grey mouse, pink round ears, long thin pink tail",
+   "voice": {
+    "tone": "bright",
+    "note": "빠르고 작은 목소리"
+   }
+  },
+  {
+   "key": "K",
+   "base": "느릿",
+   "species": "아기 거북",
+   "faceSlot": true,
+   "who": "아빠나 할아버지를 추천해요",
+   "look": "NEURIT: a small young green turtle, brown patterned shell",
+   "voice": {
+    "tone": "calm",
+    "note": "느릿느릿 낮게"
+   },
+   "talent": "힘센 앞발로 밀기"
+  }
+ ],
+ "styleBible": {
+  "promptPrefix": "Children's picture book illustration, soft gouache texture, rounded friendly shapes, warm gentle palette, 16:9 landscape, characters in the lower half, top third kept plain for overlaid text",
+  "negative": "text, letters, watermark, scary faces"
+ },
+ "structure": [
+  {
+   "act": "기",
+   "pages": [
+    1,
+    2,
+    3
+   ],
+   "purpose": "새 그네, 단서, 후렴"
+  },
+  {
+   "act": "승",
+   "pages": [
+    4,
+    5,
+    6
+   ],
+   "purpose": "차례를 안 넘김, 친구들이 떠남"
+  },
+  {
+   "act": "전",
+   "pages": [
+    7,
+    8,
+    9
+   ],
+   "purpose": "혼자 세 번 실패, 기다림의 마음, 먼저 다가감"
+  },
+  {
+   "act": "결",
+   "pages": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "purpose": "열까지 세기 규칙, 서로 밀어 주기, 하늘까지, 바뀐 후렴"
+  }
+ ],
+ "pages": [
+  {
+   "n": 0,
+   "kind": "cover"
+  },
+  {
+   "n": 1,
+   "act": "기",
+   "beat": "새 그네",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "숲속 놀이터에 새 그네가 생겼어요."
+    },
+    {
+     "type": "narration",
+     "text": "삐걱삐걱, 하늘색 그네가 바람에 흔들렸어요."
+    },
+    {
+     "type": "narration",
+     "text": "친구들은 신이 나서 줄을 섰지요."
+    }
+   ],
+   "narration": {
+    "tone": "bright",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "creak",
+     "word": "삐걱삐걱",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "a new sky-blue swing in a forest playground, three little animals lining up",
+    "cast": []
+   }
+  },
+  {
+   "n": 2,
+   "act": "기",
+   "beat": "하늘까지 (단서)",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "맨 앞은 [O*였]어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "K",
+     "text": "그네는 누가 밀어 줘야 하늘까지 가."
+    },
+    {
+     "type": "narration",
+     "text": "[K*가] 느릿느릿 말했어요."
+    }
+   ],
+   "narration": {
+    "tone": "calm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "Dwittung at the front of the line, a slow little turtle talking behind her",
+    "cast": []
+   }
+  },
+  {
+   "n": 3,
+   "act": "기",
+   "beat": "나 먼저",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[O는] 그네에 폴짝 올라탔어요. 휘익!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "나 먼저! 조금만 더!"
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "whee",
+     "word": "휘익",
+     "line": 0
+    }
+   ],
+   "interaction": {
+    "type": "say-along",
+    "prompt": "다 같이 말해요: \"나 먼저! 조금만 더!\""
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "Dwittung swinging happily",
+    "cast": []
+   }
+  },
+  {
+   "n": 4,
+   "act": "승",
+   "beat": "찍찍이의 차례?",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "J",
+     "text": "[O야], 이제 내 차례야?"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "나 먼저! 조금만 더!"
+    },
+    {
+     "type": "narration",
+     "text": "[J는] 발을 동동 굴렀어요."
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "the mouse tapping its feet while waiting",
+    "cast": []
+   }
+  },
+  {
+   "n": 5,
+   "act": "승",
+   "beat": "느릿이의 기다림",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[K는] 꾹 참고 기다렸어요."
+    },
+    {
+     "type": "narration",
+     "text": "해님이 하늘 가운데로 올라갔어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "나 먼저! 조금만 더!"
+    }
+   ],
+   "narration": {
+    "tone": "calm",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "guess",
+    "prompt": "뒤뚱이는 이번엔 뭐라고 했을까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "the turtle waiting patiently, the sun high in the sky",
+    "cast": []
+   }
+  },
+  {
+   "n": 6,
+   "act": "승",
+   "beat": "떠난 친구들",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "J",
+     "text": "우리 딴 데서 놀자."
+    },
+    {
+     "type": "narration",
+     "text": "둘은 터벅터벅 모래밭으로 가 버렸어요."
+    },
+    {
+     "type": "narration",
+     "text": "놀이터에 [O] 혼자 남았어요."
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [
+    {
+     "cue": "step",
+     "word": "터벅터벅",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": "놀이터에 [O] 혼자 남았어요.",
+   "art": {
+    "scene": "mouse and turtle walking away to the sandbox, the duck alone on the swing",
+    "cast": []
+   }
+  },
+  {
+   "n": 7,
+   "act": "전",
+   "beat": "혼자 그네 (세 번 실패)",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "발을 한 번 굴렀어요. 조금 올라갔어요."
+    },
+    {
+     "type": "narration",
+     "text": "두 번 굴렀어요. 또 조금."
+    },
+    {
+     "type": "narration",
+     "text": "세 번 굴렀어요. 끼익… 그네가 멈춰 버렸어요."
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "creak",
+     "word": "끼익",
+     "line": 2
+    }
+   ],
+   "interaction": {
+    "type": "count",
+    "prompt": "뒤뚱이처럼 발을 굴러 볼까요? 하나, 둘, 셋!"
+   },
+   "turnHook": "세 번 굴렀어요. 끼익… 그네가 멈춰 버렸어요.",
+   "art": {
+    "scene": "the duck alone, the swing barely moving",
+    "cast": []
+   }
+  },
+  {
+   "n": 8,
+   "act": "전",
+   "beat": "알게 된 마음",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[O는] 그네에 앉아 모래밭을 바라보았어요."
+    },
+    {
+     "type": "narration",
+     "text": "[K의] 말이 생각났어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "기다리는 건… 이렇게 심심한 거구나."
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "the duck sitting still on the swing, looking at friends far away",
+    "cast": []
+   }
+  },
+  {
+   "n": 9,
+   "act": "전",
+   "beat": "먼저 다가가기 (선택)",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[O는] 뒤뚱뒤뚱 모래밭으로 갔어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "아까는 미안해. 이번엔 너희 차례야!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "J",
+     "text": "그런데… 누가 먼저 타지?"
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "step",
+     "word": "뒤뚱뒤뚱",
+     "line": 0
+    }
+   ],
+   "interaction": null,
+   "turnHook": "그런데… 누가 먼저 타지?",
+   "art": {
+    "scene": "the duck walking over to the friends in the sandbox",
+    "cast": []
+   }
+  },
+  {
+   "n": 10,
+   "act": "결",
+   "beat": "열까지 세기 (해결)",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "좋은 생각! 열까지 세면 바꾸자."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "타는 친구는 하늘로, 기다리는 친구는 밀어 주기!"
+    },
+    {
+     "type": "narration",
+     "text": "[J와] [K가] 손뼉을 짝짝 쳤어요."
+    }
+   ],
+   "narration": {
+    "tone": "joyful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "clap",
+     "word": "짝짝",
+     "line": 2
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "the three friends clapping by the swing",
+    "cast": []
+   }
+  },
+  {
+   "n": 11,
+   "act": "결",
+   "beat": "다 같이 세기",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[J가] 그네에 앉았어요. [O와] [K가] 영차, 밀었어요."
+    },
+    {
+     "type": "narration",
+     "text": "모두 함께 셌어요. 하나, 둘, 셋… 열!"
+    }
+   ],
+   "narration": {
+    "tone": "joyful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "pull",
+     "word": "영차",
+     "line": 0
+    }
+   ],
+   "interaction": {
+    "type": "count",
+    "prompt": "다 같이 열까지 세어요!"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "duck and turtle pushing the mouse on the swing",
+    "cast": []
+   }
+  },
+  {
+   "n": 12,
+   "act": "결",
+   "beat": "하늘까지 (단서 회수)",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "마지막은 [O] 차례. 친구들이 힘껏 밀어 주었어요."
+    },
+    {
+     "type": "narration",
+     "text": "휘이익! 그네가 구름까지 닿을 것 같았어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "와, 정말 하늘까지 간다!"
+    }
+   ],
+   "narration": {
+    "tone": "joyful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "whee",
+     "word": "휘이익",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "the duck swinging very high, friends pushing, clouds near",
+    "cast": []
+   }
+  },
+  {
+   "n": 13,
+   "act": "결",
+   "beat": "바뀐 후렴",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "해 질 녘까지 셋은 번갈아 그네를 탔어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "하나부터 열까지, 다음은 네 차례!"
+    },
+    {
+     "type": "narration",
+     "text": "밀어 주는 것도, 기다리는 것도 이제 신났어요."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "say-along",
+    "prompt": "이번엔 뭐라고 했을까요? \"하나부터 열까지, 다음은 네 차례!\""
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "sunset, three friends taking turns at the swing",
+    "cast": []
+   }
+  },
+  {
+   "n": 14,
+   "kind": "end",
+   "lines": [
+    {
+     "type": "title",
+     "text": "끝"
+    }
+   ],
+   "discussion": [
+    {
+     "type": "feeling",
+     "q": "줄을 서서 기다릴 때 [J와] [K는] 어떤 마음이었을까요?"
+    },
+    {
+     "type": "reason",
+     "q": "[O는] 왜 혼자 탈 때 그네가 높이 올라가지 않았을까요?"
+    },
+    {
+     "type": "connect",
+     "q": "놀이터에서 차례를 기다릴 때, 기다리는 동안 무엇을 할 수 있을까요?"
+    }
+   ]
+  }
+ ]
+}
