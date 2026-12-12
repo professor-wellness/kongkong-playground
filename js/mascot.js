@@ -7,26 +7,33 @@
   'use strict';
   const STATES = ['idle', 'active', 'cheer', 'encourage'];
   const WORDS = { cheer: ['최고야!', '잘했어!', '멋져!', '우와!'], encourage: ['할 수 있어!', '천천히 다시!', '거의 다 왔어!'] };
-  const SVG = `<svg viewBox="0 0 120 140" aria-hidden="true">
+  /* 콩콩이: 새싹이 난 초록 콩. 창작 캐릭터 */
+  const SVG = `<svg class="bean-svg" viewBox="0 0 120 150" aria-hidden="true">
+    <defs><radialGradient id="kkG" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#7ff0b0"/><stop offset=".55" stop-color="#34cf7f"/><stop offset="1" stop-color="#1c9a58"/></radialGradient></defs>
+    <ellipse cx="60" cy="144" rx="34" ry="5" fill="rgba(43,37,96,.18)"/>
     <g class="kk-body">
-      <g class="kk-ear l"><ellipse cx="44" cy="28" rx="10" ry="26" fill="#fffdf5" stroke="#23395b" stroke-width="4"/><ellipse cx="44" cy="30" rx="4.5" ry="17" fill="#ffb3c6"/></g>
-      <g class="kk-ear r"><ellipse cx="76" cy="28" rx="10" ry="26" fill="#fffdf5" stroke="#23395b" stroke-width="4"/><ellipse cx="76" cy="30" rx="4.5" ry="17" fill="#ffb3c6"/></g>
-      <ellipse cx="60" cy="108" rx="30" ry="26" fill="#fffdf5" stroke="#23395b" stroke-width="4"/>
-      <g class="kk-arm l"><ellipse cx="30" cy="100" rx="9" ry="15" fill="#fffdf5" stroke="#23395b" stroke-width="4"/></g>
-      <g class="kk-arm r"><ellipse cx="90" cy="100" rx="9" ry="15" fill="#fffdf5" stroke="#23395b" stroke-width="4"/></g>
-      <circle cx="60" cy="66" r="30" fill="#fffdf5" stroke="#23395b" stroke-width="4"/>
-      <ellipse cx="44" cy="74" rx="6" ry="4" fill="#ffb3c6" opacity=".8"/><ellipse cx="76" cy="74" rx="6" ry="4" fill="#ffb3c6" opacity=".8"/>
-      <g class="kk-eyes"><circle cx="50" cy="62" r="4.2" fill="#23395b"/><circle cx="70" cy="62" r="4.2" fill="#23395b"/></g>
-      <g class="kk-happy"><path d="M45,63 q5,-6 10,0 M65,63 q5,-6 10,0" stroke="#23395b" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>
-      <path class="kk-mouth" d="M53,74 q7,7 14,0" stroke="#23395b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      <ellipse class="kk-open" cx="60" cy="76" rx="7" ry="6" fill="#ff6b8a" stroke="#23395b" stroke-width="3"/>
+      <g class="kk-leaf"><path d="M60,30 q-2,-12 4,-20" stroke="#1c9a58" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M63,13 q14,-14 28,-6 q-12,14 -28,6z" fill="#5fe39a"/><path d="M62,15 q-16,-12 -26,-2 q12,10 26,2z" fill="#3fcf83"/></g>
+      <ellipse cx="44" cy="136" rx="11" ry="7" fill="#1c9a58"/><ellipse cx="76" cy="136" rx="11" ry="7" fill="#1c9a58"/>
+      <g class="kk-arm l"><ellipse cx="17" cy="88" rx="9" ry="15" fill="#2bbf72" transform="rotate(20 17 88)"/></g>
+      <g class="kk-arm r"><ellipse cx="103" cy="88" rx="9" ry="15" fill="#2bbf72" transform="rotate(-20 103 88)"/></g>
+      <path d="M60,28 C92,28 104,52 102,82 C100,116 84,134 60,134 C36,134 18,116 18,84 C16,52 28,28 60,28Z" fill="url(#kkG)"/>
+      <ellipse cx="42" cy="50" rx="12" ry="7" fill="#fff" opacity=".45" transform="rotate(-30 42 50)"/>
+      <ellipse cx="36" cy="92" rx="8" ry="5" fill="#ff8fb0" opacity=".75"/><ellipse cx="84" cy="92" rx="8" ry="5" fill="#ff8fb0" opacity=".75"/>
+      <g class="kk-eyes"><g class="kk-lid"><ellipse cx="46" cy="77" rx="7.5" ry="9" fill="#fff"/><circle cx="47" cy="79" r="5" fill="#2b2560"/><circle cx="49" cy="76" r="1.8" fill="#fff"/></g><g class="kk-lid"><ellipse cx="74" cy="77" rx="7.5" ry="9" fill="#fff"/><circle cx="75" cy="79" r="5" fill="#2b2560"/><circle cx="77" cy="76" r="1.8" fill="#fff"/></g></g>
+      <g class="kk-happy"><path d="M39,79 q7,-9 14,0 M67,79 q7,-9 14,0" stroke="#2b2560" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+      <path class="kk-mouth" d="M52,94 q8,8 16,0" stroke="#2b2560" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path class="kk-open" d="M50,92 q10,16 20,0z" fill="#ff5c8a" stroke="#2b2560" stroke-width="3" stroke-linejoin="round"/>
     </g>
-    <g class="kk-spark"><path d="M14,30 l3,7 7,3 -7,3 -3,7 -3,-7 -7,-3 7,-3z" fill="#ffcf3f"/><path d="M104,20 l2.5,6 6,2.5 -6,2.5 -2.5,6 -2.5,-6 -6,-2.5 6,-2.5z" fill="#ffcf3f"/></g>
+    <g class="kk-spark"><path d="M12,34 l3,7 7,3 -7,3 -3,7 -3,-7 -7,-3 7,-3z" fill="#ffc531"/><path d="M106,22 l2.5,6 6,2.5 -6,2.5 -2.5,6 -2.5,-6 -6,-2.5 6,-2.5z" fill="#ffc531"/></g>
   </svg>`;
+
+  /* 그라디언트 id가 겹치면 숨은 화면의 것을 가리켜 몸이 안 보이므로 그릴 때마다 새 id를 쓴다 */
+  let gid = 0;
+  const uniq = () => { const id = 'kkG' + (++gid); return SVG.replace(/kkG/g, id); };
 
   /* 기본 어댑터: SVG에 상태 클래스를 붙인다 */
   const svgAdapter = {
-    mount(el) { el.querySelector('.kk-stage').innerHTML = SVG; },
+    mount(el) { el.querySelector('.kk-stage').innerHTML = uniq(); },
     play(state, el) { STATES.forEach(s => el.classList.toggle('kk-' + s, s === state)); },
     destroy() {}
   };
@@ -76,5 +83,7 @@
     else if (k === 'miss') { const now = performance.now(); if (now - lastEnc > 2500) { lastEnc = now; set('encourage'); } }
   });
 
-  window.Mascot = { mount, set, show, use, bubble, get state() { return cur; }, STATES };
+  /* 첫 화면·결과 화면처럼 따로 놓는 콩콩이 */
+  function paint(host, state = 'idle') { if (!host) return; if (!host.firstChild) host.innerHTML = uniq(); STATES.forEach(s => host.classList.toggle('kk-' + s, s === state)); }
+  window.Mascot = { mount, set, show, use, bubble, paint, SVG, get state() { return cur; }, STATES };
 })();

@@ -149,17 +149,17 @@ const MOTION_CONFIG = {
 
   /* ---------- 아이콘 말풍선 ---------- */
   const LOOK = {
-    none: { pic: '<span class="mg-big">🙋</span>', word: '앞에 서요!', speak: '화면 앞에 서 주세요' },
-    close: { pic: '<span class="mg-cam">📷</span><span class="mg-feet mg-away">👣</span>', word: '한 걸음 뒤로!', speak: '한 걸음 뒤로 가요' },
-    far: { pic: '<span class="mg-cam">📷</span><span class="mg-feet mg-near">👣</span>', word: '한 걸음 앞으로!', speak: '한 걸음 앞으로 와요' },
-    left: { pic: '<span class="mg-arrow mg-l">⬅️</span><span class="mg-big">🧒</span>', word: '가운데로 와요!', speak: '가운데로 와요' },
-    right: { pic: '<span class="mg-big">🧒</span><span class="mg-arrow mg-r">➡️</span>', word: '가운데로 와요!', speak: '가운데로 와요' }
+    none: { pic: '<img class="mg-img mg-big" src="img/e/hand.webp" alt="">', word: '앞에 서요!', speak: '화면 앞에 서 주세요' },
+    close: { pic: '<img class="mg-img" src="img/e/camera.webp" alt=""><img class="mg-img mg-feet mg-away" src="img/e/feet.webp" alt="">', word: '한 걸음 뒤로!', speak: '한 걸음 뒤로 가요' },
+    far: { pic: '<img class="mg-img" src="img/e/camera.webp" alt=""><img class="mg-img mg-feet mg-near" src="img/e/feet.webp" alt="">', word: '한 걸음 앞으로!', speak: '한 걸음 앞으로 와요' },
+    left: { pic: '<span class="mg-arrow mg-l">◀</span><img class="mg-img mg-big" src="img/e/child.webp" alt="">', word: '가운데로 와요!', speak: '가운데로 와요' },
+    right: { pic: '<img class="mg-img mg-big" src="img/e/child.webp" alt=""><span class="mg-arrow mg-r">▶</span>', word: '가운데로 와요!', speak: '가운데로 와요' }
   };
   let el = null;
   function mount() {
     if (el) return el;
     el = document.createElement('div'); el.id = 'moveGuide'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); el.hidden = true;
-    el.innerHTML = '<span class="mg-who" aria-hidden="true">🐰</span><span class="mg-pic" aria-hidden="true"></span><b class="mg-word"></b>';
+    el.innerHTML = '<span class="mg-who" aria-hidden="true">'+(window.Mascot?Mascot.SVG.replace(/kkG/g,'kkGg'):'')+'</span><span class="mg-pic" aria-hidden="true"></span><b class="mg-word"></b>';
     (document.getElementById('play') || document.body).appendChild(el);
     return el;
   }

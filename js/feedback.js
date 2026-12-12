@@ -132,7 +132,7 @@
     if (c) { if (muted) c.suspend().catch(() => {}); else c.resume().catch(() => {}); }
     if (muted) { try { speechSynthesis.cancel(); } catch (e) {} }
     const b = document.getElementById('muteBtn');
-    if (b) { b.setAttribute('aria-pressed', String(muted)); b.textContent = muted ? '🔇' : '🔊'; b.setAttribute('aria-label', muted ? '소리 켜기' : '소리 끄기'); }
+    if (b) { b.setAttribute('aria-pressed', String(muted)); b.innerHTML = '<img src="img/e/' + (muted ? 'mute' : 'speaker') + '.webp" alt="">'; b.setAttribute('aria-label', muted ? '소리 켜기' : '소리 끄기'); }
   }
   function mountMute() {
     if (document.getElementById('muteBtn')) return;
@@ -145,7 +145,7 @@
 
   /* 모든 버튼 터치에 팝 소리(음소거 버튼은 따로 처리) */
   document.addEventListener('pointerdown', e => {
-    const b = e.target.closest && e.target.closest('button, [role="button"], .book, .game, .routine');
+    const b = e.target.closest && e.target.closest('button, [role="button"], .book, .tile, .routine');
     if (b && !b.disabled && b.id !== 'muteBtn') SND.tap();
   }, { capture: true, passive: true });
 
@@ -181,9 +181,9 @@
     else if (kind === 'miss') text = pickOne(CHEER.miss[game] || CHEER.miss.default);
     if (text && talk(text)) lastCheer = now;
   }
-  function voiceUI() { document.querySelectorAll('[data-cheer-toggle]').forEach(b => { b.setAttribute('aria-pressed', String(voiceOn)); b.textContent = voiceOn ? '🗣️ 응원 목소리 켜짐' : '🤫 응원 목소리 꺼짐'; }); }
+  function voiceUI() { document.querySelectorAll('[data-set="cheer"]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.val === 'on') === voiceOn))); }
   function setVoice(on) { voiceOn = !!on; store.set('kk-cheer', voiceOn ? 'on' : 'off'); voiceUI(); if (voiceOn) talk('응원할게요!', true); }
-  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-cheer-toggle]'); if (b) setVoice(!voiceOn); });
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-set="cheer"]'); if (b) setVoice(b.dataset.val === 'on'); });
   /* 글을 못 읽는 아이를 위해: 큰 카드를 누르면 이름을 읽어 준다 */
   function labelOf(el) {
     if (el.dataset.say) return el.dataset.say;
@@ -192,7 +192,7 @@
     return t.replace(/[\p{Extended_Pictographic}\uFE0F]/gu, '').trim();
   }
   document.addEventListener('pointerdown', e => {
-    const el = e.target.closest && e.target.closest('.hub-card, .game, .routine, .book');
+    const el = e.target.closest && e.target.closest('.portal, .tile, .routine, .book');
     if (el && !el.disabled) talk(labelOf(el), true);
   }, { capture: true, passive: true });
 
