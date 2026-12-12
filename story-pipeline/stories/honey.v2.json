@@ -1,0 +1,818 @@
+{
+ "schemaVersion": "1.1",
+ "id": "honey",
+ "title": "[G의] 꿀단지",
+ "subtitle": "내 꿀은 우리 꿀!",
+ "level": 4,
+ "ageRange": "4-7",
+ "readMinutes": 9,
+ "source": {
+  "skeleton": "흥부와 놀부 · 개와 그림자",
+  "label": "옛이야기 「흥부와 놀부」·이솝 「개와 그림자」",
+  "refs": [
+   "한국 고전 「흥부전」(작자 미상, 저작권 보호기간이 없는 옛이야기)",
+   "이솝 우화 「개와 그림자(The Dog and Its Reflection)」(공유저작물)"
+  ],
+  "borrowed": "비친 모습을 보고 욕심내다 가진 것을 잃는 장면, 베푼(받은) 마음이 되돌아오는 구조",
+  "new": "거절당한 작은 친구들이 먼저 구해 주는 반전, 씨앗죽과 꿀 씨앗 떡, 함께 모으니 더 빨리 차는 꿀"
+ },
+ "plan": {
+  "hiddenMoral": "나눔: 나누면 줄어드는 것 같지만, 함께 나눌 때 더 달고 더 많아진다",
+  "logline": "꿀을 혼자 먹겠다던 아기곰이 욕심 때문에 꿀단지를 깨고 눈 속에 갇힌 뒤, 거절했던 작은 친구들의 도움으로 나눔의 단맛을 알게 된다.",
+  "hero": {
+   "key": "G",
+   "want": "겨울 내내 꿀을 혼자 실컷 먹고 싶다",
+   "flaw": "'내 꿀은 내 꿀!' 하며 조금도 나누지 않는다",
+   "change": "꿀 씨앗 떡을 빚어 잔치를 열고 함께 꿀을 모은다"
+  },
+  "refrain": {
+   "before": "내 꿀은 내 꿀!",
+   "after": "내 꿀은 우리 꿀!",
+   "pages": [
+    3,
+    5,
+    9,
+    10,
+    20
+   ]
+  },
+  "ruleOfThree": "친구들의 부탁과 걱정을 세 번 거절한다(3, 5, 9쪽)",
+  "darkMoment": "눈보라에 굴 입구가 막혀 혼자 갇힌 밤(11쪽)",
+  "setupPayoff": [
+   {
+    "setup": 4,
+    "payoff": 14,
+    "what": "젖은 씨앗 창고 → 남겨 온 씨앗으로 끓인 죽"
+   },
+   {
+    "setup": 6,
+    "payoff": 8,
+    "what": "얼음 속 곰의 정체"
+   },
+   {
+    "setup": 10,
+    "payoff": 18,
+    "what": "하나도 안 단 꿀 → 나눠 먹어 가장 단 꿀"
+   }
+  ],
+  "heroSolves": "친구들의 다정함을 보고 스스로 꿀 씨앗 떡을 생각해 내 사과와 잔치를 연다(15~17쪽)"
+ },
+ "cast": [
+  {
+   "key": "G",
+   "base": "곰곰",
+   "species": "아기곰",
+   "faceSlot": true,
+   "who": "아이를 추천해요"
+  },
+  {
+   "key": "Q",
+   "base": "짹짹",
+   "species": "참새",
+   "faceSlot": true,
+   "who": "가족 누구나"
+  },
+  {
+   "key": "J",
+   "base": "찍찍",
+   "species": "생쥐",
+   "faceSlot": true,
+   "who": "가족 누구나"
+  }
+ ],
+ "styleBible": {
+  "promptPrefix": "Children's picture book illustration, soft gouache texture, rounded friendly shapes, warm gentle palette, 16:9 landscape, characters in the lower half, top third kept plain for overlaid text",
+  "negative": "text, letters, watermark, scary faces"
+ },
+ "pages": [
+  {
+   "n": 0,
+   "kind": "cover"
+  },
+  {
+   "act": "기",
+   "beat": "꿀이 가득",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "가을 숲, [G*는] 꿀을 잔뜩 모았어요."
+    },
+    {
+     "type": "narration",
+     "text": "단지 두 개에 꿀이 찰랑찰랑."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "G",
+     "text": "겨울 내내 나 혼자 먹어야지!"
+    }
+   ],
+   "narration": {
+    "tone": "bright",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "꿀이 가득",
+    "cast": []
+   },
+   "n": 1
+  },
+  {
+   "act": "기",
+   "beat": "꿀 냄새",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "달콤한 냄새에 [Q와] [J가] 찾아왔어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "Q",
+     "text": "[G야], 꿀 냄새가 참 좋다!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "J",
+     "text": "우리 조금만 맛봐도 될까?"
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "꿀 냄새",
+    "cast": []
+   },
+   "n": 2
+  },
+  {
+   "act": "기",
+   "beat": "첫 번째 거절",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[G는] 단지를 꼭 끌어안았어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "G",
+     "text": "안 돼! 내 꿀은 내 꿀!"
+    },
+    {
+     "type": "narration",
+     "text": "두 친구는 머쓱하게 돌아갔지요."
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "move",
+    "prompt": "곰곰이처럼 꿀단지를 꼭 끌어안는 흉내를 내 볼까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "첫 번째 거절",
+    "cast": []
+   },
+   "n": 3
+  },
+  {
+   "act": "승",
+   "beat": "첫눈",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "며칠 뒤, 첫눈이 소복소복 내렸어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "J",
+     "text": "[G야], 우리 씨앗 창고가 눈에 젖었어."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "Q",
+     "text": "꿀 한 숟가락만 나눠 줄래?"
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "첫눈",
+    "cast": []
+   },
+   "n": 4
+  },
+  {
+   "act": "승",
+   "beat": "두 번째 거절",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "G",
+     "text": "내 꿀은 내 꿀! 다른 데 가 봐."
+    },
+    {
+     "type": "narration",
+     "text": "[G는] 굴 문을 쾅 닫아 버렸지요."
+    },
+    {
+     "type": "narration",
+     "text": "문밖에서 작은 발소리가 멀어졌어요."
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [
+    {
+     "cue": "thud",
+     "word": "쾅",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "두 번째 거절",
+    "cast": []
+   },
+   "n": 5
+  },
+  {
+   "act": "승",
+   "beat": "얼음 거울",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[G는] 꿀단지를 들고 꽁꽁 언 연못에 갔어요."
+    },
+    {
+     "type": "narration",
+     "text": "얼음 위에 꿀단지를 든 곰이 비쳐요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "G",
+     "text": "어? 저 곰 단지가 더 커 보이네!"
+    }
+   ],
+   "narration": {
+    "tone": "puzzled",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "guess",
+    "prompt": "얼음 속 곰은 누구일까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "얼음 거울",
+    "cast": []
+   },
+   "n": 6
+  },
+  {
+   "act": "승",
+   "beat": "욕심",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "G",
+     "text": "저 꿀도 내가 가져야지!"
+    },
+    {
+     "type": "narration",
+     "text": "[G는] 단지를 든 채 손을 쭉 뻗었어요."
+    },
+    {
+     "type": "narration",
+     "text": "미끄덩! 쨍그랑!"
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "slip",
+     "word": "미끄덩",
+     "line": 2
+    },
+    {
+     "cue": "crash",
+     "word": "쨍그랑",
+     "line": 2
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "욕심",
+    "cast": []
+   },
+   "n": 7
+  },
+  {
+   "act": "승",
+   "beat": "얼음 속 곰의 정체",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "단지 하나가 깨져 꿀이 주르르."
+    },
+    {
+     "type": "narration",
+     "text": "얼음 속 곰도 울상이 되었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "G",
+     "text": "아… 저 곰은 바로 나였구나."
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "얼음 속 곰의 정체",
+    "cast": []
+   },
+   "n": 8
+  },
+  {
+   "act": "승",
+   "beat": "세 번째 거절",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "쨍그랑 소리에 친구들이 달려왔어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "J",
+     "text": "[G야], 괜찮아? 다친 데 없어?"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "G",
+     "text": "저리 가! 내 꿀은 내 꿀!"
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": "저리 가! 내 꿀은 내 꿀!",
+   "art": {
+    "scene": "세 번째 거절",
+    "cast": []
+   },
+   "n": 9
+  },
+  {
+   "act": "전",
+   "beat": "하나도 안 단 꿀",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[G는] 남은 단지를 안고 굴에 들어갔어요."
+    },
+    {
+     "type": "narration",
+     "text": "혼자 꿀을 먹었어요. 한 숟가락, 두 숟가락."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "G",
+     "text": "내 꿀은 내 꿀! 그런데 왜 하나도 안 달지?"
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "하나도 안 단 꿀",
+    "cast": []
+   },
+   "n": 10
+  },
+  {
+   "act": "전",
+   "beat": "눈보라",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "그날 밤 눈보라가 휘몰아쳤어요."
+    },
+    {
+     "type": "narration",
+     "text": "굴 입구가 눈으로 꽉 막혀 버렸어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "G",
+     "text": "아무도 없어요? 문이 안 열려요!"
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "blow",
+     "word": "휘몰아쳤어요",
+     "line": 0
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "눈보라",
+    "cast": []
+   },
+   "n": 11
+  },
+  {
+   "act": "전",
+   "beat": "사각사각",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "한참 뒤, 밖에서 사각사각 소리가 들려요."
+    },
+    {
+     "type": "narration",
+     "text": "조그만 발과 조그만 부리가 눈을 파고 있었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "J",
+     "text": "조금만 기다려! 거의 다 왔어!"
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "rustle",
+     "word": "사각사각",
+     "line": 0
+    }
+   ],
+   "interaction": {
+    "type": "move",
+    "prompt": "다 같이 두 손으로 눈을 파 볼까요? 사각사각!"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "사각사각",
+    "cast": []
+   },
+   "n": 12
+  },
+  {
+   "act": "전",
+   "beat": "구멍 사이로",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "작은 구멍 사이로 햇살이 들어왔어요."
+    },
+    {
+     "type": "narration",
+     "text": "[Q와] [J가] 눈투성이 얼굴로 웃고 있었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "Q",
+     "text": "[G야], 많이 추웠지?"
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "구멍 사이로",
+    "cast": []
+   },
+   "n": 13
+  },
+  {
+   "act": "전",
+   "beat": "따뜻한 씨앗죽",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "J",
+     "text": "우리가 씨앗을 조금 남겨 왔어."
+    },
+    {
+     "type": "narration",
+     "text": "친구들이 젖은 씨앗을 말려 죽을 끓였답니다."
+    },
+    {
+     "type": "narration",
+     "text": "[G의] 눈에서 눈물이 또르르."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "따뜻한 씨앗죽",
+    "cast": []
+   },
+   "n": 14
+  },
+  {
+   "act": "전",
+   "beat": "곰곰이의 생각",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "G",
+     "text": "나는 한 숟가락도 안 나눠 줬는데…"
+    },
+    {
+     "type": "narration",
+     "text": "[G는] 남은 꿀단지를 가만히 내려다보았어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "G",
+     "text": "좋아, 이 꿀로 뭘 할지 알겠어!"
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "guess",
+    "prompt": "곰곰이는 꿀로 무엇을 할까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "곰곰이의 생각",
+    "cast": []
+   },
+   "n": 15
+  },
+  {
+   "act": "결",
+   "beat": "꿀 씨앗 떡",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[G는] 꿀에 씨앗을 넣고 동글동글 빚었어요."
+    },
+    {
+     "type": "narration",
+     "text": "달콤한 꿀 씨앗 떡이 산처럼 쌓였어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "G",
+     "text": "미안해. 그리고 정말 고마워."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "꿀 씨앗 떡",
+    "cast": []
+   },
+   "n": 16
+  },
+  {
+   "act": "결",
+   "beat": "굴속 잔치",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "숲속 친구들이 모두 굴로 모였지요."
+    },
+    {
+     "type": "narration",
+     "text": "하나 먹고 하하, 둘 먹고 호호."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "J",
+     "text": "[G야], 꿀이 정말 달다!"
+    }
+   ],
+   "narration": {
+    "tone": "joyful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "laugh",
+     "word": "하하",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "굴속 잔치",
+    "cast": []
+   },
+   "n": 17
+  },
+  {
+   "act": "결",
+   "beat": "가장 단 꿀",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "G",
+     "text": "같은 꿀인데 오늘은 정말 달아!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "Q",
+     "text": "나눠 먹으면 원래 더 달대."
+    },
+    {
+     "type": "narration",
+     "text": "[G는] 볼이 빨개지도록 웃었어요."
+    }
+   ],
+   "narration": {
+    "tone": "joyful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "가장 단 꿀",
+    "cast": []
+   },
+   "n": 18
+  },
+  {
+   "act": "결",
+   "beat": "함께 모은 꿀",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "봄이 오자 셋은 함께 꽃을 찾아다녔어요."
+    },
+    {
+     "type": "narration",
+     "text": "[Q는] 꽃밭을 알려 주고, [J는] 지름길을 찾았지요."
+    },
+    {
+     "type": "narration",
+     "text": "꿀단지는 전보다 훨씬 빨리 찼답니다."
+    }
+   ],
+   "narration": {
+    "tone": "bright",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "flutter",
+     "word": "꽃",
+     "line": 0
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "함께 모은 꿀",
+    "cast": []
+   },
+   "n": 19
+  },
+  {
+   "act": "결",
+   "beat": "바뀐 후렴",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "이제 [G는] 꿀단지가 가득 차면 크게 외쳐요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "G",
+     "text": "내 꿀은 우리 꿀!"
+    },
+    {
+     "type": "narration",
+     "text": "숲속에 달콤한 웃음소리가 퍼졌어요."
+    }
+   ],
+   "narration": {
+    "tone": "joyful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "say-along",
+    "prompt": "다 같이 외쳐요: \"내 꿀은 우리 꿀!\""
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "바뀐 후렴",
+    "cast": []
+   },
+   "n": 20
+  },
+  {
+   "n": 21,
+   "kind": "end",
+   "lines": [
+    {
+     "type": "title",
+     "text": "끝"
+    }
+   ],
+   "discussion": [
+    {
+     "type": "feeling",
+     "q": "눈 속에 갇혔을 때 [G는] 어떤 마음이었을까요?"
+    },
+    {
+     "type": "reason",
+     "q": "[Q와] [J는] 왜 [G를] 도와주었을까요?"
+    },
+    {
+     "type": "connect",
+     "q": "나눠서 더 즐거웠던 적이 있나요?"
+    }
+   ],
+   "activity": "꿀단지 나르기. 쿠션을 꿀단지 삼아 두 손으로 꼭 안고 걸어가, 가족에게 '우리 꿀!' 하며 건네요. 다섯 번 주고받아요."
+  }
+ ]
+}

@@ -1,0 +1,813 @@
+{
+ "schemaVersion": "1.1",
+ "id": "firefly",
+ "title": "사자 [L]와 작은 불빛",
+ "subtitle": "작은 친구, 큰 고마움!",
+ "level": 4,
+ "ageRange": "4-7",
+ "readMinutes": 9,
+ "source": {
+  "skeleton": "사자와 생쥐 · 은혜 갚은 까치",
+  "label": "이솝 「사자와 생쥐」·옛이야기 「은혜 갚은 까치」",
+  "refs": [
+   "이솝 우화 「사자와 생쥐(The Lion and the Mouse)」(공유저작물)",
+   "한국 전래동화 「은혜 갚은 까치」(작자 미상, 저작권 보호기간이 없는 옛이야기)"
+  ],
+  "borrowed": "작은 친구가 큰 동물을 위기에서 구하는 구조, 받은 도움을 갚는 결말",
+  "new": "작은 친구를 놀린 아기 사자, 안개 속 세 번의 실패, 반딧불이 길, 고마움을 말과 행동(둥지 고치기)으로 갚는 장면"
+ },
+ "plan": {
+  "hiddenMoral": "고마움: 작은 친구도 큰 도움을 줄 수 있고, 받은 도움에는 말과 행동으로 고마움을 전한다",
+  "logline": "몸이 크니 혼자서도 다 한다던 아기 사자가 안개 숲에서 길을 잃고, 자기가 놀렸던 작은 참새의 도움으로 집에 돌아온 뒤 고마움을 행동으로 갚는다.",
+  "hero": {
+   "key": "L",
+   "want": "혼자서도 다 하는 멋진 사자가 되고 싶다",
+   "flaw": "작은 친구를 무시하고 도움을 받을 줄 모른다",
+   "change": "도움을 받아들이고 고마움을 말과 행동으로 전한다"
+  },
+  "refrain": {
+   "before": "나는 크니까 혼자서도 다 해!",
+   "after": "작은 친구, 큰 고마움!",
+   "pages": [
+    1,
+    2,
+    5,
+    8,
+    20
+   ]
+  },
+  "ruleOfThree": "안개 속에서 울부짖기, 달리기, 나무 오르기가 모두 실패한다(8~10쪽)",
+  "darkMoment": "나무 밑에 웅크려 엄마를 부르는 밤(11쪽)",
+  "setupPayoff": [
+   {
+    "setup": 2,
+    "payoff": 7,
+    "what": "밤 숲 안개"
+   },
+   {
+    "setup": 4,
+    "payoff": 17,
+    "what": "흔들린 둥지 → 튼튼한 둥지"
+   },
+   {
+    "setup": 3,
+    "payoff": 19,
+    "what": "작은 애 → 작지만 큰 친구"
+   }
+  ],
+  "heroSolves": "스스로 고마움을 말하고, 흔들린 둥지를 떠올려 큰 발로 둥지를 고친다(15~17쪽)"
+ },
+ "cast": [
+  {
+   "key": "L",
+   "base": "뭉치",
+   "species": "아기 사자",
+   "faceSlot": true,
+   "who": "아이를 추천해요"
+  },
+  {
+   "key": "Q",
+   "base": "짹짹",
+   "species": "참새",
+   "faceSlot": true,
+   "who": "가족 누구나"
+  },
+  {
+   "key": "M",
+   "base": "엄마",
+   "species": "사자",
+   "faceSlot": true,
+   "who": "엄마나 아빠를 추천해요"
+  }
+ ],
+ "styleBible": {
+  "promptPrefix": "Children's picture book illustration, soft gouache texture, rounded friendly shapes, warm gentle palette, 16:9 landscape, characters in the lower half, top third kept plain for overlaid text",
+  "negative": "text, letters, watermark, scary faces"
+ },
+ "pages": [
+  {
+   "n": 0,
+   "kind": "cover"
+  },
+  {
+   "act": "기",
+   "beat": "꼬마 왕",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[L*는] 숲에서 제일 큰 아기예요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "L",
+     "text": "어흥! 나는 크니까 혼자서도 다 해!"
+    },
+    {
+     "type": "narration",
+     "text": "갈기가 바람에 멋지게 휘날렸지요."
+    }
+   ],
+   "narration": {
+    "tone": "bright",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "꼬마 왕",
+    "cast": []
+   },
+   "n": 1
+  },
+  {
+   "act": "기",
+   "beat": "엄마의 당부",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "M",
+     "text": "[L야], 해 지면 숲 깊이 가지 마라."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "M",
+     "text": "밤 숲엔 안개가 길을 지운단다."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "L",
+     "text": "걱정 마요. 나는 크니까 혼자서도 다 해!"
+    }
+   ],
+   "narration": {
+    "tone": "calm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "엄마의 당부",
+    "cast": []
+   },
+   "n": 2
+  },
+  {
+   "act": "기",
+   "beat": "작은 짹짹이",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "나뭇가지 위에서 [Q가] 노래해요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "Q",
+     "text": "안녕, [L야]! 같이 놀래?"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "L",
+     "text": "너처럼 작은 애랑? 하하, 싫어!"
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "작은 짹짹이",
+    "cast": []
+   },
+   "n": 3
+  },
+  {
+   "act": "승",
+   "beat": "어흐응!",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[L는] 힘자랑하려고 크게 울부짖었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "L",
+     "text": "어흐으응!"
+    },
+    {
+     "type": "narration",
+     "text": "후드득! [Q의] 둥지가 흔들흔들."
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "roar",
+     "word": "어흐으응",
+     "line": 1
+    }
+   ],
+   "interaction": {
+    "type": "move",
+    "prompt": "다 같이 사자처럼 '어흥!' 해 볼까요? 아기 새가 놀라지 않게 작게!"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "어흐응!",
+    "cast": []
+   },
+   "n": 4
+  },
+  {
+   "act": "승",
+   "beat": "짹짹이의 부탁",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "Q",
+     "text": "[L야], 아기 새들이 놀라잖아."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "L",
+     "text": "흥, 나는 크니까 혼자서도 다 해!"
+    },
+    {
+     "type": "narration",
+     "text": "[L는] 휙 돌아서 숲 깊이 뛰어갔어요."
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "짹짹이의 부탁",
+    "cast": []
+   },
+   "n": 5
+  },
+  {
+   "act": "승",
+   "beat": "노랑나비",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "노랑나비가 팔랑팔랑 날아갔어요."
+    },
+    {
+     "type": "narration",
+     "text": "[L는] 나비를 쫓아 더 깊이, 더 깊이."
+    },
+    {
+     "type": "narration",
+     "text": "어느새 해가 꼴깍 넘어갔지요."
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "노랑나비",
+    "cast": []
+   },
+   "n": 6
+  },
+  {
+   "act": "승",
+   "beat": "안개",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "하얀 안개가 스멀스멀 몰려왔어요."
+    },
+    {
+     "type": "narration",
+     "text": "나무도 길도 하나도 보이지 않았어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "L",
+     "text": "어… 우리 집이 어느 쪽이지?"
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": "어… 우리 집이 어느 쪽이지?",
+   "art": {
+    "scene": "안개",
+    "cast": []
+   },
+   "n": 7
+  },
+  {
+   "act": "전",
+   "beat": "하나, 어흥",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "L",
+     "text": "어흥! 나는 크니까 혼자서도 다 해!"
+    },
+    {
+     "type": "narration",
+     "text": "큰 소리는 안개 속으로 사라져 버렸지요."
+    },
+    {
+     "type": "narration",
+     "text": "대답하는 소리는 하나도 없었지요."
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "roar",
+     "word": "어흥",
+     "line": 0
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "하나, 어흥",
+    "cast": []
+   },
+   "n": 8
+  },
+  {
+   "act": "전",
+   "beat": "둘, 달리기",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[L는] 힘껏 달렸어요."
+    },
+    {
+     "type": "narration",
+     "text": "그런데 같은 나무를 또 지나쳤어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "L",
+     "text": "또 이 나무야…"
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "둘, 달리기",
+    "cast": []
+   },
+   "n": 9
+  },
+  {
+   "act": "전",
+   "beat": "셋, 나무 오르기",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "높이 올라가 보려고 나무를 탔어요."
+    },
+    {
+     "type": "narration",
+     "text": "하지만 몸이 무거워 쭈르륵 미끄러졌어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "L",
+     "text": "크다고 다 되는 게 아니구나…"
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [
+    {
+     "cue": "slip",
+     "word": "쭈르륵",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "셋, 나무 오르기",
+    "cast": []
+   },
+   "n": 10
+  },
+  {
+   "act": "전",
+   "beat": "혼자인 밤",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[L는] 나무 밑에 동그랗게 웅크렸어요."
+    },
+    {
+     "type": "narration",
+     "text": "부엉, 부엉. 바람 소리도 무서웠어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "L",
+     "text": "엄마… 누가 좀 도와줘요."
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [
+    {
+     "cue": "owl",
+     "word": "부엉",
+     "line": 1
+    }
+   ],
+   "interaction": {
+    "type": "guess",
+    "prompt": "뭉치 마음은 지금 어떨까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "혼자인 밤",
+    "cast": []
+   },
+   "n": 11
+  },
+  {
+   "act": "전",
+   "beat": "작은 노랫소리",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "그때 머리 위에서 작은 노래가 들려요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "Q",
+     "text": "짹, 짹짹! [L야], 여기야!"
+    },
+    {
+     "type": "narration",
+     "text": "[Q가] 반딧불이 친구들을 데려왔어요."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "chick",
+     "word": "짹짹",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "작은 노랫소리",
+    "cast": []
+   },
+   "n": 12
+  },
+  {
+   "act": "전",
+   "beat": "불빛 길",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "Q",
+     "text": "불빛만 따라와. 천천히!"
+    },
+    {
+     "type": "narration",
+     "text": "반딧불이들이 동그랗게 길을 비췄어요."
+    },
+    {
+     "type": "narration",
+     "text": "[L는] 작은 불빛을 따라 한 걸음씩 걸었어요."
+    }
+   ],
+   "narration": {
+    "tone": "calm",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "move",
+    "prompt": "손가락을 반짝반짝, 사자처럼 살금살금 걸어 볼까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "불빛 길",
+    "cast": []
+   },
+   "n": 13
+  },
+  {
+   "act": "전",
+   "beat": "엄마 품",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "드디어 동굴 앞에서 [M가] 달려왔어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "M",
+     "text": "[L야]! 얼마나 찾았는지 몰라."
+    },
+    {
+     "type": "narration",
+     "text": "[L는] 엄마 품에 꼭 안겼어요."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "엄마 품",
+    "cast": []
+   },
+   "n": 14
+  },
+  {
+   "act": "결",
+   "beat": "고마워",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[L는] 뒤를 돌아 [Q를] 찾았어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "L",
+     "text": "아까 놀려서 미안해. 그리고 정말 고마워."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "Q",
+     "text": "우린 친구잖아!"
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "고마워",
+    "cast": []
+   },
+   "n": 15
+  },
+  {
+   "act": "결",
+   "beat": "뭉치의 생각",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "L",
+     "text": "엄마, 나도 [Q를] 돕고 싶어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "M",
+     "text": "어떻게 도울지 스스로 생각해 보렴."
+    },
+    {
+     "type": "narration",
+     "text": "[L는] 흔들리던 둥지를 떠올렸어요."
+    }
+   ],
+   "narration": {
+    "tone": "calm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "guess",
+    "prompt": "뭉치는 무엇을 할까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "뭉치의 생각",
+    "cast": []
+   },
+   "n": 16
+  },
+  {
+   "act": "결",
+   "beat": "튼튼한 둥지",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "다음 날, [L는] 큰 발로 마른 풀을 모았어요."
+    },
+    {
+     "type": "narration",
+     "text": "높은 가지는 [Q가], 무거운 가지는 [L가]."
+    },
+    {
+     "type": "narration",
+     "text": "둥지는 전보다 훨씬 튼튼해졌답니다."
+    }
+   ],
+   "narration": {
+    "tone": "joyful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "튼튼한 둥지",
+    "cast": []
+   },
+   "n": 17
+  },
+  {
+   "act": "결",
+   "beat": "비바람",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "며칠 뒤 비바람이 몰아쳤어요."
+    },
+    {
+     "type": "narration",
+     "text": "하지만 튼튼한 둥지는 끄떡없었지요."
+    },
+    {
+     "type": "narration",
+     "text": "[L는] 나무 아래서 둥지를 지켜 주었어요."
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "rain",
+     "word": "비바람",
+     "line": 0
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "비바람",
+    "cast": []
+   },
+   "n": 18
+  },
+  {
+   "act": "결",
+   "beat": "작고 큰 친구",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "Q",
+     "text": "[L야], 넌 정말 마음이 큰 친구야."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "L",
+     "text": "너는 작지만 정말 큰 친구야."
+    },
+    {
+     "type": "narration",
+     "text": "둘은 마주 보고 웃었어요."
+    }
+   ],
+   "narration": {
+    "tone": "joyful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "작고 큰 친구",
+    "cast": []
+   },
+   "n": 19
+  },
+  {
+   "act": "결",
+   "beat": "바뀐 후렴",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "이제 [L는] 크게 울부짖지 않아요."
+    },
+    {
+     "type": "narration",
+     "text": "대신 다정하게 이렇게 말하지요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "L",
+     "text": "작은 친구, 큰 고마움!"
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "say-along",
+    "prompt": "다 같이 말해요: \"작은 친구, 큰 고마움!\""
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "바뀐 후렴",
+    "cast": []
+   },
+   "n": 20
+  },
+  {
+   "n": 21,
+   "kind": "end",
+   "lines": [
+    {
+     "type": "title",
+     "text": "끝"
+    }
+   ],
+   "discussion": [
+    {
+     "type": "feeling",
+     "q": "안개 속에서 길을 잃었을 때 [L는] 어떤 마음이었을까요?"
+    },
+    {
+     "type": "reason",
+     "q": "[Q는] 놀림을 받았는데도 왜 [L를] 도와주었을까요?"
+    },
+    {
+     "type": "connect",
+     "q": "나를 도와준 사람에게 어떻게 고마움을 전할 수 있을까요?"
+    }
+   ],
+   "activity": "반딧불이 길 따라가기. 어른이 손전등이나 반짝이는 손가락으로 앞장서면, 아이는 사자처럼 네 발로 살금살금 따라가요. 불빛이 멈추면 '어흥' 대신 '고마워!'"
+  }
+ ]
+}

@@ -88,6 +88,7 @@ Object.assign(SFX, {
   drop: t => { sfxTone(t, 600, 300, .08, 'triangle', .14); return .2; },
   pop: t => { sfxTone(t, 700, 300, .07, 'sine', .25); sfxTone(t + .2, 750, 320, .07, 'sine', .22); return .4; },
   creak: t => { sfxTone(t, 520, 380, .22, 'sawtooth', .04); sfxTone(t + .3, 480, 360, .25, 'sawtooth', .04); return .6; },
+  roar: t => { sfxTone(t, 170, 85, .7, 'sawtooth', .07); sfxNoise(t, .6, 'lowpass', 500, .14); return .8; },
   whee: t => { sfxTone(t, 500, 1300, .5, 'sine', .12); return .6; },
   blow: t => { sfxNoise(t, .7, 'bandpass', 700, .18, .6); return .8; },
   clap: t => { for (let i = 0; i < 8; i++) sfxNoise(t + i * .14 + Math.random() * .04, .05, 'bandpass', 1500, .25, 1.5); return 1.2; }
@@ -147,6 +148,7 @@ function showPage() {
       const pic = c.faces[k] ? `<img src="${c.faces[k]}" alt="">` : `<span aria-hidden="true">${tale.cast.find(q => q.k === k).icon}</span>`;
       return `<span class="who">${pic}${esc(who)}</span>` + all;
     });
+  $t('rText').classList.toggle('end', !!pg.end);
   $t('rNum').textContent = (tp + 1) + ' / ' + tale.pages.length;
   $t('rPrev').disabled = tp === 0;
   $t('rNext').textContent = tp === tale.pages.length - 1 ? '↺' : '›';

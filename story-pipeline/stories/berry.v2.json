@@ -1,0 +1,809 @@
+{
+ "schemaVersion": "1.1",
+ "id": "berry",
+ "title": "[D의] 딸기밭 당번",
+ "subtitle": "내 일은 내가, 끝까지 척척!",
+ "level": 4,
+ "ageRange": "4-7",
+ "readMinutes": 9,
+ "source": {
+  "skeleton": "꼬마 빨간 암탉 · 개미와 베짱이",
+  "label": "옛이야기 「꼬마 빨간 암탉」·이솝 「개미와 베짱이」",
+  "refs": [
+   "영미 옛이야기 「꼬마 빨간 암탉(The Little Red Hen)」(작자 미상, 공유저작물)",
+   "이솝 우화 「개미와 베짱이(The Ant and the Grasshopper)」(공유저작물)"
+  ],
+  "borrowed": "함께 일할 때 맡은 몫을 하지 않으면 거둘 때 몫이 없는 구조, '나중에' 하다가 때를 놓치는 장면",
+  "new": "새 쫓기 당번, 세 번의 '이따가 할게!', 혼내지 않고 묻는 친구, 그림 약속판과 도토리 허수아비를 스스로 만드는 해결, 새들 몫까지 챙기는 결말"
+ },
+ "plan": {
+  "hiddenMoral": "책임: 맡은 일을 끝까지 하면 나도 친구도 함께 웃을 수 있다",
+  "logline": "딸기밭 새 쫓기 당번을 '이따가' 미루다 딸기를 모두 잃은 아기 다람쥐가, 스스로 약속판과 허수아비를 만들어 늦딸기를 지켜 낸다.",
+  "hero": {
+   "key": "D",
+   "want": "친구들과 딸기잼 잔치를 하고 싶다",
+   "flaw": "재미있는 일이 생기면 '이따가 할게!' 하고 미룬다",
+   "change": "할 일을 먼저 하고 놀며, 맡은 일을 끝까지 해낸다"
+  },
+  "refrain": {
+   "before": "이따가 할게!",
+   "after": "내 일은 내가, 끝까지 척척!",
+   "pages": [
+    4,
+    5,
+    6,
+    9,
+    20
+   ]
+  },
+  "ruleOfThree": "도토리 놀이, 낮잠, 나비 쫓기로 세 번 '이따가 할게!'(4~6쪽)",
+  "darkMoment": "친구들 잼 냄비 앞에서 빈 바구니를 쥔 순간(10쪽)",
+  "setupPayoff": [
+   {
+    "setup": 2,
+    "payoff": 9,
+    "what": "날마다 지킬게 → 당번을 잊음"
+   },
+   {
+    "setup": 7,
+    "payoff": 14,
+    "what": "새들이 쪼아 먹음 → 도토리 허수아비"
+   },
+   {
+    "setup": 11,
+    "payoff": 17,
+    "what": "늦딸기 → 빨간 늦딸기"
+   }
+  ],
+  "heroSolves": "잊는 까닭을 스스로 생각해 그림 약속판과 허수아비를 만든다(12~14쪽)"
+ },
+ "cast": [
+  {
+   "key": "D",
+   "base": "다람",
+   "species": "다람쥐",
+   "faceSlot": true,
+   "who": "아이를 추천해요"
+  },
+  {
+   "key": "T",
+   "base": "토순",
+   "species": "토끼",
+   "faceSlot": true,
+   "who": "가족 누구나"
+  },
+  {
+   "key": "G",
+   "base": "곰곰",
+   "species": "아기곰",
+   "faceSlot": true,
+   "who": "아빠를 추천해요"
+  }
+ ],
+ "styleBible": {
+  "promptPrefix": "Children's picture book illustration, soft gouache texture, rounded friendly shapes, warm gentle palette, 16:9 landscape, characters in the lower half, top third kept plain for overlaid text",
+  "negative": "text, letters, watermark, scary faces"
+ },
+ "pages": [
+  {
+   "n": 0,
+   "kind": "cover"
+  },
+  {
+   "act": "기",
+   "beat": "딸기 모종",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "봄날, 세 친구가 딸기 모종을 심었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "G",
+     "text": "딸기가 익으면 딸기잼 잔치를 하자!"
+    },
+    {
+     "type": "narration",
+     "text": "모두 손뼉을 짝짝 쳤어요."
+    }
+   ],
+   "narration": {
+    "tone": "bright",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "clap",
+     "word": "짝짝",
+     "line": 2
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "딸기 모종",
+    "cast": []
+   },
+   "n": 1
+  },
+  {
+   "act": "기",
+   "beat": "당번 정하기",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "T",
+     "text": "나는 물 주기 당번!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "G",
+     "text": "나는 풀 뽑기 당번!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "D",
+     "text": "나는 새 쫓기 당번! 날마다 지킬게!"
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "당번 정하기",
+    "cast": []
+   },
+   "n": 2
+  },
+  {
+   "act": "기",
+   "beat": "씩씩한 첫날",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "첫날, [D*는] 밭가에 서서 꼬리를 흔들었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "D",
+     "text": "훠이훠이! 새들아, 저리 가!"
+    },
+    {
+     "type": "narration",
+     "text": "새들이 포르르 날아갔어요."
+    }
+   ],
+   "narration": {
+    "tone": "bright",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "flutter",
+     "word": "포르르",
+     "line": 2
+    }
+   ],
+   "interaction": {
+    "type": "move",
+    "prompt": "다람이처럼 두 팔을 흔들며 '훠이훠이!' 해 볼까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "씩씩한 첫날",
+    "cast": []
+   },
+   "n": 3
+  },
+  {
+   "act": "승",
+   "beat": "도토리 놀이",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "다음 날, 친구들이 도토리 굴리기를 했어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "D",
+     "text": "조금만 놀고 이따가 할게!"
+    },
+    {
+     "type": "narration",
+     "text": "그런데 이따가는 금방 저녁이 되었지요."
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "도토리 놀이",
+    "cast": []
+   },
+   "n": 4
+  },
+  {
+   "act": "승",
+   "beat": "낮잠",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "그다음 날은 햇살이 솔솔 따뜻했어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "D",
+     "text": "조금만 자고 이따가 할게!"
+    },
+    {
+     "type": "narration",
+     "text": "[D는] 도토리 베개를 베고 쿨쿨."
+    }
+   ],
+   "narration": {
+    "tone": "calm",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "낮잠",
+    "cast": []
+   },
+   "n": 5
+  },
+  {
+   "act": "승",
+   "beat": "노랑나비",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "또 그다음 날은 노랑나비가 날아왔어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "D",
+     "text": "나비만 잡고 이따가 할게!"
+    },
+    {
+     "type": "narration",
+     "text": "[D는] 나비를 따라 멀리멀리."
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "노랑나비",
+    "cast": []
+   },
+   "n": 6
+  },
+  {
+   "act": "승",
+   "beat": "콕콕콕",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "그사이 새들이 딸기밭에 내려앉았어요."
+    },
+    {
+     "type": "narration",
+     "text": "콕콕콕! 빨갛게 익은 딸기를 쪼아 먹었어요."
+    },
+    {
+     "type": "narration",
+     "text": "[D의] 줄에는 딸기가 하나도 안 남았지요."
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "pebble",
+     "word": "콕콕콕",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": "[D의] 줄에는 딸기가 하나도 안 남았지요.",
+   "art": {
+    "scene": "콕콕콕",
+    "cast": []
+   },
+   "n": 7
+  },
+  {
+   "act": "승",
+   "beat": "잼 만드는 날",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "드디어 딸기잼을 만드는 날이 왔어요."
+    },
+    {
+     "type": "narration",
+     "text": "[T의] 줄도, [G의] 줄도 딸기가 가득."
+    },
+    {
+     "type": "narration",
+     "text": "그런데 [D의] 줄은 텅 비어 있었어요."
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "잼 만드는 날",
+    "cast": []
+   },
+   "n": 8
+  },
+  {
+   "act": "전",
+   "beat": "들킨 마음",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "G",
+     "text": "[D야], 너 새 쫓기 당번이었잖아."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "D",
+     "text": "매번 '이따가 할게!' 했어…"
+    },
+    {
+     "type": "narration",
+     "text": "[D는] 고개를 푹 숙였어요."
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "들킨 마음",
+    "cast": []
+   },
+   "n": 9
+  },
+  {
+   "act": "전",
+   "beat": "빈 바구니",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "친구들 냄비에서 달콤한 냄새가 솔솔."
+    },
+    {
+     "type": "narration",
+     "text": "[D는] 빈 바구니만 꼭 쥐고 있었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "D",
+     "text": "내 몫은… 하나도 없어."
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "guess",
+    "prompt": "다람이 마음은 지금 어떨까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "빈 바구니",
+    "cast": []
+   },
+   "n": 10
+  },
+  {
+   "act": "전",
+   "beat": "토순이의 물음",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "T",
+     "text": "딸기는 또 열려. 늦딸기가 남았잖아."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "T",
+     "text": "이번엔 어떻게 해 볼 거야?"
+    },
+    {
+     "type": "narration",
+     "text": "[D는] 꼬리를 꼭 감싸 안고 생각했어요."
+    }
+   ],
+   "narration": {
+    "tone": "calm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "토순이의 물음",
+    "cast": []
+   },
+   "n": 11
+  },
+  {
+   "act": "전",
+   "beat": "왜 잊었을까",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "D",
+     "text": "노는 게 재밌으면 자꾸 잊어버려."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "D",
+     "text": "잊지 않는 방법이 없을까?"
+    },
+    {
+     "type": "narration",
+     "text": "[D는] 넓적한 바위에 그림을 그리기 시작했어요."
+    }
+   ],
+   "narration": {
+    "tone": "puzzled",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": "잊지 않는 방법이 없을까?",
+   "art": {
+    "scene": "왜 잊었을까",
+    "cast": []
+   },
+   "n": 12
+  },
+  {
+   "act": "전",
+   "beat": "그림 약속판",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "해님 그림 옆에는 딸기밭 그림."
+    },
+    {
+     "type": "narration",
+     "text": "달님 그림 옆에는 잠자는 다람쥐 그림."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "D",
+     "text": "아침마다 밭부터, 놀이는 그다음!"
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "count",
+    "prompt": "다람이처럼 하루 순서를 손가락으로 세어 볼까요? 하나, 밭! 둘, 놀이!"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "그림 약속판",
+    "cast": []
+   },
+   "n": 13
+  },
+  {
+   "act": "전",
+   "beat": "딸랑딸랑 허수아비",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "도토리를 매달아 딸랑딸랑 허수아비도 만들었어요."
+    },
+    {
+     "type": "narration",
+     "text": "바람이 불면 딸랑딸랑 소리가 나요."
+    },
+    {
+     "type": "narration",
+     "text": "새들이 깜짝 놀라 다른 곳으로 날아갔어요."
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "pebble",
+     "word": "딸랑딸랑",
+     "line": 0
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "딸랑딸랑 허수아비",
+    "cast": []
+   },
+   "n": 14
+  },
+  {
+   "act": "결",
+   "beat": "매일 아침",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "이제 [D는] 아침마다 약속판을 봐요."
+    },
+    {
+     "type": "narration",
+     "text": "딸기밭을 살피고, 허수아비를 고치고."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "D",
+     "text": "다 했다! 이제 놀아야지!"
+    }
+   ],
+   "narration": {
+    "tone": "bright",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "매일 아침",
+    "cast": []
+   },
+   "n": 15
+  },
+  {
+   "act": "결",
+   "beat": "놀자는 친구",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "G",
+     "text": "[D야], 도토리 굴리기 하자!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "D",
+     "text": "좋아! 밭 한 번 보고 올게!"
+    },
+    {
+     "type": "narration",
+     "text": "[D는] 밭을 먼저 보고 와서 신나게 놀았어요."
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "놀자는 친구",
+    "cast": []
+   },
+   "n": 16
+  },
+  {
+   "act": "결",
+   "beat": "빨간 늦딸기",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "여름 끝, [D의] 줄에 늦딸기가 주렁주렁."
+    },
+    {
+     "type": "narration",
+     "text": "하나도 쪼이지 않고 빨갛게 익었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "T",
+     "text": "와, 제일 크고 빨간 딸기다!"
+    }
+   ],
+   "narration": {
+    "tone": "joyful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "sparkle",
+     "word": "주렁주렁",
+     "line": 0
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "빨간 늦딸기",
+    "cast": []
+   },
+   "n": 17
+  },
+  {
+   "act": "결",
+   "beat": "세 병의 잼",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[D는] 딸기를 따서 잼을 만들었어요."
+    },
+    {
+     "type": "narration",
+     "text": "그리고 작은 병 세 개에 나눠 담았지요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "D",
+     "text": "하나는 [T], 하나는 [G], 하나는 나!"
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "세 병의 잼",
+    "cast": []
+   },
+   "n": 18
+  },
+  {
+   "act": "결",
+   "beat": "새들 몫",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[D는] 잘 익은 딸기 몇 알을 밭가에 놓아두었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "D",
+     "text": "새들아, 이건 너희 몫이야!"
+    },
+    {
+     "type": "narration",
+     "text": "새들이 고맙다는 듯 짹짹 노래했어요."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "chick",
+     "word": "짹짹",
+     "line": 2
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "새들 몫",
+    "cast": []
+   },
+   "n": 19
+  },
+  {
+   "act": "결",
+   "beat": "바뀐 후렴",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "이제 [D는] 맡은 일이 생기면 이렇게 말해요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "D",
+     "text": "내 일은 내가, 끝까지 척척!"
+    },
+    {
+     "type": "narration",
+     "text": "약속판의 해님이 반짝 웃는 것 같아요."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "say-along",
+    "prompt": "다 같이 말해요: \"내 일은 내가, 끝까지 척척!\""
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "바뀐 후렴",
+    "cast": []
+   },
+   "n": 20
+  },
+  {
+   "n": 21,
+   "kind": "end",
+   "lines": [
+    {
+     "type": "title",
+     "text": "끝"
+    }
+   ],
+   "discussion": [
+    {
+     "type": "feeling",
+     "q": "빈 바구니를 들고 있을 때 [D는] 어떤 마음이었을까요?"
+    },
+    {
+     "type": "reason",
+     "q": "[D의] 늦딸기는 어떻게 지킬 수 있었을까요?"
+    },
+    {
+     "type": "connect",
+     "q": "우리 집에서 내가 맡은 일은 무엇인가요?"
+    }
+   ],
+   "activity": "허수아비 놀이. 아이는 허수아비가 되어 두 팔을 벌리고 서요. 어른이 '짹짹' 새가 되어 다가오면 팔을 흔들며 '훠이훠이!' 다섯 번 쫓아내기."
+  }
+ ]
+}

@@ -1,0 +1,792 @@
+{
+ "schemaVersion": "1.1",
+ "id": "sunwind",
+ "title": "해님처럼 따뜻하게",
+ "subtitle": "천천히, 따뜻하게, 같이 놀자",
+ "level": 4,
+ "ageRange": "4-7",
+ "readMinutes": 9,
+ "source": {
+  "skeleton": "해님과 바람",
+  "label": "이솝 「해님과 바람」",
+  "refs": [
+   "이솝 우화 「해님과 바람(The North Wind and the Sun)」(공유저작물)"
+  ],
+  "borrowed": "세게 밀어붙이면 더 움츠러들고, 따뜻하게 기다리면 스스로 마음을 연다는 대비",
+  "new": "놀이터에 온 수줍은 고슴도치와 서두르는 아기 오리, 세 번의 실패, 해님을 보고 배워 자기 방법으로 바꾸는 주인공, 다음 새 친구에게 배운 것을 쓰는 결말"
+ },
+ "plan": {
+  "hiddenMoral": "다정함: 친구의 마음을 열고 싶을 때는 재촉보다 기다림과 따뜻함이 힘이 세다",
+  "logline": "새 친구와 빨리 놀고 싶어 잡아당기고 소리치던 아기 오리가, 해님을 보고 기다리는 법을 배워 수줍은 고슴도치와 친구가 된다.",
+  "hero": {
+   "key": "O",
+   "want": "새 친구와 당장 놀고 싶다",
+   "flaw": "'빨리빨리' 재촉하며 친구 마음을 기다리지 못한다",
+   "change": "조용히 기다리고, 노래하고, 먼저 건네며 천천히 다가간다"
+  },
+  "refrain": {
+   "before": "빨리빨리, 같이 놀자",
+   "after": "천천히, 따뜻하게, 같이 놀자.",
+   "pages": [
+    2,
+    4,
+    6,
+    8,
+    20
+   ]
+  },
+  "ruleOfThree": "잡아당기기, 큰 소리, 데굴데굴 굴리기(4~6쪽)",
+  "darkMoment": "겨우 나온 몽글이가 다시 쏙 들어가 버린 순간(12쪽)",
+  "setupPayoff": [
+   {
+    "setup": 3,
+    "payoff": 15,
+    "what": "동그랗게 만 몸 → 쭉 편 몸"
+   },
+   {
+    "setup": 7,
+    "payoff": 18,
+    "what": "차가운 바람 → 날개로 감싸기"
+   },
+   {
+    "setup": 2,
+    "payoff": 19,
+    "what": "다다다 달려가기 → 달려가지 않고 앉기"
+   }
+  ],
+  "heroSolves": "해님을 보고 배운 것을 스스로 자기 방법으로 바꿔, 조용히 기다리고 노래하고 산딸기를 건넨다(13~15쪽)"
+ },
+ "cast": [
+  {
+   "key": "O",
+   "base": "노랑",
+   "species": "아기 오리",
+   "faceSlot": true,
+   "who": "아이를 추천해요"
+  },
+  {
+   "key": "P",
+   "base": "몽글",
+   "species": "아기 고슴도치",
+   "faceSlot": true,
+   "who": "가족 누구나"
+  },
+  {
+   "key": "S",
+   "base": "해님",
+   "species": "해",
+   "faceSlot": true,
+   "who": "엄마나 아빠를 추천해요"
+  }
+ ],
+ "styleBible": {
+  "promptPrefix": "Children's picture book illustration, soft gouache texture, rounded friendly shapes, warm gentle palette, 16:9 landscape, characters in the lower half, top third kept plain for overlaid text",
+  "negative": "text, letters, watermark, scary faces"
+ },
+ "pages": [
+  {
+   "n": 0,
+   "kind": "cover"
+  },
+  {
+   "act": "기",
+   "beat": "새 친구",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "숲속 놀이터에 새 친구가 왔어요."
+    },
+    {
+     "type": "narration",
+     "text": "[P*였]어요."
+    },
+    {
+     "type": "narration",
+     "text": "[P는] 나무 그늘에 가만히 서 있었지요."
+    }
+   ],
+   "narration": {
+    "tone": "calm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "새 친구",
+    "cast": []
+   },
+   "n": 1
+  },
+  {
+   "act": "기",
+   "beat": "빨리빨리 노랑이",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[O*는] 무엇이든 빨리빨리 하는 친구예요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "안녕! 빨리빨리, 같이 놀자!"
+    },
+    {
+     "type": "narration",
+     "text": "[O가] 다다다 달려갔어요."
+    }
+   ],
+   "narration": {
+    "tone": "bright",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "빨리빨리 노랑이",
+    "cast": []
+   },
+   "n": 2
+  },
+  {
+   "act": "기",
+   "beat": "동글동글",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "깜짝 놀란 [P는] 몸을 동그랗게 말았어요."
+    },
+    {
+     "type": "narration",
+     "text": "뾰족뾰족 밤송이처럼요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "어? 어디 갔어?"
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "동글동글",
+    "cast": []
+   },
+   "n": 3
+  },
+  {
+   "act": "승",
+   "beat": "하나, 잡아당기기",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "빨리빨리, 같이 놀자!"
+    },
+    {
+     "type": "narration",
+     "text": "[O는] 가시를 잡고 쭉 당겼어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "아야, 따가워!"
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "하나, 잡아당기기",
+    "cast": []
+   },
+   "n": 4
+  },
+  {
+   "act": "승",
+   "beat": "둘, 큰 소리",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "이번엔 크게 소리쳤어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "나와! 나와! 놀자고!"
+    },
+    {
+     "type": "narration",
+     "text": "[P는] 더 꽁꽁 말렸지요."
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "move",
+    "prompt": "몽글이처럼 몸을 동그랗게 꽁꽁 말아 볼까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "둘, 큰 소리",
+    "cast": []
+   },
+   "n": 5
+  },
+  {
+   "act": "승",
+   "beat": "셋, 데굴데굴",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[O는] 동그란 몸을 데굴데굴 굴렸어요."
+    },
+    {
+     "type": "narration",
+     "text": "[P는] 더더욱 단단하게 말렸어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "빨리빨리, 같이 놀자니까!"
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "bounce",
+     "word": "데굴데굴",
+     "line": 0
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "셋, 데굴데굴",
+    "cast": []
+   },
+   "n": 6
+  },
+  {
+   "act": "승",
+   "beat": "바람도 휘이잉",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "그때 바람이 휘이잉 불어왔어요."
+    },
+    {
+     "type": "narration",
+     "text": "바람은 더 세게, 더 세게 불었어요."
+    },
+    {
+     "type": "narration",
+     "text": "차가운 바람에 [P는] 더 꽁꽁."
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "blow",
+     "word": "휘이잉",
+     "line": 0
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "바람도 휘이잉",
+    "cast": []
+   },
+   "n": 7
+  },
+  {
+   "act": "승",
+   "beat": "속상한 노랑이",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "빨리빨리, 같이 놀자는데… 왜 나랑 안 놀아 줘?"
+    },
+    {
+     "type": "narration",
+     "text": "[O는] 털썩 주저앉았어요."
+    },
+    {
+     "type": "narration",
+     "text": "두 눈에 눈물이 그렁그렁."
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "속상한 노랑이",
+    "cast": []
+   },
+   "n": 8
+  },
+  {
+   "act": "전",
+   "beat": "해님의 목소리",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "구름 뒤에서 [S가] 빙그레 웃으며 나왔어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "S",
+     "text": "[O야], 내가 하는 걸 한번 보렴."
+    },
+    {
+     "type": "narration",
+     "text": "[O는] 눈물을 닦고 하늘을 올려다보았어요."
+    }
+   ],
+   "narration": {
+    "tone": "calm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "해님의 목소리",
+    "cast": []
+   },
+   "n": 9
+  },
+  {
+   "act": "전",
+   "beat": "따뜻한 햇살",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[S는] 조금도 서두르지 않아요."
+    },
+    {
+     "type": "narration",
+     "text": "따뜻한 빛을 살살, 조금씩 비추었어요."
+    },
+    {
+     "type": "narration",
+     "text": "[P의] 가시가 살짝 풀렸어요."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [
+    {
+     "cue": "sparkle",
+     "word": "살살",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "따뜻한 햇살",
+    "cast": []
+   },
+   "n": 10
+  },
+  {
+   "act": "전",
+   "beat": "빼꼼",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "가시 사이로 까만 코가 빼꼼."
+    },
+    {
+     "type": "narration",
+     "text": "동그란 눈도 반짝 나왔어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "와… 나왔다!"
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "guess",
+    "prompt": "해님은 어떻게 몽글이를 나오게 했을까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "빼꼼",
+    "cast": []
+   },
+   "n": 11
+  },
+  {
+   "act": "전",
+   "beat": "다시 쏙",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "신이 난 [O가] 또 다다다 달려갔어요."
+    },
+    {
+     "type": "narration",
+     "text": "[P는] 다시 쏙 들어가 버렸어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "아, 또 빨리빨리 해 버렸네."
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": "아, 또 빨리빨리 해 버렸네.",
+   "art": {
+    "scene": "다시 쏙",
+    "cast": []
+   },
+   "n": 12
+  },
+  {
+   "act": "전",
+   "beat": "천천히 앉기",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "해님처럼 해 볼까? 천천히, 따뜻하게."
+    },
+    {
+     "type": "narration",
+     "text": "[O는] 조금 떨어진 곳에 조용히 앉았어요."
+    },
+    {
+     "type": "narration",
+     "text": "그리고 기다렸어요. 하나, 둘, 셋…"
+    }
+   ],
+   "narration": {
+    "tone": "calm",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "count",
+    "prompt": "노랑이와 같이 조용히 열까지 세어 볼까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "천천히 앉기",
+    "cast": []
+   },
+   "n": 13
+  },
+  {
+   "act": "전",
+   "beat": "작은 노래",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[O는] 작은 목소리로 노래를 불렀어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "몽글몽글 [P], 천천히 나와도 돼."
+    },
+    {
+     "type": "narration",
+     "text": "가시가 스르르 누웠어요."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "작은 노래",
+    "cast": []
+   },
+   "n": 14
+  },
+  {
+   "act": "전",
+   "beat": "산딸기 하나",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[O는] 산딸기 하나를 살며시 내밀었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "이거 먹을래? 제일 빨간 거야."
+    },
+    {
+     "type": "narration",
+     "text": "동그랗던 [P가] 몸을 쭉 폈어요."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "산딸기 하나",
+    "cast": []
+   },
+   "n": 15
+  },
+  {
+   "act": "결",
+   "beat": "첫 대답",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "P",
+     "text": "고마워. 나는 [P]야."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "P",
+     "text": "사실… 처음 와서 너무 떨렸어."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "그랬구나. 나도 처음엔 떨렸어."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "첫 대답",
+    "cast": []
+   },
+   "n": 16
+  },
+  {
+   "act": "결",
+   "beat": "같이 놀기",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "둘은 천천히 소꿉놀이를 해요."
+    },
+    {
+     "type": "narration",
+     "text": "도토리 그릇에 산딸기를 담고 냠냠."
+    },
+    {
+     "type": "narration",
+     "text": "[P가] 처음으로 까르르 웃었어요."
+    }
+   ],
+   "narration": {
+    "tone": "joyful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "laugh",
+     "word": "까르르",
+     "line": 2
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "같이 놀기",
+    "cast": []
+   },
+   "n": 17
+  },
+  {
+   "act": "결",
+   "beat": "포근한 날개",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "바람이 다시 휘이잉 불어오자"
+    },
+    {
+     "type": "narration",
+     "text": "이번엔 [O가] 날개로 [P를] 포근히 감쌌어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "S",
+     "text": "잘했다, [O야]. 따뜻함은 힘이 세단다."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "포근한 날개",
+    "cast": []
+   },
+   "n": 18
+  },
+  {
+   "act": "결",
+   "beat": "또 다른 새 친구",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "며칠 뒤, 수줍은 아기 달팽이가 놀이터에 왔어요."
+    },
+    {
+     "type": "narration",
+     "text": "[O는] 달려가지 않고 살며시 옆에 앉았지요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "안녕. 천천히 놀아도 돼."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "또 다른 새 친구",
+    "cast": []
+   },
+   "n": 19
+  },
+  {
+   "act": "결",
+   "beat": "바뀐 후렴",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "이제 [O는] 새 친구를 만나면 이렇게 말해요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "O",
+     "text": "천천히, 따뜻하게, 같이 놀자."
+    },
+    {
+     "type": "narration",
+     "text": "해님도 하늘에서 반짝 웃어요."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "say-along",
+    "prompt": "다 같이 말해요: \"천천히, 따뜻하게, 같이 놀자.\""
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "바뀐 후렴",
+    "cast": []
+   },
+   "n": 20
+  },
+  {
+   "n": 21,
+   "kind": "end",
+   "lines": [
+    {
+     "type": "title",
+     "text": "끝"
+    }
+   ],
+   "discussion": [
+    {
+     "type": "feeling",
+     "q": "처음 놀이터에 왔을 때 [P는] 어떤 마음이었을까요?"
+    },
+    {
+     "type": "reason",
+     "q": "바람이 세게 불 때 [P는] 왜 더 꽁꽁 말렸을까요?"
+    },
+    {
+     "type": "connect",
+     "q": "부끄럼 많은 친구와 친해지려면 어떻게 하면 좋을까요?"
+    }
+   ],
+   "activity": "해님과 바람 놀이. 아이가 고슴도치처럼 동그랗게 말아요. 어른이 '휘이잉' 바람 소리를 내면 더 꽁꽁, 손바닥으로 등을 따뜻하게 살살 쓸어 주면 천천히 쭉 펴요."
+  }
+ ]
+}

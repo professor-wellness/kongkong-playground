@@ -1,0 +1,828 @@
+{
+ "schemaVersion": "1.1",
+ "id": "tunnel",
+ "title": "[K의] 일곱 번째 굴",
+ "subtitle": "무너지면 다시, 더 튼튼하게!",
+ "level": 4,
+ "ageRange": "4-7",
+ "readMinutes": 9,
+ "source": {
+  "skeleton": "로버트 브루스와 거미",
+  "label": "스코틀랜드 옛이야기 「브루스 왕과 거미」",
+  "refs": [
+   "스코틀랜드 전설 「로버트 브루스와 거미」, 월터 스콧 『할아버지 이야기(Tales of a Grandfather)』(1828, 공유저작물)",
+   "이솝 우화 「토끼와 거북」(공유저작물)"
+  ],
+  "borrowed": "여섯 번 떨어지고 일곱 번째에 거미줄을 완성하는 거미를 보고 다시 일어서는 장면",
+  "new": "헤엄 못 하는 두더지와 강 건너 수달 친구, 세 번 무너진 굴의 서로 다른 까닭, 실패에서 원인을 찾아 고치는 주인공"
+ },
+ "plan": {
+  "hiddenMoral": "다시 도전: 실패할 때마다 까닭을 찾아 고치면, 결국 해낼 수 있다",
+  "logline": "시냇물 밑으로 굴을 파 친구에게 가려던 아기 두더지가 세 번 무너진 뒤 포기하려다, 일곱 번 만에 거미줄을 완성하는 거미를 보고 다시 도전한다.",
+  "hero": {
+   "key": "K",
+   "want": "시냇물 건너 친구에게 가고 싶다",
+   "flaw": "무너지면 '이제 그만할래' 하고 포기한다",
+   "change": "무너진 까닭을 찾아 고치며 '더 튼튼하게' 다시 한다"
+  },
+  "refrain": {
+   "before": "무너졌다! 이제 그만할래.",
+   "after": "무너지면 다시, 더 튼튼하게!",
+   "pages": [
+    4,
+    6,
+    7,
+    8,
+    15,
+    20
+   ]
+  },
+  "ruleOfThree": "넓게, 얕게, 모래밭 밑으로 판 굴이 세 번 무너진다(4~7쪽)",
+  "darkMoment": "흙투성이로 '나는 안 되나 봐' 하고 주저앉은 순간(8쪽)",
+  "setupPayoff": [
+   {
+    "setup": 2,
+    "payoff": 18,
+    "what": "헤엄 못 함 → 헤엄 대신 굴"
+   },
+   {
+    "setup": 9,
+    "payoff": 19,
+    "what": "끊어진 거미줄 → 이슬 반짝이는 거미줄"
+   },
+   {
+    "setup": 4,
+    "payoff": 13,
+    "what": "무너진 까닭 셋 → 좁게, 깊게, 단단하게"
+   }
+  ],
+  "heroSolves": "거미를 보고 실패한 까닭을 스스로 따져 굴 파는 방법을 고친다(12~14쪽)"
+ },
+ "cast": [
+  {
+   "key": "K",
+   "base": "꼼지",
+   "species": "아기 두더지",
+   "faceSlot": true,
+   "who": "아이를 추천해요"
+  },
+  {
+   "key": "B",
+   "base": "퐁당",
+   "species": "수달",
+   "faceSlot": true,
+   "who": "가족 누구나"
+  }
+ ],
+ "styleBible": {
+  "promptPrefix": "Children's picture book illustration, soft gouache texture, rounded friendly shapes, warm gentle palette, 16:9 landscape, characters in the lower half, top third kept plain for overlaid text",
+  "negative": "text, letters, watermark, scary faces"
+ },
+ "pages": [
+  {
+   "n": 0,
+   "kind": "cover"
+  },
+  {
+   "act": "기",
+   "beat": "시냇물 건너 친구",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "시냇물 이쪽에는 [K*가] 살았어요."
+    },
+    {
+     "type": "narration",
+     "text": "저쪽에는 수달 [B가] 살았지요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "B",
+     "text": "[K야], 이리 건너와! 같이 놀자!"
+    }
+   ],
+   "narration": {
+    "tone": "bright",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "시냇물 건너 친구",
+    "cast": []
+   },
+   "n": 1
+  },
+  {
+   "act": "기",
+   "beat": "헤엄은 못 해도",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "K",
+     "text": "나는 헤엄을 못 쳐."
+    },
+    {
+     "type": "narration",
+     "text": "[K는] 작은 앞발을 내려다보았어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "K",
+     "text": "그 대신 나는 땅을 잘 파지!"
+    }
+   ],
+   "narration": {
+    "tone": "calm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "헤엄은 못 해도",
+    "cast": []
+   },
+   "n": 2
+  },
+  {
+   "act": "기",
+   "beat": "굴을 파자",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "K",
+     "text": "시냇물 밑으로 굴을 파서 갈게!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "B",
+     "text": "우아, 기다릴게!"
+    },
+    {
+     "type": "narration",
+     "text": "[K는] 앞발을 싹싹 비볐어요."
+    }
+   ],
+   "narration": {
+    "tone": "bright",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "move",
+    "prompt": "두더지처럼 두 손으로 흙을 파 볼까요? 파닥파닥!"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "굴을 파자",
+    "cast": []
+   },
+   "n": 3
+  },
+  {
+   "act": "승",
+   "beat": "첫 번째 굴",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[K는] 넓고 크게 굴을 팠어요."
+    },
+    {
+     "type": "narration",
+     "text": "그런데 우르르, 천장이 무너졌어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "K",
+     "text": "무너졌다! 이제 그만할래."
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "crash",
+     "word": "우르르",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "첫 번째 굴",
+    "cast": []
+   },
+   "n": 4
+  },
+  {
+   "act": "승",
+   "beat": "한 번만 더",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "B",
+     "text": "[K야], 괜찮아? 다친 데 없어?"
+    },
+    {
+     "type": "narration",
+     "text": "[K는] 흙을 털고 일어났어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "K",
+     "text": "그래도… 한 번만 더 해 볼까?"
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "한 번만 더",
+    "cast": []
+   },
+   "n": 5
+  },
+  {
+   "act": "승",
+   "beat": "두 번째 굴",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "이번엔 아주 빨리빨리, 얕게 팠어요."
+    },
+    {
+     "type": "narration",
+     "text": "그런데 시냇물이 졸졸 스며들었어요."
+    },
+    {
+     "type": "narration",
+     "text": "축축한 흙이 철퍼덕 무너졌어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "K",
+     "text": "무너졌다! 이제 그만할래."
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "drip",
+     "word": "졸졸",
+     "line": 1
+    },
+    {
+     "cue": "thud",
+     "word": "철퍼덕",
+     "line": 2
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "두 번째 굴",
+    "cast": []
+   },
+   "n": 6
+  },
+  {
+   "act": "승",
+   "beat": "세 번째 굴",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "세 번째는 모래밭 밑으로 팠어요."
+    },
+    {
+     "type": "narration",
+     "text": "모래가 스르르 흘러내려 굴이 막혔어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "K",
+     "text": "무너졌다! 이제 그만할래."
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "pour",
+     "word": "스르르",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "세 번째 굴",
+    "cast": []
+   },
+   "n": 7
+  },
+  {
+   "act": "승",
+   "beat": "털썩",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[K는] 흙투성이로 굴속에 털썩 앉았어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "K",
+     "text": "무너졌다! 이제 그만할래. 나는 안 되나 봐."
+    },
+    {
+     "type": "narration",
+     "text": "멀리서 [B가] 부르는 소리도 들리지 않았어요."
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": "나는 안 되나 봐.",
+   "art": {
+    "scene": "털썩",
+    "cast": []
+   },
+   "n": 8
+  },
+  {
+   "act": "전",
+   "beat": "거미 한 마리",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "굴 입구에 거미 한 마리가 있었어요."
+    },
+    {
+     "type": "narration",
+     "text": "빗방울에 거미줄이 툭 끊어졌어요."
+    },
+    {
+     "type": "narration",
+     "text": "거미는 다시 줄을 타고 올라갔어요."
+    }
+   ],
+   "narration": {
+    "tone": "calm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "거미 한 마리",
+    "cast": []
+   },
+   "n": 9
+  },
+  {
+   "act": "전",
+   "beat": "또 떨어져도",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "한 번, 두 번, 세 번… 거미는 자꾸 떨어졌어요."
+    },
+    {
+     "type": "narration",
+     "text": "그래도 다시, 또다시 올라갔어요."
+    }
+   ],
+   "narration": {
+    "tone": "calm",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "count",
+    "prompt": "거미가 몇 번 올라가는지 세어 볼까요? 하나, 둘, 셋…"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "또 떨어져도",
+    "cast": []
+   },
+   "n": 10
+  },
+  {
+   "act": "전",
+   "beat": "일곱 번째 거미줄",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "네 번, 다섯 번, 여섯 번."
+    },
+    {
+     "type": "narration",
+     "text": "그리고 일곱 번째!"
+    },
+    {
+     "type": "narration",
+     "text": "드디어 동그란 거미줄이 완성됐어요."
+    }
+   ],
+   "narration": {
+    "tone": "joyful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "sparkle",
+     "word": "일곱 번째",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "일곱 번째 거미줄",
+    "cast": []
+   },
+   "n": 11
+  },
+  {
+   "act": "전",
+   "beat": "꼼지의 깨달음",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "K",
+     "text": "거미도 여섯 번이나 떨어졌구나."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "K",
+     "text": "그런데 매번 조금씩 다르게 했어."
+    },
+    {
+     "type": "narration",
+     "text": "[K는] 무너진 굴 세 개를 하나씩 떠올렸어요."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "꼼지의 깨달음",
+    "cast": []
+   },
+   "n": 12
+  },
+  {
+   "act": "전",
+   "beat": "무너진 까닭",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "K",
+     "text": "첫 번째는 너무 넓었고,"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "K",
+     "text": "두 번째는 너무 얕았고, 세 번째는 모래였어."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "K",
+     "text": "그럼 좁게, 깊게, 단단한 흙으로!"
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "guess",
+    "prompt": "꼼지는 이번엔 어떻게 팔까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "무너진 까닭",
+    "cast": []
+   },
+   "n": 13
+  },
+  {
+   "act": "전",
+   "beat": "더 튼튼하게",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[K는] 나무뿌리로 천장을 받쳤어요."
+    },
+    {
+     "type": "narration",
+     "text": "조약돌을 꾹꾹 박아 벽도 다졌지요."
+    },
+    {
+     "type": "narration",
+     "text": "천천히, 차근차근, 더 튼튼하게."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "pebble",
+     "word": "꾹꾹",
+     "line": 1
+    }
+   ],
+   "interaction": {
+    "type": "move",
+    "prompt": "벽을 다지듯 주먹으로 바닥을 콩콩 두드려 볼까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "더 튼튼하게",
+    "cast": []
+   },
+   "n": 14
+  },
+  {
+   "act": "결",
+   "beat": "또 무너져도",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "그래도 굴은 또 조금 무너졌어요. 네 번째."
+    },
+    {
+     "type": "narration",
+     "text": "다섯 번째, 여섯 번째… 그때마다 고쳤어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "K",
+     "text": "무너지면 다시, 더 튼튼하게!"
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "thud",
+     "word": "무너졌어요",
+     "line": 0
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "또 무너져도",
+    "cast": []
+   },
+   "n": 15
+  },
+  {
+   "act": "결",
+   "beat": "일곱 번째 굴",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "일곱 번째 굴은 길고 단단했어요."
+    },
+    {
+     "type": "narration",
+     "text": "머리 위로 시냇물이 졸졸 흘렀지만"
+    },
+    {
+     "type": "narration",
+     "text": "굴은 끄떡없었답니다."
+    }
+   ],
+   "narration": {
+    "tone": "calm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "drip",
+     "word": "졸졸",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "일곱 번째 굴",
+    "cast": []
+   },
+   "n": 16
+  },
+  {
+   "act": "결",
+   "beat": "빛이다!",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "흙을 한 번 더 팠더니 빛이 쏟아졌어요."
+    },
+    {
+     "type": "narration",
+     "text": "쏙! [K의] 코가 땅 위로 나왔어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "B",
+     "text": "[K야]! 정말 건너왔구나!"
+    }
+   ],
+   "narration": {
+    "tone": "joyful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "pop",
+     "word": "쏙",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "빛이다!",
+    "cast": []
+   },
+   "n": 17
+  },
+  {
+   "act": "결",
+   "beat": "얼싸안고",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "두 친구는 얼싸안고 빙글빙글 돌았어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "B",
+     "text": "헤엄 대신 굴이라니, 최고다!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "K",
+     "text": "일곱 번 만에 해냈어!"
+    }
+   ],
+   "narration": {
+    "tone": "joyful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "laugh",
+     "word": "빙글빙글",
+     "line": 0
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "얼싸안고",
+    "cast": []
+   },
+   "n": 18
+  },
+  {
+   "act": "결",
+   "beat": "거미에게 인사",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "굴 입구 거미줄에 이슬이 반짝반짝."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "K",
+     "text": "고마워, 거미야. 네 덕분이야."
+    },
+    {
+     "type": "narration",
+     "text": "거미는 대답 대신 줄을 살랑 흔들었어요."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "거미에게 인사",
+    "cast": []
+   },
+   "n": 19
+  },
+  {
+   "act": "결",
+   "beat": "바뀐 후렴",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "이제 시냇물 밑에는 튼튼한 굴이 있어요."
+    },
+    {
+     "type": "narration",
+     "text": "[K는] 무언가 무너질 때마다 이렇게 말해요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "K",
+     "text": "무너지면 다시, 더 튼튼하게!"
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "say-along",
+    "prompt": "다 같이 말해요: \"무너지면 다시, 더 튼튼하게!\""
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "바뀐 후렴",
+    "cast": []
+   },
+   "n": 20
+  },
+  {
+   "n": 21,
+   "kind": "end",
+   "lines": [
+    {
+     "type": "title",
+     "text": "끝"
+    }
+   ],
+   "discussion": [
+    {
+     "type": "feeling",
+     "q": "굴이 세 번이나 무너졌을 때 [K는] 어떤 마음이었을까요?"
+    },
+    {
+     "type": "reason",
+     "q": "거미를 보고 [K는] 무엇을 알게 되었을까요?"
+    },
+    {
+     "type": "connect",
+     "q": "잘 안 됐지만 다시 해서 해낸 일이 있나요?"
+    }
+   ],
+   "activity": "두더지 굴 지나가기. 이불이나 의자 밑으로 굴을 만들고 엎드려 기어서 지나가요. 한 번 지나갈 때마다 '더 튼튼하게!' 외치며 일곱 번!"
+  }
+ ]
+}

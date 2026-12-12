@@ -239,7 +239,8 @@
           <li>글꼴: 주아체, 우아한형제들 (SIL OFL 1.1)</li>
           <li>효과음: ZzFX (MIT) · 폭죽: canvas-confetti (ISC)</li>
           <li>떨림 줄이기: 1-Euro 필터 (Casiez 외, 2012)</li>
-          <li>동화·그림·마스코트 콩콩이는 이 앱을 위해 새로 만들었어요.</li>
+          <li>동화 뼈대: 이솝 우화, 그림 형제, 안데르센, 한국 전래동화 등 저작권이 끝난 옛이야기</li>
+          <li>동화 글·그림·마스코트 콩콩이는 이 앱을 위해 새로 만들었어요.</li>
         </ul></section>`;
     const P = $('parentBody');
     P.querySelectorAll('[data-use]').forEach(b => b.addEventListener('click', () => { STORE.use(b.dataset.use); renderParent(); }));

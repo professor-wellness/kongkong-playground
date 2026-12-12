@@ -1,0 +1,800 @@
+{
+ "schemaVersion": "1.1",
+ "id": "dewdrop",
+ "title": "[W의] 한 방울 해바라기",
+ "subtitle": "천천히, 그래도 매일매일!",
+ "level": 4,
+ "ageRange": "4-7",
+ "readMinutes": 9,
+ "source": {
+  "skeleton": "토끼와 거북 · 개미와 베짱이",
+  "label": "이솝 「토끼와 거북」·「개미와 베짱이」",
+  "refs": [
+   "이솝 우화 「토끼와 거북(The Tortoise and the Hare)」(공유저작물)",
+   "이솝 우화 「개미와 베짱이(The Ant and the Grasshopper)」(공유저작물)"
+  ],
+  "borrowed": "빠르지만 미루는 친구와 느리지만 날마다 하는 친구의 대비, 미리 준비한 쪽이 어려운 때를 견디는 구조",
+  "new": "해바라기 씨앗 두 알, 이슬 한 방울, 가뭄을 이기는 이슬 길 발명, 빠른 친구와 느린 친구가 서로의 장점으로 돕는 결말"
+ },
+ "plan": {
+  "hiddenMoral": "꾸준함: 느려도 날마다 조금씩 하면 큰 것을 이룰 수 있다",
+  "logline": "자기가 너무 느리다고 속상한 아기 달팽이가 날마다 이슬 한 방울씩 해바라기를 돌보고, 가뭄이 오자 이슬 길을 만들어 친구의 꽃까지 살린다.",
+  "hero": {
+   "key": "W",
+   "want": "해바라기를 크게 키우고 싶다",
+   "flaw": "'나는 너무 느려' 하며 스스로를 작게 여긴다",
+   "change": "느린 자기 방식을 자랑스럽게 여기고 친구에게 나눈다"
+  },
+  "refrain": {
+   "before": "나는 너무 느려",
+   "after": "천천히, 그래도 매일매일!",
+   "pages": [
+    3,
+    4,
+    9,
+    12,
+    20
+   ]
+  },
+  "ruleOfThree": "졸린 아침, 놀자는 친구, 뜨거운 날에도 물을 준다(7~9쪽)",
+  "darkMoment": "가뭄에 이슬 한 방울로는 모자라 '어떡하지?' 하는 날(12쪽)",
+  "setupPayoff": [
+   {
+    "setup": 4,
+    "payoff": 14,
+    "what": "이슬 한 방울 → 풀잎 이슬을 모은 이슬 길"
+   },
+   {
+    "setup": 1,
+    "payoff": 17,
+    "what": "누구 꽃이 더 큰지 → 숲 최고의 해바라기"
+   },
+   {
+    "setup": 5,
+    "payoff": 11,
+    "what": "물은 내일 → 말라 버린 해바라기"
+   }
+  ],
+  "heroSolves": "밤새 풀잎을 보다가 스스로 이슬 길을 생각해 내고 만든다(13~14쪽)"
+ },
+ "cast": [
+  {
+   "key": "W",
+   "base": "꼬물",
+   "species": "달팽이",
+   "faceSlot": true,
+   "who": "아이를 추천해요"
+  },
+  {
+   "key": "T",
+   "base": "토순",
+   "species": "토끼",
+   "faceSlot": true,
+   "who": "가족 누구나"
+  },
+  {
+   "key": "Q",
+   "base": "짹짹",
+   "species": "참새",
+   "faceSlot": true,
+   "who": "가족 누구나"
+  }
+ ],
+ "styleBible": {
+  "promptPrefix": "Children's picture book illustration, soft gouache texture, rounded friendly shapes, warm gentle palette, 16:9 landscape, characters in the lower half, top third kept plain for overlaid text",
+  "negative": "text, letters, watermark, scary faces"
+ },
+ "pages": [
+  {
+   "n": 0,
+   "kind": "cover"
+  },
+  {
+   "act": "기",
+   "beat": "씨앗 두 알",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "봄날, [Q가] 해바라기 씨앗 두 알을 물어 왔어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "Q",
+     "text": "한 알은 [W], 한 알은 [T] 거야!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "Q",
+     "text": "여름에 누구 꽃이 더 큰지 보자!"
+    }
+   ],
+   "narration": {
+    "tone": "bright",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "씨앗 두 알",
+    "cast": []
+   },
+   "n": 1
+  },
+  {
+   "act": "기",
+   "beat": "깡충깡충 심기",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[T는] 깡충깡충, 눈 깜짝할 새 씨앗을 심었어요."
+    },
+    {
+     "type": "narration",
+     "text": "물도 한 바가지 콸콸 부었지요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "T",
+     "text": "다 했다! 이제 놀아야지!"
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "pour",
+     "word": "콸콸",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "깡충깡충 심기",
+    "cast": []
+   },
+   "n": 2
+  },
+  {
+   "act": "기",
+   "beat": "꼬물꼬물 심기",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[W는] 꼬물꼬물, 한참 걸려 씨앗을 심었어요."
+    },
+    {
+     "type": "narration",
+     "text": "해가 벌써 언덕 너머로 넘어갔지요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "W",
+     "text": "나는 너무 느려…"
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "꼬물꼬물 심기",
+    "cast": []
+   },
+   "n": 3
+  },
+  {
+   "act": "기",
+   "beat": "이슬 한 방울",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "다음 날 아침, 풀잎마다 이슬이 반짝."
+    },
+    {
+     "type": "narration",
+     "text": "[W는] 도토리 모자에 이슬을 한 방울 담았어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "W",
+     "text": "나는 너무 느려도, 한 방울은 줄 수 있어."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "move",
+    "prompt": "두 손을 오목하게 모아 이슬을 받는 흉내를 내 볼까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "이슬 한 방울",
+    "cast": []
+   },
+   "n": 4
+  },
+  {
+   "act": "승",
+   "beat": "내일 주지 뭐",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[T는] 그날도 깡충깡충 놀러 다녔어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "T",
+     "text": "물은 내일 주지 뭐!"
+    },
+    {
+     "type": "narration",
+     "text": "[T의] 씨앗 자리는 바짝바짝 말라 갔어요."
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "내일 주지 뭐",
+    "cast": []
+   },
+   "n": 5
+  },
+  {
+   "act": "승",
+   "beat": "새싹",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "열흘 뒤, [W의] 자리에서 새싹이 쏙!"
+    },
+    {
+     "type": "narration",
+     "text": "[T의] 자리에서도 겨우 쏙."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "T",
+     "text": "봐, 나도 났어! 물은 안 줘도 돼."
+    }
+   ],
+   "narration": {
+    "tone": "bright",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "sprout",
+     "word": "쏙",
+     "line": 0
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "새싹",
+    "cast": []
+   },
+   "n": 6
+  },
+  {
+   "act": "승",
+   "beat": "졸린 아침",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "어느 날은 아침부터 졸음이 쏟아졌어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "W",
+     "text": "오늘만 쉴까… 아니야, 한 방울만!"
+    },
+    {
+     "type": "narration",
+     "text": "[W는] 눈을 비비며 언덕을 올랐어요."
+    }
+   ],
+   "narration": {
+    "tone": "calm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "졸린 아침",
+    "cast": []
+   },
+   "n": 7
+  },
+  {
+   "act": "승",
+   "beat": "놀자는 친구",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "T",
+     "text": "[W야], 같이 술래잡기 하자!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "W",
+     "text": "좋아! 물 주고 바로 갈게."
+    },
+    {
+     "type": "narration",
+     "text": "[W는] 물을 주고 나서 신나게 놀았답니다."
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "놀자는 친구",
+    "cast": []
+   },
+   "n": 8
+  },
+  {
+   "act": "승",
+   "beat": "뜨거운 날",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "해님이 쨍쨍, 땅이 뜨거운 날이었어요."
+    },
+    {
+     "type": "narration",
+     "text": "[W의] 걸음은 더 느려졌어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "W",
+     "text": "나는 너무 느려… 그래도 한 방울!"
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "move",
+    "prompt": "꼬물이처럼 아주아주 천천히 걸어 볼까요? 꼬물꼬물!"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "뜨거운 날",
+    "cast": []
+   },
+   "n": 9
+  },
+  {
+   "act": "승",
+   "beat": "자라는 키",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[W의] 해바라기는 날마다 손가락만큼 자랐어요."
+    },
+    {
+     "type": "narration",
+     "text": "[T의] 해바라기는 고개를 푹 숙였어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "T",
+     "text": "어? 내 꽃은 왜 이러지?"
+    }
+   ],
+   "narration": {
+    "tone": "puzzled",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "자라는 키",
+    "cast": []
+   },
+   "n": 10
+  },
+  {
+   "act": "전",
+   "beat": "가뭄",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "여름이 되자 비가 한 방울도 오지 않았어요."
+    },
+    {
+     "type": "narration",
+     "text": "[T의] 해바라기 잎이 바스락 말라 버렸어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "T",
+     "text": "으앙, 내 해바라기!"
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "가뭄",
+    "cast": []
+   },
+   "n": 11
+  },
+  {
+   "act": "전",
+   "beat": "꼬물이의 걱정",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[W의] 해바라기도 목이 말라 보였어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "W",
+     "text": "이슬 한 방울로는 모자라."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "W",
+     "text": "나는 너무 느려… 어떡하지?"
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "꼬물이의 걱정",
+    "cast": []
+   },
+   "n": 12
+  },
+  {
+   "act": "전",
+   "beat": "풀잎 이슬",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "그날 밤 [W는] 잠들지 않고 풀잎을 보았어요."
+    },
+    {
+     "type": "narration",
+     "text": "풀잎마다 이슬이 또르르 맺혔어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "W",
+     "text": "풀잎을 모으면 이슬도 모이겠다!"
+    }
+   ],
+   "narration": {
+    "tone": "calm",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "guess",
+    "prompt": "꼬물이는 무엇을 생각해 냈을까요?"
+   },
+   "turnHook": "풀잎을 모으면 이슬도 모이겠다!",
+   "art": {
+    "scene": "풀잎 이슬",
+    "cast": []
+   },
+   "n": 13
+  },
+  {
+   "act": "전",
+   "beat": "이슬 길",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[W는] 넓은 잎을 비스듬히 줄줄이 세웠어요."
+    },
+    {
+     "type": "narration",
+     "text": "이슬이 쪼르르 굴러 꽃 밑으로 모였어요."
+    },
+    {
+     "type": "narration",
+     "text": "천천히, 하나씩, 밤마다 잎 하나씩 더."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "drip",
+     "word": "쪼르르",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "이슬 길",
+    "cast": []
+   },
+   "n": 14
+  },
+  {
+   "act": "전",
+   "beat": "토순이도 함께",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "T",
+     "text": "[W야], 나도 도울래. 나는 빠르잖아!"
+    },
+    {
+     "type": "narration",
+     "text": "[T는] 깡충깡충 넓은 잎을 날라 왔어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "W",
+     "text": "좋아! 그럼 나는 꼼꼼하게 세울게."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "move",
+    "prompt": "토순이처럼 깡충, 꼬물이처럼 꼬물! 번갈아 해 볼까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "토순이도 함께",
+    "cast": []
+   },
+   "n": 15
+  },
+  {
+   "act": "전",
+   "beat": "새 씨앗",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[T는] 남은 씨앗을 다시 심었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "T",
+     "text": "이번엔 날마다 한 방울씩 줄 거야."
+    },
+    {
+     "type": "narration",
+     "text": "둘은 날마다 이슬 길을 돌보았지요."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "새 씨앗",
+    "cast": []
+   },
+   "n": 16
+  },
+  {
+   "act": "결",
+   "beat": "가장 큰 해바라기",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "늦여름, [W의] 해바라기가 활짝 피었어요."
+    },
+    {
+     "type": "narration",
+     "text": "숲에서 제일 키가 크고 환한 꽃이었지요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "Q",
+     "text": "와! 우리 숲 최고의 해바라기야!"
+    }
+   ],
+   "narration": {
+    "tone": "joyful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "sparkle",
+     "word": "활짝",
+     "line": 0
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "가장 큰 해바라기",
+    "cast": []
+   },
+   "n": 17
+  },
+  {
+   "act": "결",
+   "beat": "작은 새 꽃",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "그 옆에서 [T의] 새 해바라기도 쑥쑥."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "T",
+     "text": "느려도 날마다 하니까 되는구나!"
+    },
+    {
+     "type": "narration",
+     "text": "[W는] 빙그레 웃었어요."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "작은 새 꽃",
+    "cast": []
+   },
+   "n": 18
+  },
+  {
+   "act": "결",
+   "beat": "씨앗 나누기",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "가을, 해바라기에 씨앗이 까맣게 가득 찼어요."
+    },
+    {
+     "type": "narration",
+     "text": "[W는] 친구들에게 씨앗을 한 알씩 나눠 주었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "W",
+     "text": "날마다 한 방울씩, 잊지 마!"
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "씨앗 나누기",
+    "cast": []
+   },
+   "n": 19
+  },
+  {
+   "act": "결",
+   "beat": "바뀐 후렴",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "이제 [W는] 느린 게 하나도 부끄럽지 않아요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "W",
+     "text": "천천히, 그래도 매일매일!"
+    },
+    {
+     "type": "narration",
+     "text": "언덕 위 해바라기들이 고개를 끄덕끄덕."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "say-along",
+    "prompt": "다 같이 말해요: \"천천히, 그래도 매일매일!\""
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "바뀐 후렴",
+    "cast": []
+   },
+   "n": 20
+  },
+  {
+   "n": 21,
+   "kind": "end",
+   "lines": [
+    {
+     "type": "title",
+     "text": "끝"
+    }
+   ],
+   "discussion": [
+    {
+     "type": "feeling",
+     "q": "해바라기가 말라 버렸을 때 [T는] 어떤 마음이었을까요?"
+    },
+    {
+     "type": "reason",
+     "q": "[W의] 해바라기는 왜 가장 크게 자랐을까요?"
+    },
+    {
+     "type": "connect",
+     "q": "나는 날마다 조금씩 하는 일이 있나요?"
+    }
+   ],
+   "activity": "이슬 나르기. 숟가락에 콩 한 알을 올리고 천천히 걸어 화분(또는 그릇)까지 옮겨요. 떨어뜨리지 않고 다섯 번!"
+  }
+ ]
+}

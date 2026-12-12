@@ -1,0 +1,829 @@
+{
+ "schemaVersion": "1.1",
+ "id": "bridge",
+ "title": "콩닥콩닥 외나무다리",
+ "subtitle": "콩닥콩닥, 그래도 한 걸음!",
+ "level": 4,
+ "ageRange": "4-7",
+ "readMinutes": 9,
+ "source": {
+  "skeleton": "염소 삼형제",
+  "label": "노르웨이 옛이야기 「염소 삼형제」",
+  "refs": [
+   "노르웨이 옛이야기 「염소 삼형제(De tre bukkene Bruse)」, 아스비에른센·모에 민담집(1840년대, 공유저작물)"
+  ],
+  "borrowed": "다리 밑 무서운 존재와 세 번 건너기를 시도하는 구조",
+  "new": "괴물이 아니라 다쳐서 투덜대는 두꺼비, 친구의 모자를 위해 첫 발을 내딛는 용기, 다가가 묻고 약속으로 푸는 결말"
+ },
+ "plan": {
+  "hiddenMoral": "용기: 무서워도 한 걸음 내딛고 다가가 물어보면, 무서운 것이 달라 보인다",
+  "logline": "다리 밑 두꺼비가 무서워 딸기 언덕에 못 가던 아기 고양이가, 친구의 모자를 찾으러 처음으로 다리를 건너고 두꺼비의 진짜 사정을 알게 된다.",
+  "hero": {
+   "key": "N",
+   "want": "딸기 언덕에 가고 싶다",
+   "flaw": "무서우면 '못 가' 하고 멈춰 버린다",
+   "change": "콩닥거려도 한 걸음 내딛고, 무서운 상대에게 먼저 묻는다"
+  },
+  "refrain": {
+   "before": "콩닥콩닥, 무서워서 못 가.",
+   "after": "콩닥콩닥, 그래도 한 걸음!",
+   "pages": [
+    3,
+    5,
+    8,
+    10,
+    11,
+    20
+   ]
+  },
+  "ruleOfThree": "뛰어 건너기, 살금살금 건너기, 징검돌 건너기 모두 실패(4~7쪽)",
+  "darkMoment": "모자를 찾으러 흔들리는 다리에 첫 발을 올리는 순간(11쪽)",
+  "setupPayoff": [
+   {
+    "setup": 2,
+    "payoff": 13,
+    "what": "괴물처럼 무섭다던 두꺼비 → 다친 발"
+   },
+   {
+    "setup": 1,
+    "payoff": 18,
+    "what": "딸기 언덕 → 나눠 드린 딸기"
+   },
+   {
+    "setup": 4,
+    "payoff": 14,
+    "what": "쿵쾅거림 → 발이 욱신"
+   }
+  ],
+  "heroSolves": "무서워도 다가가 '다치셨어요?' 하고 물어 사정을 알아내고, 살금살금 건너기와 딸기 나누기를 제안한다(13~15쪽)"
+ },
+ "cast": [
+  {
+   "key": "N",
+   "base": "나비",
+   "species": "아기 고양이",
+   "faceSlot": true,
+   "who": "아이를 추천해요"
+  },
+  {
+   "key": "P",
+   "base": "삐약",
+   "species": "병아리",
+   "faceSlot": true,
+   "who": "가족 누구나"
+  },
+  {
+   "key": "B",
+   "base": "투덜",
+   "species": "두꺼비",
+   "faceSlot": true,
+   "who": "아빠나 할아버지를 추천해요"
+  }
+ ],
+ "styleBible": {
+  "promptPrefix": "Children's picture book illustration, soft gouache texture, rounded friendly shapes, warm gentle palette, 16:9 landscape, characters in the lower half, top third kept plain for overlaid text",
+  "negative": "text, letters, watermark, scary faces"
+ },
+ "pages": [
+  {
+   "n": 0,
+   "kind": "cover"
+  },
+  {
+   "act": "기",
+   "beat": "딸기 언덕",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "시냇물 건너편에 빨간 딸기 언덕이 있었어요."
+    },
+    {
+     "type": "narration",
+     "text": "[N*와] [P는] 침을 꼴깍 삼켰지요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "P",
+     "text": "우리 딸기 따러 가자!"
+    }
+   ],
+   "narration": {
+    "tone": "bright",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "딸기 언덕",
+    "cast": []
+   },
+   "n": 1
+  },
+  {
+   "act": "기",
+   "beat": "외나무다리",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "시냇물 위에는 좁은 외나무다리 하나뿐."
+    },
+    {
+     "type": "narration",
+     "text": "다리 밑에는 [B*가] 산대요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "P",
+     "text": "괴물처럼 무섭대!"
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "외나무다리",
+    "cast": []
+   },
+   "n": 2
+  },
+  {
+   "act": "기",
+   "beat": "콩닥콩닥",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[N의] 가슴이 콩닥콩닥 뛰었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "N",
+     "text": "콩닥콩닥, 무서워서 못 가."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "P",
+     "text": "그럼 내가 먼저 갈게!"
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [
+    {
+     "cue": "heartbeat",
+     "word": "콩닥콩닥",
+     "line": 0
+    }
+   ],
+   "interaction": {
+    "type": "move",
+    "prompt": "가슴에 손을 대고 콩닥콩닥 느껴 볼까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "콩닥콩닥",
+    "cast": []
+   },
+   "n": 3
+  },
+  {
+   "act": "승",
+   "beat": "다다다 뛰기",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[P는] 다다다 다리를 뛰어 건너려 했어요."
+    },
+    {
+     "type": "narration",
+     "text": "쿵쾅쿵쾅!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "B",
+     "text": "누가 내 다리를 쿵쾅거리느냐!"
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "step",
+     "word": "쿵쾅쿵쾅",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "다다다 뛰기",
+    "cast": []
+   },
+   "n": 4
+  },
+  {
+   "act": "승",
+   "beat": "도망",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[P는] 깜짝 놀라 뒤돌아 뛰어왔어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "P",
+     "text": "정말 큰 목소리야!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "N",
+     "text": "콩닥콩닥, 무서워서 못 가."
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "도망",
+    "cast": []
+   },
+   "n": 5
+  },
+  {
+   "act": "승",
+   "beat": "살금살금",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "이번엔 [N가] 발끝으로 살금살금 걸었어요."
+    },
+    {
+     "type": "narration",
+     "text": "그런데 코가 간질간질… 에취!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "B",
+     "text": "누구냐!"
+    },
+    {
+     "type": "narration",
+     "text": "[N는] 후다닥 도망쳤어요."
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "sneeze",
+     "word": "에취",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "살금살금",
+    "cast": []
+   },
+   "n": 6
+  },
+  {
+   "act": "승",
+   "beat": "징검돌",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "P",
+     "text": "그럼 다리 말고 돌을 밟고 가자!"
+    },
+    {
+     "type": "narration",
+     "text": "둘은 미끄러운 돌 위로 폴짝 뛰었어요."
+    },
+    {
+     "type": "narration",
+     "text": "첨벙! 둘 다 발이 흠뻑 젖었지요."
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "splash",
+     "word": "첨벙",
+     "line": 2
+    }
+   ],
+   "interaction": {
+    "type": "move",
+    "prompt": "징검돌을 건너듯 폴짝폴짝 뛰어 볼까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "징검돌",
+    "cast": []
+   },
+   "n": 7
+  },
+  {
+   "act": "승",
+   "beat": "젖은 발",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "둘은 시냇가에 앉아 발을 털었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "N",
+     "text": "콩닥콩닥, 무서워서 못 가."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "P",
+     "text": "딸기는 못 먹겠다…"
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "젖은 발",
+    "cast": []
+   },
+   "n": 8
+  },
+  {
+   "act": "전",
+   "beat": "휘잉, 모자",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "그때 휘잉, 바람이 불었어요."
+    },
+    {
+     "type": "narration",
+     "text": "[P의] 분홍 모자가 훨훨 날아갔어요."
+    },
+    {
+     "type": "narration",
+     "text": "모자는 다리 한가운데에 툭 걸렸어요."
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "blow",
+     "word": "휘잉",
+     "line": 0
+    }
+   ],
+   "interaction": null,
+   "turnHook": "모자는 다리 한가운데에 툭 걸렸어요.",
+   "art": {
+    "scene": "휘잉, 모자",
+    "cast": []
+   },
+   "n": 9
+  },
+  {
+   "act": "전",
+   "beat": "삐약이의 눈물",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "P",
+     "text": "할머니가 주신 모자야…"
+    },
+    {
+     "type": "narration",
+     "text": "[P는] 엉엉 울었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "N",
+     "text": "콩닥콩닥, 무서워서 못 가. 그래도…"
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "삐약이의 눈물",
+    "cast": []
+   },
+   "n": 10
+  },
+  {
+   "act": "전",
+   "beat": "첫 발",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[N는] 한 발을 다리에 올렸어요."
+    },
+    {
+     "type": "narration",
+     "text": "다리가 흔들, 가슴이 콩닥, 무릎이 후들."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "N",
+     "text": "콩닥콩닥… 그래도 한 걸음!"
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [
+    {
+     "cue": "heartbeat",
+     "word": "콩닥",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "첫 발",
+    "cast": []
+   },
+   "n": 11
+  },
+  {
+   "act": "전",
+   "beat": "다리 한가운데",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "한 걸음, 또 한 걸음."
+    },
+    {
+     "type": "narration",
+     "text": "[N는] 마침내 모자를 집어 들었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "B",
+     "text": "거기 누구냐!"
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "count",
+    "prompt": "나비와 함께 한 걸음씩 세어 볼까요? 하나, 둘, 셋!"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "다리 한가운데",
+    "cast": []
+   },
+   "n": 12
+  },
+  {
+   "act": "전",
+   "beat": "다리 밑의 두꺼비",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "다리 밑에서 커다란 두꺼비가 엉금엉금 나왔어요."
+    },
+    {
+     "type": "narration",
+     "text": "무서운 얼굴… 그런데 발에 붕대를 감고 있었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "N",
+     "text": "다리를… 다치셨어요?"
+    }
+   ],
+   "narration": {
+    "tone": "calm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "다리 밑의 두꺼비",
+    "cast": []
+   },
+   "n": 13
+  },
+  {
+   "act": "전",
+   "beat": "투덜이의 사정",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "B",
+     "text": "그래. 다리가 쿵쾅대면 발이 욱신거려."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "B",
+     "text": "밤에도 잠을 못 자서 자꾸 화가 났단다."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "B",
+     "text": "아무도 나를 보러 오지 않고…"
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "guess",
+    "prompt": "투덜이는 왜 자꾸 화를 냈을까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "투덜이의 사정",
+    "cast": []
+   },
+   "n": 14
+  },
+  {
+   "act": "전",
+   "beat": "나비의 생각",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "N",
+     "text": "그럼 우리가 살금살금 건널게요!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "N",
+     "text": "그리고 딸기도 나눠 드릴게요."
+    },
+    {
+     "type": "narration",
+     "text": "[B의] 눈이 동그래졌어요."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "나비의 생각",
+    "cast": []
+   },
+   "n": 15
+  },
+  {
+   "act": "결",
+   "beat": "약속",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "B",
+     "text": "정말이냐? 고맙구나, 꼬마 고양이야."
+    },
+    {
+     "type": "narration",
+     "text": "[N는] 모자를 들고 사뿐사뿐 돌아왔어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "P",
+     "text": "[N야], 너 정말 용감하다!"
+    }
+   ],
+   "narration": {
+    "tone": "joyful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "step",
+     "word": "사뿐사뿐",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "약속",
+    "cast": []
+   },
+   "n": 16
+  },
+  {
+   "act": "결",
+   "beat": "살금살금 건너기",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "둘은 손을 잡고 살금살금 다리를 건넜어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "B",
+     "text": "그래, 그렇게 사뿐사뿐."
+    },
+    {
+     "type": "narration",
+     "text": "다리는 하나도 쿵쾅대지 않았어요."
+    }
+   ],
+   "narration": {
+    "tone": "calm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "move",
+    "prompt": "발끝으로 살금살금, 사뿐사뿐 걸어 볼까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "살금살금 건너기",
+    "cast": []
+   },
+   "n": 17
+  },
+  {
+   "act": "결",
+   "beat": "딸기 바구니",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "딸기 언덕은 정말 빨갛고 달콤했어요."
+    },
+    {
+     "type": "narration",
+     "text": "둘은 제일 예쁜 딸기를 골라 담았지요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "P",
+     "text": "이건 [B의] 몫이야!"
+    }
+   ],
+   "narration": {
+    "tone": "joyful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "딸기 바구니",
+    "cast": []
+   },
+   "n": 18
+  },
+  {
+   "act": "결",
+   "beat": "다리 지킴이",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[B는] 딸기를 먹고 허허 웃었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "B",
+     "text": "이제부터 내가 다리를 지켜 주마."
+    },
+    {
+     "type": "narration",
+     "text": "무섭던 [B는] 다정한 다리 지킴이가 되었답니다."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "다리 지킴이",
+    "cast": []
+   },
+   "n": 19
+  },
+  {
+   "act": "결",
+   "beat": "바뀐 후렴",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "이제 [N는] 무서울 때 이렇게 말해요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "N",
+     "text": "콩닥콩닥, 그래도 한 걸음!"
+    },
+    {
+     "type": "narration",
+     "text": "가슴은 콩닥거려도 발은 앞으로!"
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "say-along",
+    "prompt": "다 같이 말해요: \"콩닥콩닥, 그래도 한 걸음!\""
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "바뀐 후렴",
+    "cast": []
+   },
+   "n": 20
+  },
+  {
+   "n": 21,
+   "kind": "end",
+   "lines": [
+    {
+     "type": "title",
+     "text": "끝"
+    }
+   ],
+   "discussion": [
+    {
+     "type": "feeling",
+     "q": "다리 위에 첫 발을 올렸을 때 [N는] 어떤 마음이었을까요?"
+    },
+    {
+     "type": "reason",
+     "q": "[B는] 왜 자꾸 화를 냈을까요?"
+    },
+    {
+     "type": "connect",
+     "q": "무서웠지만 한 걸음 해 본 일이 있나요?"
+    }
+   ],
+   "activity": "외나무다리 건너기. 바닥에 줄이나 테이프를 길게 붙이고, 두 팔을 벌려 줄 위를 발끝으로 살금살금 걸어요. 끝에 닿으면 '콩닥콩닥, 그래도 한 걸음!'"
+  }
+ ]
+}

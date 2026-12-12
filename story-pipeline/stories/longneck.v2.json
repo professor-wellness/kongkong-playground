@@ -1,0 +1,821 @@
+{
+ "schemaVersion": "1.1",
+ "id": "longneck",
+ "title": "[Z의] 길쭉한 목",
+ "subtitle": "나는 나라서 좋아!",
+ "level": 4,
+ "ageRange": "4-7",
+ "readMinutes": 9,
+ "source": {
+  "skeleton": "미운 아기 오리",
+  "label": "안데르센 「미운 아기 오리」",
+  "refs": [
+   "한스 크리스티안 안데르센 「미운 아기 오리(Den grimme Ælling)」(1843, 공유저작물)"
+  ],
+  "borrowed": "남과 다른 모습 때문에 외로워하다가 물에 비친 자신을 새롭게 보게 되는 구조",
+  "new": "숨바꼭질과 토끼 굴 놀이, 목을 숨기려는 세 번의 시도, 긴 귀로 놀림받던 친구의 위로, 생일 풍선 구하기와 꼭대기 술래"
+ },
+ "plan": {
+  "hiddenMoral": "나다움: 남과 다른 점이 나만의 멋진 힘이 될 수 있다",
+  "logline": "긴 목 때문에 늘 들키고 굴에도 못 들어가는 아기 기린이 목을 감추려다 실패하고, 날아간 생일 풍선을 구하며 자기 모습을 좋아하게 된다.",
+  "hero": {
+   "key": "Z",
+   "want": "친구들과 똑같이 숨고 놀고 싶다",
+   "flaw": "자기 긴 목을 부끄러워하고 감추려 한다",
+   "change": "긴 목으로 친구를 돕고, 자기 모습을 좋아하게 된다"
+  },
+  "refrain": {
+   "before": "내 목은 왜 이렇게 길까?",
+   "after": "길쭉길쭉 내 목, 나는 나라서 좋아!",
+   "pages": [
+    2,
+    4,
+    8,
+    9,
+    20
+   ]
+  },
+  "ruleOfThree": "웅크리기, 큰 모자, 덤불 숨기로 목을 감추려다 모두 실패(5~7쪽)",
+  "darkMoment": "연못가에서 '이 목만 없으면' 하고 혼자 앉은 순간(9쪽)",
+  "setupPayoff": [
+   {
+    "setup": 2,
+    "payoff": 18,
+    "what": "숨바꼭질에서 늘 들킴 → 꼭대기 술래"
+   },
+   {
+    "setup": 10,
+    "payoff": 18,
+    "what": "토순이의 긴 귀 → 귀 쫑긋 찾았다"
+   },
+   {
+    "setup": 9,
+    "payoff": 20,
+    "what": "연못에 비친 모습"
+   }
+  ],
+  "heroSolves": "웃음을 살까 망설이다가 스스로 목을 쭉 늘여 풍선을 되찾는다(13~14쪽)"
+ },
+ "cast": [
+  {
+   "key": "Z",
+   "base": "롱롱",
+   "species": "아기 기린",
+   "faceSlot": true,
+   "who": "아이를 추천해요"
+  },
+  {
+   "key": "T",
+   "base": "토순",
+   "species": "토끼",
+   "faceSlot": true,
+   "who": "가족 누구나"
+  },
+  {
+   "key": "P",
+   "base": "삐약",
+   "species": "병아리",
+   "faceSlot": true,
+   "who": "가족 누구나"
+  }
+ ],
+ "styleBible": {
+  "promptPrefix": "Children's picture book illustration, soft gouache texture, rounded friendly shapes, warm gentle palette, 16:9 landscape, characters in the lower half, top third kept plain for overlaid text",
+  "negative": "text, letters, watermark, scary faces"
+ },
+ "pages": [
+  {
+   "n": 0,
+   "kind": "cover"
+  },
+  {
+   "act": "기",
+   "beat": "숨바꼭질",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "들판에서 친구들이 숨바꼭질을 해요."
+    },
+    {
+     "type": "narration",
+     "text": "[Z*는] 덤불 뒤에 쏙 숨었지요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "T",
+     "text": "찾았다! 목이 다 보여!"
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "숨바꼭질",
+    "cast": []
+   },
+   "n": 1
+  },
+  {
+   "act": "기",
+   "beat": "또 들켰다",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "나무 뒤에 숨어도, 바위 뒤에 숨어도."
+    },
+    {
+     "type": "narration",
+     "text": "길쭉한 목이 늘 먼저 들켰지요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "Z",
+     "text": "내 목은 왜 이렇게 길까?"
+    }
+   ],
+   "narration": {
+    "tone": "puzzled",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "또 들켰다",
+    "cast": []
+   },
+   "n": 2
+  },
+  {
+   "act": "기",
+   "beat": "토끼 굴 놀이",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "P",
+     "text": "이번엔 토끼 굴에서 놀자!"
+    },
+    {
+     "type": "narration",
+     "text": "친구들은 쏙쏙 굴속으로 들어갔지요."
+    },
+    {
+     "type": "narration",
+     "text": "[Z는] 머리만 넣다가 쿵! 부딪혔어요."
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "thud",
+     "word": "쿵",
+     "line": 2
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "토끼 굴 놀이",
+    "cast": []
+   },
+   "n": 3
+  },
+  {
+   "act": "기",
+   "beat": "굴 밖에 혼자",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "굴 밖에 [Z] 혼자 남았어요."
+    },
+    {
+     "type": "narration",
+     "text": "안에서 깔깔 웃음소리가 들려요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "Z",
+     "text": "내 목은 왜 이렇게 길까?"
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [
+    {
+     "cue": "laugh",
+     "word": "깔깔",
+     "line": 1
+    }
+   ],
+   "interaction": {
+    "type": "guess",
+    "prompt": "롱롱이 마음은 지금 어떨까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "굴 밖에 혼자",
+    "cast": []
+   },
+   "n": 4
+  },
+  {
+   "act": "승",
+   "beat": "하나, 웅크리기",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "Z",
+     "text": "목을 접고 다니면 되겠다!"
+    },
+    {
+     "type": "narration",
+     "text": "[Z는] 무릎을 굽히고 엉금엉금 걸었어요."
+    },
+    {
+     "type": "narration",
+     "text": "얼마 못 가 다리가 저려 왔어요."
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "하나, 웅크리기",
+    "cast": []
+   },
+   "n": 5
+  },
+  {
+   "act": "승",
+   "beat": "둘, 큰 모자",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "이번엔 커다란 모자를 푹 눌러썼어요."
+    },
+    {
+     "type": "narration",
+     "text": "휘잉, 바람에 모자가 훨훨!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "T",
+     "text": "어? [Z야], 모자 어디 갔어?"
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "blow",
+     "word": "휘잉",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "둘, 큰 모자",
+    "cast": []
+   },
+   "n": 6
+  },
+  {
+   "act": "승",
+   "beat": "셋, 덤불 숨기",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "덤불 속에 쏙 숨어서 다녀 봤어요."
+    },
+    {
+     "type": "narration",
+     "text": "그런데 머리는 덤불 위로 쑥."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "P",
+     "text": "와, 덤불에 기린 꽃이 피었다!"
+    },
+    {
+     "type": "narration",
+     "text": "모두 깔깔깔."
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "laugh",
+     "word": "깔깔",
+     "line": 3
+    }
+   ],
+   "interaction": {
+    "type": "move",
+    "prompt": "기린처럼 목을 쭉, 덤불처럼 몸을 웅크려 볼까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "셋, 덤불 숨기",
+    "cast": []
+   },
+   "n": 7
+  },
+  {
+   "act": "승",
+   "beat": "놀림처럼",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "친구들은 재밌어서 웃었지만"
+    },
+    {
+     "type": "narration",
+     "text": "[Z에게]는 놀림처럼 들렸어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "Z",
+     "text": "내 목은 왜 이렇게 길까?"
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "놀림처럼",
+    "cast": []
+   },
+   "n": 8
+  },
+  {
+   "act": "전",
+   "beat": "연못가에서",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[Z는] 혼자 연못가로 갔어요."
+    },
+    {
+     "type": "narration",
+     "text": "물속에 길쭉한 목이 비쳤어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "Z",
+     "text": "내 목은 왜 이렇게 길까? 이 목만 없으면 좋겠어."
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "연못가에서",
+    "cast": []
+   },
+   "n": 9
+  },
+  {
+   "act": "전",
+   "beat": "토순이의 귀",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[T가] 살금살금 따라와 옆에 앉았어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "T",
+     "text": "나도 귀가 길어서 놀림 받은 적 있어."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "T",
+     "text": "그런데 이 귀로 먼 소리도 들어!"
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "토순이의 귀",
+    "cast": []
+   },
+   "n": 10
+  },
+  {
+   "act": "전",
+   "beat": "생일 풍선",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "P",
+     "text": "내일은 [T] 생일이야! 풍선을 달자!"
+    },
+    {
+     "type": "narration",
+     "text": "[P는] 빨강, 파랑, 노랑 풍선을 들었어요."
+    },
+    {
+     "type": "narration",
+     "text": "그런데 휘익, 바람이 세게 불었지요."
+    }
+   ],
+   "narration": {
+    "tone": "bright",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "blow",
+     "word": "휘익",
+     "line": 2
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "생일 풍선",
+    "cast": []
+   },
+   "n": 11
+  },
+  {
+   "act": "전",
+   "beat": "날아간 풍선",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "풍선이 날아가 높은 가지에 걸렸어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "P",
+     "text": "으앙, 생일 풍선!"
+    },
+    {
+     "type": "narration",
+     "text": "아무리 뛰어도 아무도 닿지 않았어요."
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "move",
+    "prompt": "풍선을 잡으러 폴짝폴짝 뛰어 볼까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "날아간 풍선",
+    "cast": []
+   },
+   "n": 12
+  },
+  {
+   "act": "전",
+   "beat": "망설임",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[Z는] 나무를 올려다보았어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "Z",
+     "text": "목을 쭉 늘이면… 또 웃을 텐데."
+    },
+    {
+     "type": "narration",
+     "text": "[P의] 눈물이 똑똑 떨어졌어요."
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "망설임",
+    "cast": []
+   },
+   "n": 13
+  },
+  {
+   "act": "전",
+   "beat": "쭉!",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "Z",
+     "text": "괜찮아. 내가 해 볼게!"
+    },
+    {
+     "type": "narration",
+     "text": "[Z는] 발끝을 들고 목을 쭉, 쭉, 쭉!"
+    },
+    {
+     "type": "narration",
+     "text": "톡! 풍선 끈을 입으로 살짝 물었어요."
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "move",
+    "prompt": "롱롱이처럼 발끝을 들고 쭉 늘어나 볼까요?"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "쭉!",
+    "cast": []
+   },
+   "n": 14
+  },
+  {
+   "act": "결",
+   "beat": "최고의 목",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "친구들이 손뼉을 짝짝 쳤어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "P",
+     "text": "[Z야], 고마워! 네 목은 최고야!"
+    },
+    {
+     "type": "narration",
+     "text": "[Z의] 볼이 발그레해졌어요."
+    }
+   ],
+   "narration": {
+    "tone": "joyful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "clap",
+     "word": "짝짝",
+     "line": 0
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "최고의 목",
+    "cast": []
+   },
+   "n": 15
+  },
+  {
+   "act": "결",
+   "beat": "높은 곳에서 본 것",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "높은 곳에서 [Z는] 무언가를 보았어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "Z",
+     "text": "저 언덕 너머에 꽃밭이 있어!"
+    },
+    {
+     "type": "narration",
+     "text": "친구들은 꽃을 모아 생일 꽃관을 만들었어요."
+    }
+   ],
+   "narration": {
+    "tone": "bright",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "높은 곳에서 본 것",
+    "cast": []
+   },
+   "n": 16
+  },
+  {
+   "act": "결",
+   "beat": "풍선 장식가",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "다음 날, 나무마다 풍선이 주렁주렁."
+    },
+    {
+     "type": "narration",
+     "text": "가장 높은 곳은 모두 [Z가] 달았지요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "T",
+     "text": "우리 숲 최고의 풍선 장식가야!"
+    }
+   ],
+   "narration": {
+    "tone": "joyful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "풍선 장식가",
+    "cast": []
+   },
+   "n": 17
+  },
+  {
+   "act": "결",
+   "beat": "꼭대기 술래",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "P",
+     "text": "이번엔 꼭대기 술래 놀이 하자!"
+    },
+    {
+     "type": "narration",
+     "text": "[Z는] 높은 곳에서 모두를 척척 찾아냈어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "Z",
+     "text": "토순이 귀, 쫑긋! 찾았다!"
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "laugh",
+     "word": "찾았다",
+     "line": 2
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "꼭대기 술래",
+    "cast": []
+   },
+   "n": 18
+  },
+  {
+   "act": "결",
+   "beat": "다 달라서",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "T",
+     "text": "길쭉한 목, 길쭉한 귀, 작은 날개."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "P",
+     "text": "다 달라서 더 재밌어!"
+    },
+    {
+     "type": "narration",
+     "text": "[Z는] 처음으로 목을 쭉 펴고 웃었어요."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "다 달라서",
+    "cast": []
+   },
+   "n": 19
+  },
+  {
+   "act": "결",
+   "beat": "바뀐 후렴",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "이제 [Z는] 연못에 비친 모습에게 말해요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "Z",
+     "text": "길쭉길쭉 내 목, 나는 나라서 좋아!"
+    },
+    {
+     "type": "narration",
+     "text": "연못 속 기린도 활짝 웃어요."
+    }
+   ],
+   "narration": {
+    "tone": "joyful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "say-along",
+    "prompt": "다 같이 말해요: \"길쭉길쭉 내 목, 나는 나라서 좋아!\""
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "바뀐 후렴",
+    "cast": []
+   },
+   "n": 20
+  },
+  {
+   "n": 21,
+   "kind": "end",
+   "lines": [
+    {
+     "type": "title",
+     "text": "끝"
+    }
+   ],
+   "discussion": [
+    {
+     "type": "feeling",
+     "q": "굴 밖에 혼자 남았을 때 [Z는] 어떤 마음이었을까요?"
+    },
+    {
+     "type": "reason",
+     "q": "[Z는] 왜 목을 숨기지 않기로 했을까요?"
+    },
+    {
+     "type": "connect",
+     "q": "나만의 멋진 점은 무엇인가요?"
+    }
+   ],
+   "activity": "길쭉 짤막 놀이. '길쭉!' 하면 발끝을 들고 팔을 위로 쭉, '짤막!' 하면 쪼그려 앉아요. 점점 빠르게 열 번!"
+  }
+ ]
+}
