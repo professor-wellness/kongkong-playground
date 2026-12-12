@@ -5,7 +5,7 @@
    - 글꼴 조각(fonts/)과 3D 그림(img/)도 처음 쓸 때 저장한다
    - 모든 경로는 이 파일 위치 기준 상대 경로라 GitHub Pages 하위 경로(/kongkong-playground/)에서도 그대로 동작한다
    - 카메라 영상은 네트워크를 거치지 않으므로 여기서 다루지 않는다 */
-const VERSION = 'kk-2026-12-12-2';
+const VERSION = 'kk-2026-12-12-3';
 const SHELL = `${VERSION}-shell`, MODELS = 'kk-models-v2', ASSETS = 'kk-assets-v1';
 const PRECACHE = ['./', 'index.html', 'manifest.json', 'css/app.css', 'fonts/jua.css',
   'js/feedback.js', 'js/motion.js', 'js/poseActions.js', 'js/mascot.js', 'js/engine.js', 'js/vision.js', 'js/store.js', 'js/world.js', 'js/game.js', 'js/tales-data.js', 'js/reader.js', 'js/ui.js',

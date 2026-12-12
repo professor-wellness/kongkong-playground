@@ -83,8 +83,8 @@ const ART = (() => {
     <ellipse cx="200" cy="40" rx="150" ry="70" fill="${snow ? '#f4f8ff' : '#d8742f'}"/>
     <ellipse cx="110" cy="70" rx="70" ry="40" fill="${snow ? '#e8f0fb' : '#e8913b'}"/><ellipse cx="290" cy="68" rx="72" ry="42" fill="${snow ? '#edf3fc' : '#c9622a'}"/>
     <ellipse cx="200" cy="150" rx="18" ry="24" fill="#3e2615"/>`;
-  const sky = (top, bot, ground, gy = 230) => `<defs><linearGradient id="sk${top.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bot}"/></linearGradient></defs>
-    <rect x="-200" y="-150" width="800" height="500" fill="url(#sk${top.slice(1)})"/><path d="M-200,${gy} Q-100,${gy + 12} 0,${gy} T200,${gy} T400,${gy} T600,${gy} V340 H-200 Z" fill="${ground}"/>`;
+  const sky = (top, bot, ground, gy = 230) => `<defs><linearGradient id="sk${top.slice(1)}${++fid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bot}"/></linearGradient></defs>
+    <rect x="-200" y="-150" width="800" height="500" fill="url(#sk${top.slice(1)}${fid})"/><path d="M-200,${gy} Q-100,${gy + 12} 0,${gy} T200,${gy} T400,${gy} T600,${gy} V340 H-200 Z" fill="${ground}"/>`;
   const leaves = () => [[60, 40], [330, 30], [280, 110], [120, 120], [360, 160]].map(([a, b], i) => `<ellipse cx="${a}" cy="${b}" rx="6" ry="3" fill="${i % 2 ? '#e8913b' : '#c9622a'}" transform="rotate(${i * 40} ${a} ${b})"/>`).join('');
   const snowfall = (n = 26) => { let o = '<g class="snow">'; for (let i = 0; i < n; i++) { const x = (i * 53) % 640 - 120, r = 2 + (i % 3), d = 4 + (i % 5); o += `<circle cx="${x}" cy="${(i * 37) % 300}" r="${r}" fill="#fff" opacity=".9" style="animation-duration:${d}s;animation-delay:-${(i * 0.7) % d}s"/>`; } return o + '</g>'; };
   const autumn = () => sky('#ffe3b0', '#fff4dc', '#e2b05f') + tree(-70, 232, 1.05) + tree(470, 232, 1.1);
@@ -377,7 +377,100 @@ const ART = (() => {
     ${rider ? `<g transform="translate(${x},${top + len - 2})">${rider}</g>` : ''}</g></g>`; };
   const sandbox = x => `<path d="M${x - 70},258 Q${x + 40},230 ${x + 170},252 L${x + 170},270 L${x - 70},270 Z" fill="#f2d49b"/><path d="M${x + 110},236 l14,-22 l12,20 z" fill="#ff9a3c"/><rect x="${x + 40}" y="244" width="22" height="10" rx="3" fill="#ff6b8a"/>`;
   const sun = (x, y) => `<g><circle cx="${x}" cy="${y}" r="26" fill="#ffd34d"/><g stroke="#ffd34d" stroke-width="5" stroke-linecap="round">${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<path d="M${x + Math.cos(a * Math.PI / 180) * 34},${y + Math.sin(a * Math.PI / 180) * 34} L${x + Math.cos(a * Math.PI / 180) * 44},${y + Math.sin(a * Math.PI / 180) * 44}"/>`).join('')}</g></g>`;
-  return { faces, squirrel, bunny, bear, tree, oak, acorn, pile, leaves, snowfall, autumn, winter, sky, wrap, lion, lioness, duck, raccoon, turtle, meadow, bush, rainy, cloud, rain, river, log, rock, den, rainbow, night, stars, fireflies, thought, cottage, fence, flower, pot, broken, butterflies, room , mouse, fox, crane, kid, zzz, hill, bigTree, flag, dust, sunset, net, netTorn, table, plate, jar, steam, pond, foxDen, indoor, crowd , snail, sparrow, kitten, chick, giraffe, sunflower, bed, can, leafUmbrella, fog, darkWood, fruitTree, bunting, balloons, cake, pebbles , paws, hollow, snowHole, pinecone, snowDen, grandma , frog, pouch, stones, boards, sparkles, dewCap, grass, drops, crown, bug, trail, hat, mole, otter, brook, mound, channel, pool, splash, tunnel, smallRainbow, rings , swing, sandbox, sun };
+  /* ---- 뾰족이의 후— 바람: 고슴도치, 도토리 컵 탑, 후— 바람, 아야 ---- */
+  const H2 = { spine: '#8a5a3b', spineL: '#a8744d', skin: '#f2d6b3', skinD: '#d9b48c', belly: '#f8e6cc', apron: '#ffd34d', apronD: '#e8b52a' };
+  const hedgehog = (x, y, s = 1, o = {}) => {
+    const f = o.flip ? -1 : 1, m = o.mood || 'happy', k = o.k || 'P', up = o.spiky === true ? 1 : (o.spiky || 0);
+    /* 가시: 등을 따라 반원으로. up이 1이면 곧게 길게, 0이면 뒤로 누워 짧게 */
+    let sp = ''; const n = 15, cx = -6, cy = -26, R = 27;
+    for (let i = 0; i < n; i++) {
+      const a = (-176 + i * (138 / (n - 1))) * Math.PI / 180, bx = cx + Math.cos(a) * R, by = cy + Math.sin(a) * R * .95;
+      const lean = (1 - up) * -.85, len = 9 + up * 15 + (i % 2) * (2 + up * 3), da = a + lean;
+      const tx = bx + Math.cos(da) * len, ty = by + Math.sin(da) * len, w = 5.5, nx = -Math.sin(a) * w, ny = Math.cos(a) * w;
+      sp += `<path d="M${(bx + nx).toFixed(1)},${(by + ny).toFixed(1)} L${tx.toFixed(1)},${ty.toFixed(1)} L${(bx - nx).toFixed(1)},${(by - ny).toFixed(1)} Z" fill="${i % 2 ? H2.spine : H2.spineL}" stroke="${H2.spine}" stroke-width="1.2" stroke-linejoin="round"/>`;
+    }
+    const lv = o.leaves ? [[-30, -52, '#e8913b', 30], [-8, -62, '#c9622a', -20], [12, -50, '#7cbf4a', 50], [-38, -30, '#e0a23b', -40]].map(([a, b, c, r]) => `<ellipse cx="${a}" cy="${b}" rx="9" ry="4.5" fill="${c}" transform="rotate(${r} ${a} ${b})"/>`).join('') : '';
+    return `<g transform="translate(${x},${y}) scale(${s * f},${s})">
+      ${sp}
+      <ellipse cx="-4" cy="-24" rx="29" ry="23" fill="${H2.spineL}"/>
+      <ellipse cx="8" cy="-20" rx="18" ry="17" fill="${H2.belly}"/>
+      ${o.apron ? `<path d="M-2,-34 h22 q4,18 -4,30 h-14 q-8,-12 -4,-30z" fill="${H2.apron}" stroke="${H2.apronD}" stroke-width="2"/><path d="M0,-34 q10,-8 20,0" fill="none" stroke="${H2.apronD}" stroke-width="2.5"/>` : ''}
+      <ellipse cx="-12" cy="-2" rx="9" ry="4.5" fill="${H2.spine}"/><ellipse cx="10" cy="-2" rx="9" ry="4.5" fill="${H2.spine}"/>
+      ${head(k, 22, -36, 19, f, H2.skin, H2.skinD, `<circle cx="18" cy="-36" r="16" fill="${H2.skin}"/><path d="M26,-44 Q46,-38 46,-31 Q40,-24 26,-27 Z" fill="${H2.skin}"/>
+      <circle cx="46" cy="-33" r="3.6" fill="${C.ink}"/><circle cx="9" cy="-49" r="4.5" fill="${H2.skinD}"/>${face(26, -40, m)}${mouth(36, -28, m)}`)}
+      ${faces[k] ? `<circle cx="${f < 0 ? 42 : 42}" cy="-34" r="3.6" fill="${C.ink}"/>` : ''}
+      ${lv}
+    </g>`;
+  };
+  /* 도토리 컵 탑: n개를 쌓는다. fallen이면 흩어지고, wobble이면 기우뚱 */
+  const cups = (x, y, n = 5, o = {}) => {
+    const col = ['#ff6b8a', '#ffc531', '#4f8cff', '#2fc97a', '#a77bff', '#ff9a3c'];
+    const cup = (c, w = 34, h = 18) => `<path d="M${-w / 2},${-h} h${w} l-4,${h} h${-(w - 8)} z" fill="${c}" stroke="rgba(43,37,96,.35)" stroke-width="1.5"/><rect x="${-w / 2 - 2}" y="${-h - 3}" width="${w + 4}" height="5" rx="2.5" fill="${c}" stroke="rgba(43,37,96,.35)" stroke-width="1.2"/>`;
+    if (o.fallen) return [...Array(n)].map((_, i) => `<g transform="translate(${x - 70 + i * 28 + (i % 2) * 8},${y - 4 - (i % 3) * 3}) rotate(${[80, -70, 160, 20, -110, 95][i % 6]})">${cup(col[i % 6])}</g>`).join('');
+    let o2 = ''; for (let i = 0; i < n; i++) o2 += `<g transform="translate(${(i % 2 ? 2 : -2) * (o.wobble ? 2 : 1)},${-i * 21})">${cup(col[i % 6])}</g>`;
+    const tilt = o.wobble ? `<path d="M${x - 40},${y - n * 21 + 10} q-8,10 0,20 M${x + 40},${y - n * 21 + 10} q8,10 0,20" stroke="#2b2560" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".6"/>` : '';
+    return `<g transform="translate(${x},${y}) rotate(${o.wobble ? 5 : 0})">${o2}</g>${tilt}`;
+  };
+  /* 후— 하고 부는 바람 */
+  const breath = (x, y, flip) => `<g class="wave" transform="translate(${x},${y}) scale(${flip ? -1 : 1},1)" fill="none" stroke="#8fd3ff" stroke-width="4" stroke-linecap="round">
+    <path d="M0,0 q14,-8 28,0 t28,0"/><path d="M6,-14 q12,-7 24,0 t24,0" opacity=".7"/><path d="M6,14 q12,-7 24,0 t22,0" opacity=".7"/><circle cx="66" cy="-4" r="4" fill="#cdeeff" stroke="none"/></g>`;
+  const ouch = (x, y) => `<g transform="translate(${x},${y})"><path d="M0,-16 l5,9 l10,-3 l-5,9 l9,5 l-10,3 l2,10 l-9,-6 l-7,8 l-1,-10 l-10,-1 l8,-7 l-5,-9 l10,3 z" fill="#ffc531" stroke="#e39a00" stroke-width="2" stroke-linejoin="round"/></g>`;
+
+  /* ---- 미끌이의 얼음 미끄럼: 펭귄, 물범, 얼음 언덕, 엉덩이 자국, 눈덩이 ---- */
+  const PG = { down: '#9aa4b0', downD: '#7d8794', cap: '#3a4150', adult: '#2f3542', white: '#ffffff', beak: '#ffa23c', feet: '#ff9a3c', scarf: '#e8384f', seal: '#cfd5de', sealD: '#a9b1bd' };
+  const slopeY = x => x <= -60 ? 150 : x >= 420 ? 238 : 150 + (x + 60) / 480 * 88;
+  const SLOPE_A = Math.atan(88 / 480) * 180 / Math.PI;
+  const penguin = (x, y, s = 1, o = {}) => {
+    const f = o.flip ? -1 : 1, m = o.mood || 'happy', old = !!o.old, k = o.k || (old ? 'H' : 'M'), pose = o.pose || 'stand';
+    const body = old ? PG.adult : PG.down, bd = old ? '#1f242e' : PG.downD, R = old ? 1.25 : 1;
+    const wingL = pose === 'flap' || pose === 'sit' ? 'rotate(-60 -14 -40)' : pose === 'tuck' || pose === 'lean' ? 'rotate(4 -14 -40)' : 'rotate(14 -14 -40)';
+    const wingR = pose === 'flap' || pose === 'sit' ? 'rotate(60 22 -40)' : 'rotate(-10 22 -40)';
+    const draw = `
+      ${pose === 'sit' ? `<ellipse cx="18" cy="-8" rx="9" ry="4.5" fill="${PG.feet}" transform="rotate(-35 18 -8)"/><ellipse cx="30" cy="-12" rx="9" ry="4.5" fill="${PG.feet}" transform="rotate(-35 30 -12)"/>` : `<ellipse cx="-6" cy="-2" rx="9" ry="4" fill="${PG.feet}"/><ellipse cx="12" cy="-2" rx="9" ry="4" fill="${PG.feet}"/>`}
+      <g transform="${wingL}"><ellipse cx="-16" cy="-26" rx="7" ry="17" fill="${bd}"/></g>
+      <ellipse cx="2" cy="-28" rx="${21 * R}" ry="${25 * R}" fill="${body}"/>
+      <ellipse cx="8" cy="-25" rx="${13 * R}" ry="${19 * R}" fill="${PG.white}"/>
+      <g transform="${wingR}"><ellipse cx="22" cy="-26" rx="6" ry="15" fill="${bd}"/></g>
+      ${old && !o.plain ? `<path d="M-14,-52 q18,10 38,0 v8 q-20,9 -38,0z" fill="${PG.scarf}"/><path d="M-8,-46 l-6,22 l9,-2 l3,-18z" fill="${PG.scarf}"/>` : ''}
+      ${head(k, 8, old ? -66 : -58, old ? 20 : 18, f, old ? PG.adult : PG.cap, null, `<circle cx="8" cy="${old ? -66 : -58}" r="${old ? 18 : 16}" fill="${old ? PG.adult : PG.cap}"/>
+        <ellipse cx="14" cy="${old ? -63 : -56}" rx="${old ? 11 : 10}" ry="${old ? 12 : 11}" fill="#fff"/>${face(17, old ? -67 : -60, m)}
+        ${old && !o.plain ? `<circle cx="17" cy="-67" r="7" fill="none" stroke="#c9a24a" stroke-width="2"/><path d="M10,-68 h-6" stroke="#c9a24a" stroke-width="2"/>` : ''}`)}
+      <path d="M${faces[k] ? 26 : 22},${old ? -62 : -55} l12,3 l-12,4 z" fill="${PG.beak}"/>
+      ${o.dizzy ? `<g class="twinkle">${[[-10, -86], [14, -92], [34, -82]].map(([a, b]) => `<path d="M${a},${b} l2,5 5,2 -5,2 -2,5 -2,-5 -5,-2 5,-2z" fill="#ffc531"/>`).join('')}</g>` : ''}`;
+    if (pose === 'slide') {
+      const ang = o.ang ?? SLOPE_A;
+      return `<g transform="translate(${x},${y}) rotate(${ang * f}) scale(${s * f},${s})"><g transform="translate(-26,-20) rotate(90)">${draw}</g>
+        <path d="M-56,-24 h-26 M-60,-12 h-34 M-54,-36 h-18" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`;
+    }
+    return `<g transform="translate(${x},${y}) rotate(${(pose === 'lean' ? 14 : 0) * f}) scale(${s * f},${s})${pose === 'sit' ? ' translate(0,6) scale(1,.9)' : ''}">${draw}</g>`;
+  };
+  const seal = (x, y, s = 1, o = {}) => {
+    const f = o.flip ? -1 : 1, m = o.mood || 'happy', k = o.k || 'T';
+    return `<g transform="translate(${x},${y}) scale(${s * f},${s})">
+      <path d="M-46,-6 q-12,-10 -4,-18 q8,4 12,12z" fill="${PG.sealD}"/>
+      <path d="M-40,-4 Q-36,-36 6,-38 Q30,-38 34,-14 Q34,0 20,0 L-36,0 Z" fill="${PG.seal}"/>
+      ${[[-20, -18], [-6, -28], [8, -14], [-28, -10]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="2.5" fill="${PG.sealD}"/>`).join('')}
+      ${o.clap ? `<path d="M14,-26 q14,-22 22,-24 q-2,12 -14,26z" fill="${PG.sealD}"/><path d="M22,-24 q18,-14 26,-12 q-6,10 -20,16z" fill="${PG.sealD}"/>` : `<path d="M8,-4 q10,6 18,2 q-6,-8 -16,-8z" fill="${PG.sealD}"/>`}
+      ${head(k, 26, -46, 18, f, PG.seal, PG.sealD, `<circle cx="26" cy="-46" r="17" fill="${PG.seal}"/><ellipse cx="38" cy="-40" rx="8" ry="6" fill="#e7ebf1"/><ellipse cx="42" cy="-43" rx="3" ry="2.2" fill="${C.ink}"/>
+        <path d="M38,-38 l12,-2 M38,-36 l12,2" stroke="${PG.sealD}" stroke-width="1.2"/>${face(30, -50, m)}${mouth(38, -34, m)}`)}
+    </g>`;
+  };
+  const icy = (o = {}) => {
+    const top = o.sunset ? '#ffb88a' : '#a9dcff', bot = o.sunset ? '#ffe7c7' : '#ecf8ff', gid = 'icy' + (++fid);
+    let pts = ''; for (let px = -200; px <= 600; px += 20) pts += ` L${px},${slopeY(px).toFixed(1)}`;
+    return `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bot}"/></linearGradient></defs>
+      <rect x="-200" y="-150" width="800" height="500" fill="url(#${gid})"/>
+      ${o.sunset ? `<circle cx="420" cy="150" r="42" fill="#ff8a5c" opacity=".85"/>` : `<circle cx="440" cy="-20" r="30" fill="#fff7c2"/>`}
+      <path d="M-200,188 L600,188 L600,214 L-200,214 Z" fill="${o.sunset ? '#e59a7a' : '#7cc3ea'}"/>
+      <path d="M240,188 l30,-26 l24,26z M330,188 l16,-14 l14,14z" fill="#fff"/><path d="M270,162 l24,26 h-14z" fill="#d8ecf8"/>
+      <path d="M-200,340 L-200,150${pts} L600,340 Z" fill="#f7fcff"/>
+      <path d="M-200,150${pts}" fill="none" stroke="#cfe6f6" stroke-width="5"/>
+      <path d="M-60,168 Q120,190 300,214" fill="none" stroke="#e6f3fc" stroke-width="10" stroke-linecap="round"/>`;
+  };
+  /* 얼음 위 엉덩이 자국: 하트처럼 동그라미 두 개 */
+  const bumMark = (x, n) => { const y = slopeY(x) + 6; return `<g transform="translate(${x},${y}) rotate(${SLOPE_A})"><ellipse cx="-7" cy="0" rx="8" ry="5" fill="#bcdcf0"/><ellipse cx="7" cy="0" rx="8" ry="5" fill="#bcdcf0"/>${n ? `<circle cx="0" cy="-20" r="10" fill="#ffc531"/><text x="0" y="-15.5" text-anchor="middle" font-family="Jua, sans-serif" font-size="14" fill="#2b2560">${n}</text>` : ''}</g>`; };
+  const snowball = (x, y, r = 30) => `<circle cx="${x}" cy="${y - r}" r="${r}" fill="#ffffff" stroke="#d6e9f6" stroke-width="3"/><ellipse cx="${x - r * .35}" cy="${y - r * 1.35}" rx="${r * .3}" ry="${r * .16}" fill="#eef7fd"/>`;
+  return { faces, squirrel, bunny, bear, tree, oak, acorn, pile, leaves, snowfall, autumn, winter, sky, wrap, lion, lioness, duck, raccoon, turtle, meadow, bush, rainy, cloud, rain, river, log, rock, den, rainbow, night, stars, fireflies, thought, cottage, fence, flower, pot, broken, butterflies, room , mouse, fox, crane, kid, zzz, hill, bigTree, flag, dust, sunset, net, netTorn, table, plate, jar, steam, pond, foxDen, indoor, crowd , snail, sparrow, kitten, chick, giraffe, sunflower, bed, can, leafUmbrella, fog, darkWood, fruitTree, bunting, balloons, cake, pebbles , paws, hollow, snowHole, pinecone, snowDen, grandma , frog, pouch, stones, boards, sparkles, dewCap, grass, drops, crown, bug, trail, hat, mole, otter, brook, mound, channel, pool, splash, tunnel, smallRainbow, rings , swing, sandbox, sun , hedgehog, cups, breath, ouch, penguin, seal, icy, bumMark, snowball };
 })();
 
 const TALES = [
@@ -763,6 +856,102 @@ const TALES = [
         text: ["해 질 녘까지 셋은 번갈아 그네를 탔어요.", "<q data-s=\"O\">하나부터 열까지, 다음은 네 차례!</q>", "밀어 주는 것도, 기다리는 것도 이제 신났어요."],
         art: A => A.wrap(A.sunset() + A.swing(250, 18, A.kid(0, 0, .55, { mood: 'joy' })) + A.duck(100, 252, 0.95, { mood: 'joy' }) + A.mouse(170, 252, 0.95, { mood: 'joy' }), "바뀐 후렴") },
       { end: true, text: ['<h2>끝</h2>', '<p><b>함께 이야기해요</b></p>', "<ol><li>줄을 서서 기다릴 때 [J와] [K는] 어떤 마음이었을까요?</li><li>[O는] 왜 혼자 탈 때 그네가 높이 올라가지 않았을까요?</li><li>놀이터에서 차례를 기다릴 때, 기다리는 동안 무엇을 할 수 있을까요?</li></ol>"], art: A => A.wrap(A.meadow() + A.bunting() + A.swing(230, 0) + A.duck(110, 252, 1, { mood: 'joy' }) + A.mouse(330, 252, 1, { mood: 'joy', flip: true }) + A.kid(410, 254, 0.72, { mood: 'joy', flip: true }), '함께 웃는 친구들') }
+    ]
+  },
+  {
+    id: 'spiky', title: '뾰족이의 후— 바람', theme: '마음 다스리기', minutes: '6분',
+    cast: [{ k: "P", base: "뾰족", kind: "아기 고슴도치", icon: "🦔", who: "아이를 추천해요" }, { k: "T", base: "깡총", kind: "아기 토끼", icon: "🐰", who: "가족 누구나" }, { k: "E", base: "엄마", kind: "고슴도치", full: "엄마 고슴도치", icon: "🦔", who: "엄마나 아빠를 추천해요" }],
+    cover: A => A.wrap(A.meadow() + A.cups(205, 252, 6) + A.hedgehog(120, 252, 1.1, { mood: 'joy' }) + A.bunny(300, 252, 1, { k: 'T', mood: 'joy', flip: true }), "뾰족이의 후— 바람"),
+    pages: [
+      { text: ["<h2>[P의] 후— 바람</h2>", "<p class=\"by\">화가 나면 후— 하고 세 번, 말랑말랑!</p>"], art: A => A.wrap(A.meadow() + A.cups(205, 252, 6) + A.hedgehog(120, 252, 1.1, { mood: 'joy' }) + A.bunny(300, 252, 1, { k: 'T', mood: 'joy', flip: true }), "뾰족이의 후— 바람") },
+      { tone: ["bright"],
+        text: ["[P*는] 꼭 안아 주는 걸 제일 좋아해요.", "오늘은 [T와] 도토리 컵으로 탑을 쌓았어요.", "하나, 둘, 셋… 하늘까지 닿을 것 같았지요."],
+        art: A => A.wrap(A.meadow() + A.bush(380, 236) + A.cups(210, 252, 5) + A.hedgehog(120, 252, 1, { mood: 'joy' }) + A.bunny(300, 252, 0.95, { k: 'T', mood: 'happy', flip: true }), "꼭 안기를 좋아하는 뾰족이") },
+      { tone: ["calm"], sfx: ["blow"],
+        text: ["<q data-s=\"E\">[P야], 가시가 쭈뼛 서면 후— 하고 불어 보렴.</q>", "<q data-s=\"E\">바람이 가시를 살살 눕혀 준단다.</q>", "하지만 [P는] 탑 쌓기에 바빠 잘 듣지 못했어요."],
+        art: A => A.wrap(A.meadow() + A.cups(345, 252, 4) + A.hedgehog(60, 252, 1.4, { k: 'E', apron: true, mood: 'happy' }) + A.breath(132, 197) + A.hedgehog(270, 252, 0.95, { mood: 'happy' }), "엄마의 비밀 (단서)") },
+      { tone: ["tense"], sfx: ["crash"], act: "다 같이 말해요: \"뾰족뾰족, 화가 나!\"",
+        text: ["그때 [T가] 깡충 뛰다가 탑을 툭 건드렸어요.", "와르르! 도토리 컵이 다 무너졌어요.", "[P의] 가시가 쭈뼛 섰어요.", "<q data-s=\"P\">뾰족뾰족, 화가 나!</q>"],
+        art: A => A.wrap(A.meadow() + A.cups(225, 252, 6, { fallen: true }) + A.hedgehog(105, 252, 1.05, { spiky: true, mood: 'pout' }) + A.bunny(345, 252, 0.95, { k: 'T', mood: 'shy', flip: true }), "와르르") },
+      { tone: ["tense"],
+        text: ["<q data-s=\"T\">미안해, [P야]. 꼭 안아 줄게.</q>", "[T가] 다가와 꼭 안았어요. 그런데…", "<q data-s=\"T\">아야! 가시가 따가워!</q>", "<q data-s=\"P\">뾰족뾰족, 화가 나!</q>"],
+        art: A => A.wrap(A.meadow() + A.hedgehog(165, 252, 1.05, { spiky: true, mood: 'pout' }) + A.bunny(262, 252, 0.95, { k: 'T', mood: 'cry', flip: true }) + A.ouch(228, 168), "아야! (따가운 포옹)") },
+      { tone: ["sad", "slow"], sfx: ["thud"],
+        text: ["[P는] 발을 쿵쿵 굴렀어요.", "<q data-s=\"P\">뾰족뾰족, 화가 나! 저리 가!</q>", "[T는] 귀를 축 늘어뜨리고 가 버렸어요."],
+        art: A => A.wrap(A.meadow() + A.cups(250, 252, 6, { fallen: true }) + A.hedgehog(120, 252, 1.05, { spiky: true, mood: 'pout' }) + A.bunny(455, 252, 0.85, { k: 'T', mood: 'sad', ears: -70 }), "멀어진 친구") },
+      { tone: ["sad", "slow"], act: "뾰족이 마음은 지금 어떨까요?",
+        text: ["이제 [P] 혼자예요.", "가시는 여전히 쭈뼛쭈뼛 서 있었어요.", "안아 줄 친구도, 안길 친구도 없었어요."],
+        art: A => A.wrap(A.meadow() + A.cups(270, 252, 6, { fallen: true }) + A.hedgehog(170, 252, 1, { spiky: true, mood: 'sad' }), "혼자 남은 뾰족이") },
+      { tone: ["puzzled"], sfx: ["rustle"],
+        text: ["가시를 꾹 눌러 봤어요. 아야!", "데굴데굴 굴러 봤어요. 낙엽만 잔뜩 붙었어요.", "으아아! 소리쳤더니 가시가 더 섰어요."],
+        art: A => A.wrap(A.meadow() + A.leaves() + A.hedgehog(200, 252, 1.1, { spiky: true, mood: 'cry', leaves: true }) + A.ouch(150, 170), "가시 눕히기 (세 번 실패)") },
+      { tone: ["calm", "slow"], sfx: ["blow"], act: "다 같이 코로 크게 들이마시고, 후— 하고 불어 봐요!",
+        text: ["그때 [E의] 말이 생각났어요.", "<q data-s=\"P\">후— 하고 불어 볼까?</q>", "[P는] 코로 숨을 크게 들이마셨어요. 그리고 후—."],
+        art: A => A.wrap(A.meadow() + A.hedgehog(180, 252, 1.1, { spiky: 0.6, mood: 'shy' }) + A.breath(232, 214), "엄마 말 떠올리기") },
+      { tone: ["warm", "slow"], sfx: ["blow"], act: "하나, 둘, 셋 세면서 같이 후— 불어요.",
+        text: ["후— 둘. 가시가 스르르 누워요.", "후— 셋. 마음이 말랑말랑해졌어요.", "<q data-s=\"P\">[T도] 일부러 그런 게 아니었어.</q>"],
+        art: A => A.wrap(A.meadow() + A.hedgehog(190, 252, 1.15, { spiky: 0, mood: 'joy' }) + A.breath(244, 212) + A.sparkles(300, 150), "말랑말랑 (마음 알기)") },
+      { tone: ["warm"], sfx: ["step"],
+        text: ["[P는] 총총총 [T에게] 갔어요.", "<q data-s=\"P\">소리쳐서 미안해. 화가 나서 가시가 섰었어.</q>", "<q data-s=\"T\">나도 탑을 무너뜨려서 미안해.</q>"],
+        art: A => A.wrap(A.meadow() + A.bush(420, 238) + A.hedgehog(220, 252, 1, { mood: 'shy' }) + A.bunny(330, 252, 0.95, { k: 'T', mood: 'shy', flip: true }), "먼저 사과하기 (해결)") },
+      { tone: ["tense"], sfx: ["blow"], act: "뾰족이는 이번엔 어떻게 할까요?",
+        text: ["둘은 더 높은 탑을 쌓기 시작했지요.", "그런데 탑이 또 흔들흔들! 가시가 쭈뼛했어요.", "[P는] 이번엔 혼자 후— 후— 후— 불었어요."],
+        art: A => A.wrap(A.meadow() + A.cups(220, 252, 8, { wobble: true }) + A.hedgehog(100, 252, 1, { spiky: 0.45, mood: 'shy' }) + A.breath(150, 214) + A.bunny(330, 252, 0.95, { k: 'T', mood: 'shy', flip: true }), "또 흔들흔들 (스스로 다스리기)") },
+      { tone: ["joyful"], sfx: ["sparkle"],
+        text: ["가시가 살살 누웠어요. 탑도 무너지지 않았어요.", "<q data-s=\"T\">와, 꼭 안아도 하나도 안 따가워!</q>", "둘은 오래오래 꼭 안았답니다."],
+        art: A => A.wrap(A.meadow() + A.cups(340, 252, 8) + A.hedgehog(175, 252, 1.05, { mood: 'joy' }) + A.bunny(222, 252, 0.95, { k: 'T', mood: 'joy', flip: true }) + A.sparkles(205, 150), "따갑지 않은 포옹 (단서 회수)") },
+      { tone: ["warm"], act: "다 같이 말해요: \"화가 나면 후— 하고 세 번, 말랑말랑!\"",
+        text: ["그날 밤, [P는] [E에게] 살짝 말했어요.", "<q data-s=\"P\">화가 나면 후— 하고 세 번, 말랑말랑!</q>", "<q data-s=\"E\">우리 [P], 마음 바람을 찾았구나.</q>"],
+        art: A => A.wrap(A.room() + A.bed(160, 250, 120) + A.hedgehog(150, 246, 0.9, { mood: 'joy' }) + A.hedgehog(285, 252, 1.4, { k: 'E', apron: true, mood: 'happy', flip: true }), "바뀐 후렴") },
+      { end: true, text: ['<h2>끝</h2>', '<p><b>함께 이야기해요</b></p>', "<ol><li>탑이 와르르 무너졌을 때 [P는] 어떤 마음이었을까요?</li><li>[P의] 가시는 어떻게 해서 다시 누웠을까요?</li><li>화가 날 때 우리는 어떻게 마음을 말랑하게 만들 수 있을까요?</li></ol>"], art: A => A.wrap(A.meadow() + A.bunting() + A.cups(205, 252, 8) + A.hedgehog(115, 252, 1, { mood: 'joy' }) + A.bunny(300, 252, 0.95, { k: 'T', mood: 'joy', flip: true }) + A.hedgehog(400, 252, 1.3, { k: 'E', apron: true, mood: 'joy', flip: true }), "함께 쌓은 높은 탑") }
+    ]
+  },
+  {
+    id: 'slide', title: '미끌이의 얼음 미끄럼', theme: '다시 도전', minutes: '6분',
+    cast: [{ k: "M", base: "미끌", kind: "아기 펭귄", icon: "🐧", who: "아이를 추천해요" }, { k: "T", base: "통통", kind: "아기 물범", icon: "🦭", who: "가족 누구나" }, { k: "H", base: "할아버지", kind: "펭귄", full: "펭귄 할아버지", icon: "🐧", who: "아빠나 할아버지를 추천해요" }],
+    cover: A => A.wrap(A.icy() + A.bumMark(40) + A.bumMark(150) + A.penguin(210, 199.5, 1, { pose: 'slide', mood: 'joy' }) + A.seal(440, 238, 0.85, { flip: true, clap: true, mood: 'joy' }) + A.penguin(-40, 153.7, 0.9, { old: true, mood: 'happy' }), "미끌이의 얼음 미끄럼"),
+    pages: [
+      { text: ["<h2>[M의] 얼음 미끄럼</h2>", "<p class=\"by\">꽈당! 그래도 한 번 더!</p>"], art: A => A.wrap(A.icy() + A.bumMark(40) + A.bumMark(150) + A.penguin(210, 199.5, 1, { pose: 'slide', mood: 'joy' }) + A.seal(440, 238, 0.85, { flip: true, clap: true, mood: 'joy' }) + A.penguin(-40, 153.7, 0.9, { old: true, mood: 'happy' }), "미끌이의 얼음 미끄럼") },
+      { tone: ["bright"], sfx: ["whee"],
+        text: ["하얀 얼음 마을에 미끄럼 언덕이 있었어요.", "쭈우욱! 펭귄들이 배로 미끄럼을 탔어요.", "[M*는] 언덕 위에서 침을 꼴깍 삼켰어요."],
+        art: A => A.wrap(A.icy() + A.penguin(150, 188.5, 0.75, { old: true, plain: true, pose: 'slide', mood: 'joy', k: 'Z' }) + A.penguin(330, 221.5, 0.7, { old: true, plain: true, pose: 'slide', mood: 'joy', k: 'Z' }) + A.penguin(-20, 157.3, 0.95, { mood: 'happy' }), "얼음 언덕") },
+      { tone: ["calm"],
+        text: ["<q data-s=\"H\">넘어져도 괜찮단다.</q>", "<q data-s=\"H\">넘어질 때마다 엉덩이 자국이 조금씩 앞으로 간단다.</q>", "[M는] 고개를 갸웃했어요."],
+        art: A => A.wrap(A.icy() + A.penguin(380, 238, 1.1, { old: true, mood: 'happy', flip: true }) + A.penguin(270, 210.5, 0.95, { mood: 'happy' }), "할아버지의 말 (단서)") },
+      { tone: ["playful"], sfx: ["thud"],
+        text: ["[M는] 날개를 파닥파닥 흔들며 미끄러졌어요.", "엉덩이 자국이 얼음에 콩 찍혔어요.", "<q data-s=\"M\">꽈당! 역시 나는 못 해.</q>"],
+        art: A => A.wrap(A.icy() + A.bumMark(40) + A.penguin(62, 172.4, 1, { pose: 'sit', mood: 'sad', dizzy: true }), "첫 번째 꽈당") },
+      { tone: ["playful"], sfx: ["slip"], act: "미끌이는 뭐라고 했을까요? 같이 말해 봐요.",
+        text: ["<q data-s=\"T\">나도 처음엔 백 번 넘어졌어!</q>", "이번엔 고개를 번쩍 들고 미끄러졌어요.", "빙그르르, 엉덩방아!", "<q data-s=\"M\">꽈당! 역시 나는 못 해.</q>"],
+        art: A => A.wrap(A.icy() + A.bumMark(40) + A.bumMark(150) + A.penguin(172, 192.5, 1, { pose: 'sit', mood: 'cry', dizzy: true }) + A.seal(430, 238, 0.85, { flip: true, clap: true, mood: 'joy' }), "두 번째 꽈당") },
+      { tone: ["sad", "slow"], sfx: ["thud"],
+        text: ["세 번째도 미끄러지다가 데굴데굴 굴렀어요.", "<q data-s=\"M\">꽈당! 역시 나는 못 해.</q>", "[M는] 눈덩이 뒤에 숨어 버렸어요."],
+        art: A => A.wrap(A.icy() + A.bumMark(40) + A.bumMark(150) + A.bumMark(270) + A.penguin(392, 238, 0.9, { mood: 'sad', flip: true }) + A.snowball(362, 240, 34), "세 번째 꽈당, 그만할래") },
+      { tone: ["puzzled"],
+        text: ["[M는] 눈덩이 뒤에서 언덕을 내려다보았어요.", "얼음 위에 엉덩이 자국이 세 개 있었어요.", "<q data-s=\"M\">어? 자국이 점점 멀어지네?</q>"],
+        art: A => A.wrap(A.icy() + A.bumMark(40) + A.bumMark(150) + A.bumMark(270) + A.snowball(372, 240, 34) + A.penguin(420, 238, 0.95, { mood: 'happy', flip: true }), "엉덩이 자국") },
+      { tone: ["warm"], sfx: ["pebble"], act: "자국을 같이 세어 봐요. 하나, 둘, 셋!",
+        text: ["첫 번째 자국은 여기. 두 번째는 저기.", "세 번째는 훨씬 더 멀리!", "<q data-s=\"M\">[H의] 말이 맞았어. 나, 조금씩 가고 있었구나!</q>"],
+        art: A => A.wrap(A.icy() + A.bumMark(40, 1) + A.bumMark(150, 2) + A.bumMark(270, 3) + A.penguin(400, 238, 1, { pose: 'flap', mood: 'joy', flip: true }) + A.sparkles(330, 120), "자국 세기 (단서 회수)") },
+      { tone: ["calm"],
+        text: ["[M는] 넘어질 때를 하나씩 떠올렸어요.", "<q data-s=\"M\">파닥파닥하면 비틀, 고개를 들면 빙그르르.</q>", "<q data-s=\"M\">그럼 날개는 착, 몸은 앞으로!</q>"],
+        art: A => A.wrap(A.icy() + A.penguin(240, 205.0, 1.05, { mood: 'happy' }) + A.thought(330, 120, "" + A.penguin(300, 145, 0.42, { pose: 'flap', mood: 'sad', k: 'Z' }) + A.penguin(360, 145, 0.42, { mood: 'cry', dizzy: true, k: 'Z' })), "왜 넘어졌을까 (스스로 알아내기)") },
+      { tone: ["tense", "slow"], act: "미끌이처럼 팔을 몸에 착 붙이고, 몸을 앞으로 기울여 봐요!",
+        text: ["[M는] 다시 언덕 꼭대기에 섰어요.", "날개를 몸에 착 붙이고 배를 쭉 내밀었어요.", "<q data-s=\"M\">넘어져도 괜찮아. 한 번만 더!</q>"],
+        art: A => A.wrap(A.icy() + A.bumMark(40) + A.bumMark(150) + A.bumMark(270) + A.penguin(-20, 157.3, 1, { pose: 'lean', mood: 'happy' }), "한 번 더 (준비)") },
+      { tone: ["joyful"], sfx: ["whee"],
+        text: ["쭈우우우욱!", "자국 세 개를 지나 멀리멀리 미끄러졌어요.", "<q data-s=\"M\">내가 했어! 끝까지 탔어!</q>"],
+        art: A => A.wrap(A.icy() + A.bumMark(40) + A.bumMark(150) + A.bumMark(270) + A.penguin(340, 223.3, 1, { pose: 'slide', mood: 'joy' }) + A.sparkles(260, 140), "쭈우우욱!") },
+      { tone: ["warm"], sfx: ["clap"],
+        text: ["[T가] 앞발로 짝짝 손뼉을 쳤어요.", "<q data-s=\"H\">봐라, 넘어질 때마다 앞으로 갔지?</q>", "[M는] 배시시 웃었어요."],
+        art: A => A.wrap(A.icy() + A.bumMark(40) + A.bumMark(150) + A.bumMark(270) + A.penguin(250, 206.8, 1.05, { old: true, mood: 'joy' }) + A.penguin(360, 227.0, 0.95, { mood: 'shy', flip: true }) + A.seal(440, 238, 0.85, { flip: true, clap: true, mood: 'joy' }), "할아버지의 웃음 (단서 회수)") },
+      { tone: ["playful"], sfx: ["thud"],
+        text: ["이번엔 [H가] 미끄럼을 탔어요. 꽈당!", "<q data-s=\"H\">에구구, 이 할아버지는 못 하겠구나.</q>", "<q data-s=\"M\">꽈당! 그래도 한 번 더!</q>"],
+        art: A => A.wrap(A.icy() + A.penguin(190, 197.8, 1.05, { old: true, pose: 'sit', mood: 'cry', dizzy: true }) + A.penguin(330, 221.5, 1, { pose: 'flap', mood: 'joy', flip: true }), "할아버지도 꽈당") },
+      { tone: ["joyful"], sfx: ["laugh"], act: "다 같이 외쳐요: \"꽈당! 그래도 한 번 더!\"",
+        text: ["해가 질 때까지 모두 미끄럼을 탔어요.", "넘어지면 웃으며 함께 외쳤지요.", "<q data-s=\"M\">꽈당! 그래도 한 번 더!</q>"],
+        art: A => A.wrap(A.icy({ sunset: true }) + A.penguin(40, 168.3, 0.9, { pose: 'slide', mood: 'joy' }) + A.penguin(220, 201.3, 1, { old: true, pose: 'slide', mood: 'joy' }) + A.seal(440, 238, 0.85, { flip: true, mood: 'joy' }), "바뀐 후렴") },
+      { end: true, text: ['<h2>끝</h2>', '<p><b>함께 이야기해요</b></p>', "<ol><li>세 번 넘어졌을 때 [M는] 어떤 마음이었을까요?</li><li>[M는] 어떻게 미끄럼을 끝까지 탈 수 있게 되었을까요?</li><li>우리가 '한 번 더' 해 보고 싶은 것은 무엇인가요?</li></ol>"], art: A => A.wrap(A.icy() + A.bunting() + A.penguin(130, 184.8, 1, { mood: 'joy', pose: 'flap' }) + A.penguin(250, 206.8, 1.1, { old: true, mood: 'joy' }) + A.seal(400, 238, 0.9, { flip: true, clap: true, mood: 'joy' }), "함께 웃는 얼음 마을 친구들") }
     ]
   }
 ];

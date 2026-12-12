@@ -50,6 +50,8 @@
 | 롱롱이의 생일 잔치 | 배려 | 15쪽, 읽는 시간 6분 안팎 · 따라 말하기·효과음 |
 | 꼼지와 퐁당이의 무지개 물길 | 우정 | 15쪽, 읽는 시간 6분 안팎 · 따라 말하기·효과음 |
 | 뒤뚱이의 하늘 그네 | 차례 지키기 | 15쪽, 읽는 시간 6분 안팎 · 따라 말하기·효과음 |
+| 뾰족이의 후— 바람 | 마음 다스리기(화가 날 때) | 15쪽, 읽는 시간 6분 안팎 · 다 같이 숨 쉬기·따라 말하기 |
+| 미끌이의 얼음 미끄럼 | 다시 도전(넘어져도 한 번 더) | 15쪽, 읽는 시간 6분 안팎 · 몸 기울이기·따라 외치기 |
 
 동화는 가로 화면으로 읽고, 글은 그림 위에 얹혀 나옵니다. 휴대폰을 세로로 들고 있어도 가로로 돌려 보여 줍니다.
 
@@ -183,7 +185,7 @@
 `story-pipeline/` 폴더에 새 동화를 만드는 방법이 있습니다.
 
 - `PROMPTS.md`: 기획 → 구성 → 집필 → 삽화 → 포맷 → 검수, 단계별 프롬프트
-- `stories/*.v2.json`: 새 스키마로 쓴 동화 8편 (앱에 반영됨)
+- `stories/*.v2.json`: 새 스키마로 쓴 동화 10편 (앱에 반영됨)
 - `check_story.js`: 독서 레벨 기준(Level 1·2·3)과 구조 규칙 검수기. `node story-pipeline/check_story.js story-pipeline/stories/acorn.v2.json`
 
 ## 쓰는 방법
@@ -212,7 +214,7 @@
 - `js/world.js` 놀이 세상 배경, 사람 오려 붙이기, 변신 머리띠
 - `js/store.js` 아이별 별·스티커·기록·미션·설정 저장
 - `js/ui.js` 첫 화면, 놀이 고르기, 설정, 스티커 북, 보호자 공간
-- `js/tales-data.js` 동화 8편과 그림, `js/reader.js` 책 읽기·읽어 주기·주인공 정하기
+- `js/tales-data.js` 동화 10편과 그림, `js/reader.js` 책 읽기·읽어 주기·주인공 정하기
 - `js/feedback.js`, `js/motion.js`, `js/poseActions.js`, `js/mascot.js` 소리·연출, 떨림 줄이기, 동작 판정기, 마스코트
 - `vendor/mediapipe/` 인식 엔진 (Apache-2.0, `LICENSE.txt`), `models/` 인식 모델 (Apache-2.0)
 - `img/e/` Microsoft Fluent Emoji 3D 그림 (MIT), `fonts/` 주아체 (SIL OFL 1.1, `fonts/jua/LICENSE.txt`)

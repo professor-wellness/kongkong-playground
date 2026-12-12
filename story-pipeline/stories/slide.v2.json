@@ -1,0 +1,645 @@
+{
+ "schemaVersion": "1.0",
+ "id": "slide",
+ "title": "[M의] 얼음 미끄럼",
+ "subtitle": "꽈당! 그래도 한 번 더!",
+ "level": 2,
+ "ageRange": "4-7",
+ "readMinutes": 6,
+ "plan": {
+  "hiddenMoral": "다시 도전: 넘어져도 한 번 더 해 보면, 넘어질 때마다 조금씩 나아진다",
+  "logline": "미끄럼을 타다 세 번 넘어져 포기한 아기 펭귄이, 넘어진 자국이 점점 멀어진 걸 보고 스스로 방법을 찾아 다시 도전한다.",
+  "hero": {
+   "key": "M",
+   "want": "언니 오빠 펭귄들처럼 배로 쭈욱 미끄럼을 타고 싶다",
+   "flaw": "넘어지면 '역시 나는 못 해' 하고 금방 포기한다",
+   "change": "넘어진 까닭을 따져 보고 '그래도 한 번 더' 도전하며, 할아버지에게도 그 말을 건넨다"
+  },
+  "refrain": {
+   "before": "꽈당! 역시 나는 못 해.",
+   "after": "꽈당! 그래도 한 번 더!",
+   "pages": [
+    3,
+    4,
+    5,
+    12,
+    13
+   ]
+  },
+  "ruleOfThree": "세 번 넘어지기: 날개 파닥파닥, 고개 번쩍, 데굴데굴(3~5쪽)",
+  "setupPayoff": [
+   {
+    "setup": 2,
+    "payoff": 7,
+    "what": "넘어질 때마다 엉덩이 자국이 앞으로 간다"
+   },
+   {
+    "setup": 3,
+    "payoff": 8,
+    "what": "파닥파닥 날개와 번쩍 든 고개가 넘어진 까닭"
+   }
+  ],
+  "heroSolves": "엉덩이 자국이 점점 멀어진 것을 스스로 발견하고(6~7쪽), 넘어진 까닭을 떠올려 '날개는 착, 몸은 앞으로'라는 방법을 찾아낸다(8쪽)"
+ },
+ "cast": [
+  {
+   "key": "M",
+   "base": "미끌",
+   "species": "아기 펭귄",
+   "faceSlot": true,
+   "who": "아이를 추천해요",
+   "look": "MIKKEUL: a small round penguin chick, grey fluffy down, white belly, orange feet",
+   "voice": {
+    "tone": "bright",
+    "note": "넘어질 땐 시무룩, 성공하면 신나게"
+   },
+   "catchphrase": "꽈당! 역시 나는 못 해."
+  },
+  {
+   "key": "T",
+   "base": "통통",
+   "species": "아기 물범",
+   "faceSlot": true,
+   "who": "가족 누구나",
+   "look": "TONGTONG: a chubby pale-grey baby seal with dark spots",
+   "voice": {
+    "tone": "bright",
+    "note": "느긋하고 다정하게"
+   }
+  },
+  {
+   "key": "H",
+   "base": "할아버지",
+   "species": "펭귄",
+   "faceSlot": true,
+   "who": "아빠나 할아버지를 추천해요",
+   "look": "GRANDPA: a tall penguin with a red knitted scarf and round glasses",
+   "voice": {
+    "tone": "calm",
+    "note": "허허 웃으며 느리게"
+   }
+  }
+ ],
+ "styleBible": {
+  "promptPrefix": "Children's picture book illustration, soft gouache texture, rounded friendly shapes, warm gentle palette, 16:9 landscape, characters in the lower half, top third kept plain for overlaid text",
+  "negative": "text, letters, watermark, scary faces"
+ },
+ "structure": [
+  {
+   "act": "기",
+   "pages": [
+    1,
+    2,
+    3
+   ],
+   "purpose": "미끄럼 언덕, 할아버지의 단서, 첫 번째 꽈당"
+  },
+  {
+   "act": "승",
+   "pages": [
+    4,
+    5,
+    6
+   ],
+   "purpose": "두 번째·세 번째 꽈당, 포기, 자국 발견"
+  },
+  {
+   "act": "전",
+   "pages": [
+    7,
+    8,
+    9
+   ],
+   "purpose": "자국 세기, 넘어진 까닭 찾기, 다시 언덕 위로"
+  },
+  {
+   "act": "결",
+   "pages": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "purpose": "성공, 단서 회수, 할아버지에게 건네는 바뀐 후렴, 다 함께"
+  }
+ ],
+ "pages": [
+  {
+   "n": 0,
+   "kind": "cover"
+  },
+  {
+   "n": 1,
+   "act": "기",
+   "beat": "얼음 언덕",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "하얀 얼음 마을에 미끄럼 언덕이 있었어요."
+    },
+    {
+     "type": "narration",
+     "text": "쭈우욱! 펭귄들이 배로 미끄럼을 탔어요."
+    },
+    {
+     "type": "narration",
+     "text": "[M*는] 언덕 위에서 침을 꼴깍 삼켰어요."
+    }
+   ],
+   "narration": {
+    "tone": "bright",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "whee",
+     "word": "쭈우욱",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "an icy hill, penguins sliding on their bellies, a small chick watching from the top",
+    "cast": []
+   }
+  },
+  {
+   "n": 2,
+   "act": "기",
+   "beat": "할아버지의 말 (단서)",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "H",
+     "text": "넘어져도 괜찮단다."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "H",
+     "text": "넘어질 때마다 엉덩이 자국이 조금씩 앞으로 간단다."
+    },
+    {
+     "type": "narration",
+     "text": "[M는] 고개를 갸웃했어요."
+    }
+   ],
+   "narration": {
+    "tone": "calm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "grandpa penguin in a red scarf talking to the chick at the top of the hill",
+    "cast": []
+   }
+  },
+  {
+   "n": 3,
+   "act": "기",
+   "beat": "첫 번째 꽈당",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[M는] 날개를 파닥파닥 흔들며 미끄러졌어요."
+    },
+    {
+     "type": "narration",
+     "text": "엉덩이 자국이 얼음에 콩 찍혔어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "M",
+     "text": "꽈당! 역시 나는 못 해."
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "thud",
+     "word": "콩",
+     "line": 1
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "the chick sitting on the ice after a fall, one bum mark nearby",
+    "cast": []
+   }
+  },
+  {
+   "n": 4,
+   "act": "승",
+   "beat": "두 번째 꽈당",
+   "lines": [
+    {
+     "type": "dialogue",
+     "speaker": "T",
+     "text": "나도 처음엔 백 번 넘어졌어!"
+    },
+    {
+     "type": "narration",
+     "text": "이번엔 고개를 번쩍 들고 미끄러졌어요."
+    },
+    {
+     "type": "narration",
+     "text": "빙그르르, 엉덩방아!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "M",
+     "text": "꽈당! 역시 나는 못 해."
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "slip",
+     "word": "빙그르르",
+     "line": 2
+    }
+   ],
+   "interaction": {
+    "type": "say-along",
+    "prompt": "미끌이는 뭐라고 했을까요? 같이 말해 봐요."
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "the chick spinning and falling again, a baby seal cheering",
+    "cast": []
+   }
+  },
+  {
+   "n": 5,
+   "act": "승",
+   "beat": "세 번째 꽈당, 그만할래",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "세 번째도 미끄러지다가 데굴데굴 굴렀어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "M",
+     "text": "꽈당! 역시 나는 못 해."
+    },
+    {
+     "type": "narration",
+     "text": "[M는] 눈덩이 뒤에 숨어 버렸어요."
+    }
+   ],
+   "narration": {
+    "tone": "sad",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [
+    {
+     "cue": "thud",
+     "word": "데굴데굴",
+     "line": 0
+    }
+   ],
+   "interaction": null,
+   "turnHook": "[M는] 눈덩이 뒤에 숨어 버렸어요.",
+   "art": {
+    "scene": "the chick hiding behind a big snowball, looking sad",
+    "cast": []
+   }
+  },
+  {
+   "n": 6,
+   "act": "승",
+   "beat": "엉덩이 자국",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[M는] 눈덩이 뒤에서 언덕을 내려다보았어요."
+    },
+    {
+     "type": "narration",
+     "text": "얼음 위에 엉덩이 자국이 세 개 있었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "M",
+     "text": "어? 자국이 점점 멀어지네?"
+    }
+   ],
+   "narration": {
+    "tone": "puzzled",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": "어? 자국이 점점 멀어지네?",
+   "art": {
+    "scene": "three bum marks on the icy slope, each further down",
+    "cast": []
+   }
+  },
+  {
+   "n": 7,
+   "act": "전",
+   "beat": "자국 세기 (단서 회수)",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "첫 번째 자국은 여기. 두 번째는 저기."
+    },
+    {
+     "type": "narration",
+     "text": "세 번째는 훨씬 더 멀리!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "M",
+     "text": "[H의] 말이 맞았어. 나, 조금씩 가고 있었구나!"
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "pebble",
+     "word": "여기",
+     "line": 0
+    }
+   ],
+   "interaction": {
+    "type": "count",
+    "prompt": "자국을 같이 세어 봐요. 하나, 둘, 셋!"
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "the chick pointing at the three marks, surprised and happy",
+    "cast": []
+   }
+  },
+  {
+   "n": 8,
+   "act": "전",
+   "beat": "왜 넘어졌을까 (스스로 알아내기)",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[M는] 넘어질 때를 하나씩 떠올렸어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "M",
+     "text": "파닥파닥하면 비틀, 고개를 들면 빙그르르."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "M",
+     "text": "그럼 날개는 착, 몸은 앞으로!"
+    }
+   ],
+   "narration": {
+    "tone": "calm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "the chick thinking, little thought bubbles showing flapping wings and a raised head",
+    "cast": []
+   }
+  },
+  {
+   "n": 9,
+   "act": "전",
+   "beat": "한 번 더 (준비)",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[M는] 다시 언덕 꼭대기에 섰어요."
+    },
+    {
+     "type": "narration",
+     "text": "날개를 몸에 착 붙이고 배를 쭉 내밀었어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "M",
+     "text": "넘어져도 괜찮아. 한 번만 더!"
+    }
+   ],
+   "narration": {
+    "tone": "tense",
+    "pace": "slow",
+    "pauseAfterMs": 1200
+   },
+   "sfx": [],
+   "interaction": {
+    "type": "move",
+    "prompt": "미끌이처럼 팔을 몸에 착 붙이고, 몸을 앞으로 기울여 봐요!"
+   },
+   "turnHook": "넘어져도 괜찮아. 한 번만 더!",
+   "art": {
+    "scene": "the chick at the top of the hill, wings tucked, leaning forward",
+    "cast": []
+   }
+  },
+  {
+   "n": 10,
+   "act": "결",
+   "beat": "쭈우우욱!",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "쭈우우우욱!"
+    },
+    {
+     "type": "narration",
+     "text": "자국 세 개를 지나 멀리멀리 미끄러졌어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "M",
+     "text": "내가 했어! 끝까지 탔어!"
+    }
+   ],
+   "narration": {
+    "tone": "joyful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "whee",
+     "word": "쭈우우우욱",
+     "line": 0
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "the chick sliding far down the hill on its belly past three marks",
+    "cast": []
+   }
+  },
+  {
+   "n": 11,
+   "act": "결",
+   "beat": "할아버지의 웃음 (단서 회수)",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "[T가] 앞발로 짝짝 손뼉을 쳤어요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "H",
+     "text": "봐라, 넘어질 때마다 앞으로 갔지?"
+    },
+    {
+     "type": "narration",
+     "text": "[M는] 배시시 웃었어요."
+    }
+   ],
+   "narration": {
+    "tone": "warm",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "clap",
+     "word": "짝짝",
+     "line": 0
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "the baby seal clapping flippers, grandpa smiling, the chick beaming",
+    "cast": []
+   }
+  },
+  {
+   "n": 12,
+   "act": "결",
+   "beat": "할아버지도 꽈당",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "이번엔 [H가] 미끄럼을 탔어요. 꽈당!"
+    },
+    {
+     "type": "dialogue",
+     "speaker": "H",
+     "text": "에구구, 이 할아버지는 못 하겠구나."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "M",
+     "text": "꽈당! 그래도 한 번 더!"
+    }
+   ],
+   "narration": {
+    "tone": "playful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "thud",
+     "word": "꽈당",
+     "line": 0
+    }
+   ],
+   "interaction": null,
+   "turnHook": null,
+   "art": {
+    "scene": "grandpa penguin sitting after a fall, glasses askew, the chick encouraging him",
+    "cast": []
+   }
+  },
+  {
+   "n": 13,
+   "act": "결",
+   "beat": "바뀐 후렴",
+   "lines": [
+    {
+     "type": "narration",
+     "text": "해가 질 때까지 모두 미끄럼을 탔어요."
+    },
+    {
+     "type": "narration",
+     "text": "넘어지면 웃으며 함께 외쳤지요."
+    },
+    {
+     "type": "dialogue",
+     "speaker": "M",
+     "text": "꽈당! 그래도 한 번 더!"
+    }
+   ],
+   "narration": {
+    "tone": "joyful",
+    "pace": "normal",
+    "pauseAfterMs": 700
+   },
+   "sfx": [
+    {
+     "cue": "laugh",
+     "word": "웃으며",
+     "line": 1
+    }
+   ],
+   "interaction": {
+    "type": "say-along",
+    "prompt": "다 같이 외쳐요: \"꽈당! 그래도 한 번 더!\""
+   },
+   "turnHook": null,
+   "art": {
+    "scene": "sunset over the ice, everyone sliding together and laughing",
+    "cast": []
+   }
+  },
+  {
+   "n": 14,
+   "kind": "end",
+   "lines": [
+    {
+     "type": "title",
+     "text": "끝"
+    }
+   ],
+   "discussion": [
+    {
+     "type": "feeling",
+     "q": "세 번 넘어졌을 때 [M는] 어떤 마음이었을까요?"
+    },
+    {
+     "type": "reason",
+     "q": "[M는] 어떻게 미끄럼을 끝까지 탈 수 있게 되었을까요?"
+    },
+    {
+     "type": "connect",
+     "q": "우리가 '한 번 더' 해 보고 싶은 것은 무엇인가요?"
+    }
+   ]
+  }
+ ]
+}
